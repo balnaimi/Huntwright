@@ -2,6 +2,10 @@
 
 One entry per release. Versions follow major.minor.patch.
 
+## [0.12.1] - 2027-01-01
+
+- Rewrite Arabic guidance and interface text in clear Modern Standard Arabic, including weapon controls and release prompts.
+
 ## [0.12.0] - 2027-01-01
 
 - Take a guided route through Camp, the Training Area, the Smithy and an illustrated hunt. Resume the next step separately for each weapon.
