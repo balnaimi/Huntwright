@@ -2,6 +2,17 @@
 
 One entry per release. Versions follow major.minor.patch.
 
+## [0.4.1] - 2027-01-01
+
+### Fixed
+- Update checkout and Pages actions to support SHA-256 repositories (supersedes #1).
+
+### First public downloads
+- [Open the field guide](https://balnaimi.github.io/Huntwright/) or download the Linux AppImage or Windows x64 ZIP below. Extract the entire ZIP before launching Huntwright.exe.
+- English and Arabic, 34 monsters and 116 Great Sword builds. No account or profile required. Desktop imports compatible local JSON exports, not encrypted saves.
+- Linux was tested natively. The Windows build was smoke-tested under Wine, not on a Windows PC. Both packages are unsigned.
+- See the [full changelog](https://github.com/balnaimi/Huntwright/blob/v0.4.1/CHANGELOG.md) for scope and limitations.
+
 ## [0.4.0] - 2027-01-01
 
 ### Added
