@@ -1,5 +1,6 @@
 import { loadGuide } from "./resources.js";
-const { guide, library, release, arabic } = await loadGuide();
+import { fittingRoom } from "./fitting.js";
+const { guide, library, release, arabic, forgeLocale, engineLocale } = await loadGuide();
 document.getElementById("loadState").remove();
 const {
   lang: edition,
@@ -183,6 +184,7 @@ const localized = (asGuest = guestView) => {
   const p = new URLSearchParams();
   if (ar) p.set("ui", "ar");
   if (asGuest) p.set("guest", "1");
+  fitting.setParams(p);
   if (activeView !== "hunt") p.set("view", activeView);
   if (mode === 0) p.set("mode", "first");
   if (prefer === 0) p.set("rank", "low");
@@ -460,8 +462,8 @@ function installFolio() {
   );
   $("#heading").textContent = "Huntwright";
   $("#brand").textContent = L(
-    arabic("great_sword_guide_fad4182519"),
-    "Great Sword Guide",
+    forgeLocale.brand,
+    "Field Guide",
   );
   $("#display").innerHTML = glyph("list");
   $("#display").setAttribute(
@@ -762,7 +764,7 @@ function viewCards() {
   const common = [
     ".name",
     ".settings",
-    ".guideTabs",
+    ".guideTabs", ".armory", ".forge-brief", ".alternatives",
     ".brief",
     ".guideStatus",
     ".guide-starter",
@@ -770,9 +772,9 @@ function viewCards() {
   ];
   const pane = {
     hunt: [".specimen", ".details", ".battles", ".pouch", ".fieldbook"],
-    gear: [".kit"],
-    jewels: [".gs-build"],
-    prep: ["#campPrep", ".loadlist", ".pouch", ".prep-note"],
+    gear: [".kit", ".forge-gear"],
+    jewels: [".gs-build", ".forge-sockets"],
+    prep: [".forge-prep", "#campPrep", ".loadlist", ".pouch", ".prep-note"],
     all: [],
   };
   for (const section of card.children)
@@ -1041,6 +1043,7 @@ function shopping(m, v) {
     if (x) lines.set(x, (lines.get(x) || 0) + t);
   };
   const g = v.gs;
+  if (v.charmName) cnt(v.charmName, 1);
   g.weapon.forEach((x) => cnt(x.name, 1));
   v.names.forEach((x) => cnt(x, 1));
   if (v.charm) cnt(v.charm + " Charm I", 1);
@@ -1049,7 +1052,7 @@ function shopping(m, v) {
   const id = (n) => (g.recount?.includes(n) ? n + "@" + lines.get(n) : n);
   let label = L(arabic("smithy_checklist_37c6b2f351"), "Smithy checklist");
   const key =
-    (guestView ? "guest:" : "") + `wilds-prep:${m.slug}:${rank}:${mode}`;
+    (guestView ? "guest:" : "") + `wilds-prep:${m.slug}:${rank}:${mode}${fitting.suffix()}`;
   let s = checks.get(key);
   if (!s) {
     try {
@@ -1059,11 +1062,11 @@ function shopping(m, v) {
     }
     checks.set(key, s);
   }
-  return `<details class="loadlist" id="shopping"><summary>${label} <span class="search-total" dir="ltr" data-prep-count>${[...lines.keys()].filter((x) => s.has(id(x))).length}/${lines.size}</span></summary><p class="quiet">${L(arabic("counts_are_pieces_and_decorations_not_forg_a94fe4254a"), "Counts are pieces and decorations, not forging materials. Both swords are included. A jewel fitted to both requires two copies.")}</p><ul>${[...lines].map(([n, c]) => `<li><label><input type="checkbox" data-prep="${esc(n)}" data-save="${esc(id(n))}" ${s.has(id(n)) ? "checked" : ""}>${g.weapon.some((x) => x.name === n) ? `<strong>${swordRole(g.weapon.findIndex((x) => x.name === n))}:</strong>` : ""}${b(N(n))}<span class="quantity" dir="ltr">×${c}</span></label></li>`).join("")}</ul></details>`;
+  return `<details class="loadlist" id="shopping"><summary>${label} <span class="search-total" dir="ltr" data-prep-count>${[...lines.keys()].filter((x) => s.has(id(x))).length}/${lines.size}</span></summary><p class="quiet">${fitting.mixed() ? fitting.description : L(arabic("counts_are_pieces_and_decorations_not_forg_a94fe4254a"), "Counts are pieces and decorations, not forging materials. Both swords are included. A jewel fitted to both requires two copies.")}</p><ul>${[...lines].map(([n, c]) => `<li><label><input type="checkbox" data-prep="${esc(n)}" data-save="${esc(id(n))}" ${s.has(id(n)) ? "checked" : ""}>${g.weapon.some((x) => x.name === n) ? `<strong>${(fitting.mixed() ? fitting.role : swordRole)(g.weapon.findIndex((x) => x.name === n))}:</strong>` : ""}${b(fitting.mixed() ? fitting.label(n) : N(n))}<span class="quantity" dir="ltr">×${c}</span></label></li>`).join("")}</ul></details>`;
 }
 function wirePrep(m) {
   const key =
-      (guestView ? "guest:" : "") + `wilds-prep:${m.slug}:${rank}:${mode}`,
+      (guestView ? "guest:" : "") + `wilds-prep:${m.slug}:${rank}:${mode}${fitting.suffix()}`,
     s = checks.get(key),
     qs = [...card.querySelectorAll("[data-prep]")];
   for (const x of qs)
@@ -1078,7 +1081,7 @@ function wirePrep(m) {
     };
 }
 function modebar() {
-  return `<div class="modebar" aria-label="${L(arabic("loadout_mode_968a57e9fb"), "Loadout mode")}"><button type="button" data-mode="0" aria-pressed="${mode === 0}">${L(arabic("first_hunt_dcd7c63fc7"), "First hunt")}</button><button type="button" data-mode="1" aria-pressed="${mode === 1}">${L(arabic("after_gear_unlocks_4113f62dd1"), "After gear unlocks")}</button></div>${mode === 0 ? `<p class="quiet guide-starter">${L(arabic("starter_setup_hope_armor_no_required_charm_85f559e121"), "Starter setup: Hope armor, no required charm or decorations. Upgrade its defense before harder quests and switch to stronger gear as you unlock it.")}</p>` : ""}`;
+  return `<div class="modebar" aria-label="${L(arabic("loadout_mode_968a57e9fb"), "Loadout mode")}"><button type="button" data-mode="0" aria-pressed="${mode === 0}">${L(arabic("first_hunt_dcd7c63fc7"), "First hunt")}</button><button type="button" data-mode="1" aria-pressed="${mode === 1}">${L(arabic("after_gear_unlocks_4113f62dd1"), "After gear unlocks")}</button></div>${mode === 0 ? `<p class="quiet guide-starter">${fitting.mixed() ? fitting.first : L(arabic("starter_setup_hope_armor_no_required_charm_85f559e121"), "Starter setup: Hope armor, no required charm or decorations. Upgrade its defense before harder quests and switch to stronger gear as you unlock it.")}</p>` : ""}`;
 }
 
 function rankName(k) {
@@ -1178,7 +1181,7 @@ function compareWaist(m) {
 function wireGearPhotos() {
   card
     .querySelectorAll(
-      ".kit-piece img,.kit-charm img,.gs-gear-photo,.gs-w-name > img,.compare img,.fb-art img,.jewel-pic,.transcended-pic",
+      ".kit-piece img,.kit-charm img,.gs-gear-photo,.gs-w-name > img,.compare img,.fb-art img,.jewel-pic,.transcended-pic,.forge-item .forge-pic,.forge-gem",
     )
     .forEach((i) => {
       i.tabIndex = 0;
@@ -1189,7 +1192,7 @@ function wireGearPhotos() {
           .querySelector("img")
           .classList.toggle(
             "jewelZoom",
-            i.matches(".jewel-pic,.transcended-pic"),
+            i.matches(".jewel-pic,.transcended-pic,.forge-gem"),
           );
         dlg.querySelector("img").src = i.src;
         dlg.querySelector("img").alt = i.alt;
@@ -1353,7 +1356,24 @@ function show(m, k = prefer) {
         arabic("if_the_opening_is_short_use_a_quick_hit_an_37ca132840"),
         "If the opening is short, use a quick hit and move out of range.",
       ));
-  card.innerHTML = `<div class="name"><button data-turn="-1" aria-label="${L(arabic("previous_monster_a776359a03"), "Previous monster")}">${glyph("arrow")}</button><div class="entryTitle">${img(m.icon)}<div><h2 aria-live="polite">${b(name)}</h2><p>${rankName(rank)} · ${L(arabic("great_sword_d4bf657427"), "Great Sword")}</p></div></div>${utilities(m)}<button data-turn="1" aria-label="${L(arabic("next_monster_164f5af531"), "Next monster")}">${glyph("arrow")}</button></div>${guideTabs()}${camp.personal(m, v)}${specimen(m)}${quick(m, v)}<div class="settings">${guideControls(m)}</div><div class="details">${hit}<div><section class="panel"><h3>${L(arabic("weapon_element_01712c5785"), "Weapon element")} ${ref(m.source)}</h3><div class="inline">${elements}</div></section><section class="panel"><h3>${L(arabic("recommended_charm_411cd99202"), "Recommended charm")} ${ref(help.charms)}</h3><div class="inline">${img(charmIcons[v.charm], "charm")}${b(char)}</div>${p(b(cskill))}</section><section class="panel"><h3>${L(arabic("recommended_armor_skills_3f05643fd9"), "Recommended armor skills")} ${ref(help.skills)}</h3><ul class="skills">${m.skills.map((s) => `<li>${img(icons[s])}${b(N(s))}</li>`).join("")}</ul></section></div></div>${fieldGuide(m, rank)}${guardianPouch(m, v)}${pictureTips(m)}<section id="campPrep"></section>${shopping(m, v)}<section class="pouch prep-note"><h3>${L(arabic("before_you_leave_23ed629cbb"), "Before you leave")}</h3>${p(extraTools)}</section><section class="kit" id="kit"><h3>${L(arabic("full_armor_set_9fa45344cc"), "Full armor set")}</h3><p class="quiet">${rankName(rank)}</p><div class="kit-list">${parts}</div><p>${L(arabic("armor_totals_before_the_charm_decorations__83a8fc1744"), "Armor totals before the charm, decorations, and food:")}</p><div class="kit-totals"><span>${L(arabic("base_defense_8caca49558"), "Base defense")} ${v.defense}</span>${v.element ? `<span>${L(arabic("label_31e6d89abb") + chars[v.element], v.element + " Resistance")} ${tokenNumber(v.elementRes)}</span>` : ""}${v.rec.map(([s, l]) => b(`${N(s)} ${l}`)).join("")}</div><div class="kit-charm">${img(charmIcons[v.charm], "", char)}<span>${L(arabic("charm_for_this_set__07e73d3c28"), "Charm for this set:")} ${b(char)} ${ref(help.charms)} · ${b(cskill)}${v.changed ? L(arabic("_replaces_the_original_charm_because_that__faf0a5762e"), " — replaces the original charm because that skill is already capped on the armor.") : ""}</span></div><p class="foot">${L(arabic("a_five_piece_mixed_set_some_pieces_may_req_8e57713b8f"), "A five-piece mixed set. Some pieces may require later unlocks or repeat hunts.")}</p></section><section class="gs-build" id="gs-build"><h3>${L(arabic("great_sword_decorations_1b91f50352"), "Great Sword & decorations")}</h3><p class="quiet">${L(arabic("swap_via_your_seikret_only_the_active_swor_818dd77ad5"), "Swap via your Seikret. Only the active sword grants its skills and decorations. The two sets do not stack.")}</p><div class="gs-weapons">${we}</div>${arkWeaponGuide(m)}<h4>${L(arabic("armor_decorations_by_piece_cf23d40089"), "Armor decorations by piece")}</h4><p>${L(arabic("the_number_in_brackets_is_the_required_slo_1a9a790c05"), "The number in brackets is the required slot size. The number after the skill is how many skill levels the jewel adds.")}</p>${g.armor.length ? `<div class="gs-armor">${gems}</div>` : p(L(arabic("this_armor_set_has_no_decoration_slots__5308dd3ddc"), "This armor set has no decoration slots."))}${compareWaist(m)}${p(L(arabic("key_armor_skills_after_the_charm_and_decor_f42f9591a8"), "Key armor skills after the charm and decorations:"))}${listMeta(g.armorTotals)}${v.element ? p(L(arabic("label_31e6d89abb") + chars[v.element] + arabic("label_91cc4f603e"), v.element + " resistance after the charm and decorations, before food: ") + tokenNumber(v.audit.resistance) + (v.audit.resistance >= 20 ? L(arabic("_prevents_this_element_s_blight__bc80fbfd96"), " — prevents this element’s blight.") : L(arabic("_below_the_threshold_for_blight_immunity_2_b9af66534f"), " — below the threshold for blight immunity (20)."))) : ""}<details open><summary>${L(arabic("playstyle_and_items_eea90c1c79"), "Playstyle and items")}</summary>${p(action)}${p(extraTools)}</details><p>${L(arabic("weapon_and_armor_decorations_are_separate__5b77b23da7"), "Weapon and armor decorations are separate. If a decoration has not dropped yet, leave its slot empty for now.")}</p></section><div class="refs">${L(arabic("sources__dfb146a400"), "Sources:")} ${sources} ${ext("https://manual.capcom.com/mhwilds/" + (ar ? "ar" : "en") + "/ps5/page/3/8/", L(arabic("swapping_weapons_capcom_eb6ab553e5"), "Swapping weapons · Capcom"))} ${ext("https://wilds.mhdb.io/" + lang + "/decorations", L(arabic("decoration_data_and_colors_66006036c4"), "Decoration data and colors"))} ${ext("https://mhwilds.kiranico.com/data/items", L(arabic("item_artwork_53124bf6fa"), "Item artwork"))} ${ext("https://monsterhunterwilds.wiki.fextralife.com/Focus-Frost_Jewel_3", L(arabic("shared_weapon_jewel"), "Shared brown weapon jewel [3] icon"))} ${ext("https://monsterhunterwilds.wiki.fextralife.com/Decorations", L(arabic("decoration_icons_7d18a8f2f3"), "Decoration icons"))} ${ext(waistCompare.update, L(arabic("game_patch_notes_1_043_00_00_829215fd79"), "Game patch notes 1.043.00.00"))}${ar ? ` <a target="_blank" rel="noopener" href="https://mhwilds.kiranico.com/ar/data/skills">${arabic("label_b3a126add7")}</a>` : ""}</div>`;
+  const custom = fitting.mixed() ? fitting.build(m,rank,mode) : null;
+  if (custom) {
+    const panel = fitting.render(custom,m);
+    const title = `<div class="name"><button data-turn="-1" aria-label="${L(arabic("previous_monster_a776359a03"),"Previous monster")}">${glyph("arrow")}</button>
+      <div class="entryTitle">${img(m.icon)}<div><h2 aria-live="polite">${b(name)}</h2><p>${rankName(rank)} · ${b(fitting.title())}</p></div></div>
+      ${utilities(m)}<button data-turn="1" aria-label="${L(arabic("next_monster_164f5af531"),"Next monster")}">${glyph("arrow")}</button></div>`;
+    card.innerHTML = `${title}${guideTabs()}${camp.personal(m,v)}${specimen(m)}${panel.brief}
+      <div class="settings">${guideControls(m)}</div><div class="details">${hit}<div><section class="panel"><h3>${L(arabic("weapon_element_01712c5785"),"Weapon element")} ${ref(m.source)}</h3><div class="inline">${elements}</div></section></div></div>
+      ${fieldGuide(m,rank)}${pictureTips(m)}${panel.gear}${panel.jewels}<section id="campPrep"></section>
+      ${shopping(m,{...panel.shopping,charmName:custom.gear[7]})}${panel.prep}
+      <section class="pouch prep-note"><h3>${L(arabic("before_you_leave_23ed629cbb"),"Before you leave")}</h3>${p(extraTools)}</section>`;
+    for (const el of card.querySelectorAll("[data-open-kit]")) el.onclick = () => {
+      activeView = "gear";
+      viewCards();
+      card.querySelector(`[data-piece="${el.dataset.openKit}"]`).scrollIntoView({block:"nearest"});
+    };
+  } else card.innerHTML = `<div class="name"><button data-turn="-1" aria-label="${L(arabic("previous_monster_a776359a03"), "Previous monster")}">${glyph("arrow")}</button><div class="entryTitle">${img(m.icon)}<div><h2 aria-live="polite">${b(name)}</h2><p>${rankName(rank)} · ${L(arabic("great_sword_d4bf657427"), "Great Sword")}</p></div></div>${utilities(m)}<button data-turn="1" aria-label="${L(arabic("next_monster_164f5af531"), "Next monster")}">${glyph("arrow")}</button></div>${guideTabs()}${camp.personal(m, v)}${specimen(m)}${quick(m, v)}<div class="settings">${guideControls(m)}</div><div class="details">${hit}<div><section class="panel"><h3>${L(arabic("weapon_element_01712c5785"), "Weapon element")} ${ref(m.source)}</h3><div class="inline">${elements}</div></section><section class="panel"><h3>${L(arabic("recommended_charm_411cd99202"), "Recommended charm")} ${ref(help.charms)}</h3><div class="inline">${img(charmIcons[v.charm], "charm")}${b(char)}</div>${p(b(cskill))}</section><section class="panel"><h3>${L(arabic("recommended_armor_skills_3f05643fd9"), "Recommended armor skills")} ${ref(help.skills)}</h3><ul class="skills">${m.skills.map((s) => `<li>${img(icons[s])}${b(N(s))}</li>`).join("")}</ul></section></div></div>${fieldGuide(m, rank)}${guardianPouch(m, v)}${pictureTips(m)}<section id="campPrep"></section>${shopping(m, v)}<section class="pouch prep-note"><h3>${L(arabic("before_you_leave_23ed629cbb"), "Before you leave")}</h3>${p(extraTools)}</section><section class="kit" id="kit"><h3>${L(arabic("full_armor_set_9fa45344cc"), "Full armor set")}</h3><p class="quiet">${rankName(rank)}</p><div class="kit-list">${parts}</div><p>${L(arabic("armor_totals_before_the_charm_decorations__83a8fc1744"), "Armor totals before the charm, decorations, and food:")}</p><div class="kit-totals"><span>${L(arabic("base_defense_8caca49558"), "Base defense")} ${v.defense}</span>${v.element ? `<span>${L(arabic("label_31e6d89abb") + chars[v.element], v.element + " Resistance")} ${tokenNumber(v.elementRes)}</span>` : ""}${v.rec.map(([s, l]) => b(`${N(s)} ${l}`)).join("")}</div><div class="kit-charm">${img(charmIcons[v.charm], "", char)}<span>${L(arabic("charm_for_this_set__07e73d3c28"), "Charm for this set:")} ${b(char)} ${ref(help.charms)} · ${b(cskill)}${v.changed ? L(arabic("_replaces_the_original_charm_because_that__faf0a5762e"), " — replaces the original charm because that skill is already capped on the armor.") : ""}</span></div><p class="foot">${L(arabic("a_five_piece_mixed_set_some_pieces_may_req_8e57713b8f"), "A five-piece mixed set. Some pieces may require later unlocks or repeat hunts.")}</p></section><section class="gs-build" id="gs-build"><h3>${L(arabic("great_sword_decorations_1b91f50352"), "Great Sword & decorations")}</h3><p class="quiet">${L(arabic("swap_via_your_seikret_only_the_active_swor_818dd77ad5"), "Swap via your Seikret. Only the active sword grants its skills and decorations. The two sets do not stack.")}</p><div class="gs-weapons">${we}</div>${arkWeaponGuide(m)}<h4>${L(arabic("armor_decorations_by_piece_cf23d40089"), "Armor decorations by piece")}</h4><p>${L(arabic("the_number_in_brackets_is_the_required_slo_1a9a790c05"), "The number in brackets is the required slot size. The number after the skill is how many skill levels the jewel adds.")}</p>${g.armor.length ? `<div class="gs-armor">${gems}</div>` : p(L(arabic("this_armor_set_has_no_decoration_slots__5308dd3ddc"), "This armor set has no decoration slots."))}${compareWaist(m)}${p(L(arabic("key_armor_skills_after_the_charm_and_decor_f42f9591a8"), "Key armor skills after the charm and decorations:"))}${listMeta(g.armorTotals)}${v.element ? p(L(arabic("label_31e6d89abb") + chars[v.element] + arabic("label_91cc4f603e"), v.element + " resistance after the charm and decorations, before food: ") + tokenNumber(v.audit.resistance) + (v.audit.resistance >= 20 ? L(arabic("_prevents_this_element_s_blight__bc80fbfd96"), " — prevents this element’s blight.") : L(arabic("_below_the_threshold_for_blight_immunity_2_b9af66534f"), " — below the threshold for blight immunity (20)."))) : ""}<details open><summary>${L(arabic("playstyle_and_items_eea90c1c79"), "Playstyle and items")}</summary>${p(action)}${p(extraTools)}</details><p>${L(arabic("weapon_and_armor_decorations_are_separate__5b77b23da7"), "Weapon and armor decorations are separate. If a decoration has not dropped yet, leave its slot empty for now.")}</p></section><div class="refs">${L(arabic("sources__dfb146a400"), "Sources:")} ${sources} ${ext("https://manual.capcom.com/mhwilds/" + (ar ? "ar" : "en") + "/ps5/page/3/8/", L(arabic("swapping_weapons_capcom_eb6ab553e5"), "Swapping weapons · Capcom"))} ${ext("https://wilds.mhdb.io/" + lang + "/decorations", L(arabic("decoration_data_and_colors_66006036c4"), "Decoration data and colors"))} ${ext("https://mhwilds.kiranico.com/data/items", L(arabic("item_artwork_53124bf6fa"), "Item artwork"))} ${ext("https://monsterhunterwilds.wiki.fextralife.com/Focus-Frost_Jewel_3", L(arabic("shared_weapon_jewel"), "Shared brown weapon jewel [3] icon"))} ${ext("https://monsterhunterwilds.wiki.fextralife.com/Decorations", L(arabic("decoration_icons_7d18a8f2f3"), "Decoration icons"))} ${ext(waistCompare.update, L(arabic("game_patch_notes_1_043_00_00_829215fd79"), "Game patch notes 1.043.00.00"))}${ar ? ` <a target="_blank" rel="noopener" href="https://mhwilds.kiranico.com/ar/data/skills">${arabic("label_b3a126add7")}</a>` : ""}</div>`;
+  fitting.bind(m,rank,mode,custom,wireGearPhotos);
   wirePrep(m);
   wireGearPhotos();
   wireBlades();
@@ -1931,6 +1951,7 @@ const camp = (() => {
     });
   }
   function activate(a, initial = false) {
+    a = fitting.snapshot(a);
     data = a;
     info = a?.info || {};
     byKey = new Map((a?.builds || []).map((x) => [key(x), x]));
@@ -2002,6 +2023,7 @@ const camp = (() => {
       if (!positions.has(url)) positions.set(url, a.images.push(url) - 1);
       a.art[name] = positions.get(url);
     };
+    fitting.artwork(assign);
     for (const [name, i] of Object.entries(catalog.art)) assign(name, catalog.images[i]);
     for (const [name, url] of Object.entries({ ...carryIcons, ...decorationIcons })) assign(name, url);
     for (const [name, row] of Object.entries({ ...armor, ...weps })) assign(name, row.art);
@@ -2256,7 +2278,7 @@ const camp = (() => {
   function decorate(m) {
     if (!data) return;
     let x = plan(m),
-      cfg = prefer + ":" + mode;
+      cfg = prefer + ":" + mode + fitting.suffix();
     if (cfg !== lastConfig) {
       lastConfig = cfg;
       catalog();
@@ -4009,6 +4031,13 @@ const camp = (() => {
     report.guideArt = [...Object.keys(weps), ...Object.keys(armor), ...Object.keys(decorationIcons)]
       .every(name => data.images[data.art[name]] === (weps[name]?.art || armor[name]?.art || decorationIcons[name]));
     if (!report.links || !report.slot || !report.guideArt || !report.art) throw Error("Gear view");
+    for (const [index, kind] of ["hammer", "bow"].entries()) {
+      const hand = card.querySelector(`[data-hand="${index}"]`);
+      hand.value = kind;
+      hand.dispatchEvent(new Event("change"));
+    }
+    report.paired = data.builds.filter(x => info[x.gear[0]].kind === "hammer" && info[x.gear[1]].kind === "bow").length;
+    if (report.paired !== report.builds || !card.querySelector(".forge-gear")) throw Error("Pair comparison");
     return report;
   }
   function body(k, v) {
@@ -4334,7 +4363,7 @@ const camp = (() => {
     }
     page(k, v);
   }
-  return { init, personal, decorate, paint, permit, badge, probe };
+  return { init, personal, decorate, paint, permit, badge, probe, refresh: () => activate(fitting.current()) };
 })();
 
 const norm = (s) =>
@@ -4421,10 +4450,15 @@ $("#print").textContent = L(arabic("print_card_01c4fcb551"), "Print card");
 $("#print").onclick = () => print();
 $("#closeGear").textContent = L(arabic("close_ca90c297b0"), "Close");
 q.oninput = catalog;
-$("#guide-intro").textContent = L(
-  arabic("great_sword_field_guide_built_by_a_hunter__f16288292c"),
-  "Great Sword field guide · Built by a Hunter, for Hunters.",
-);
+const fitting = await fittingRoom({
+  guide, locale: forgeLocale, names: engineLocale, inventory: inventoryArtwork,
+  card, esc, b, img, ext, number: tokenNumber, ar, gameAr: () => gameAr,
+  params, guest: guestView, change() {
+    if (fitting.current()) camp.refresh();
+    else show(selected, rank);
+  },
+});
+$("#guide-intro").textContent = fitting.intro;
 const filter = $("#only-favs");
 filter.textContent = L(
   arabic("_favorites_only_e645222f21"),

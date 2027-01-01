@@ -6,6 +6,8 @@ The field annotations use hunter-provided gameplay captures as context for strat
 
 The guide uses game terminology, names, values and recipe information cross-checked against the [Wilds community database](https://docs.wilds.mhdb.io/), [Kiranico](https://mhwilds.kiranico.com/), the [official manual](https://manual.capcom.com/mhwilds/) and references linked in the guide. Build choices and tactics are recommendations, not guaranteed results. Check event availability and patch changes in game.
 
+The paired loadout guide credits [Kiranico](https://mhwilds.kiranico.com/data/weapons) and [Fextralife](https://monsterhunterwilds.wiki.fextralife.com/Weapons) for weapon illustrations, and [Fextralife](https://monsterhunterwilds.wiki.fextralife.com/Decorations) and [MH Wilds Builds](https://mhwildsbuilds.wiki/decorations/) for jewel icons. Follow the item-level image references in the guide. Some upgrades share a render; some decorations use the same type, size and color icon. Skill priorities and combat notes are recommendations based on the references linked for each class.
+
 The local importer uses factual identifier mappings cross-referenced with [kvasszn's REE Save Editor v1.0.2](https://github.com/kvasszn/ree-save-editor) and game data. No editor, raw save or decryption code is included.
 
 Desktop distributions include Electron 45.8.3 / Chromium and, on Windows, CPython 3.13.12. Linux bundles AppImage type2-runtime (fedfad5). Their bundled notices and license terms apply separately. No rights over third-party works are granted here. Public visibility does not confer an unrestricted license to reuse project code.

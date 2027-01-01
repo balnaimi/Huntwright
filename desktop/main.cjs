@@ -384,10 +384,12 @@ async function start() {
     const types = new Map([
       ["guide.html", "text/html"],
       ["guide.js", "text/javascript"],
+      ["forge.js", "text/javascript"],
+      ["fitting.js", "text/javascript"],
       ["resources.js", "text/javascript"],
       ["guide.css", "text/css"],
       ["icon.png", "image/png"],
-      ...["data/guide", "data/library", "data/inventory-art", "locales/ar", "release"].map((n) => [
+      ...["data/guide", "data/forge", "data/forge-art", "data/library", "data/inventory-art", "locales/ar", "release"].map((n) => [
         n + ".json",
         "application/json",
       ]),
@@ -437,7 +439,7 @@ async function start() {
         !u.password &&
         !u.port &&
         !test &&
-        /(^|\.)(github\.com|monsterhunterwiki\.org|kiranico\.(com|net)|capcom\.com|mhdb\.io|game8\.co|gamerguides\.com|monsterhunter\.com|fextralife\.com|gamesradar\.com|gamerant\.com|hunterscodex\.com)$/i.test(
+        /(^|\.)(github\.com|monsterhunterwiki\.org|kiranico\.(com|net)|capcom\.com|mhdb\.io|game8\.co|gamerguides\.com|monsterhunter\.com|fextralife\.com|gamesradar\.com|gamerant\.com|hunterscodex\.com|mhwildsbuilds\.wiki|static0\.fextralifeimages\.com)$/i.test(
           u.hostname,
         )
       )

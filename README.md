@@ -4,7 +4,13 @@
 
 [About Huntwright](https://balnaimi.github.io/Huntwright/) · [Use in browser](https://balnaimi.github.io/Huntwright/guide.html) · [Downloads](https://github.com/balnaimi/Huntwright/releases/latest) · [Changelog](CHANGELOG.md) · [Discuss builds](https://github.com/balnaimi/Huntwright/discussions)
 
-An unofficial, non-commercial field guide for Monster Hunter Wilds. Pick a monster and rank, compare first-hunt and unlocked builds, and see how each weapon, armor piece and jewel fits together. The first public edition covers 34 monsters and 116 **Great Sword** builds. Other weapon families are not yet supported.
+An unofficial, non-commercial field guide for Monster Hunter Wilds. Pick a monster and rank, compare first-hunt and unlocked builds, and see how each weapon, armor piece and jewel fits together. Choose primary and secondary weapons independently from all 14 weapon classes. The guide covers 34 monsters and 116 encounter, rank and gear-stage combinations per pair. The two Great Swords retain their hand-authored sets. Other pairings use deterministic recommendations rather than a claim of optimal damage.
+
+## Building a pair
+
+Select both weapons above the guide tabs. Use **Gear** for the shared armor, weapon-specific tips and active skills, **Jewels** for individual sockets, and **Prep** for the combined requirements. Both weapons reserve their own jewels. **Missing a piece?** compares one replacement at a time, including lost skills, slots and displaced jewels. A local journal prioritizes spare equipment. A shared link carries the pair, monster, rank and mode, not the inventory.
+
+The planner ranks illustrated, craftable weapons by raw attack, affinity, target elements (compatible ammo for bowguns), class skills and sockets. It weighs both classes against monster-specific armor skills, with the primary weighted more heavily. These are starting points, not simulated damage or a guarantee of story unlocks. First-hunt recommendations avoid relying on target-exclusive parts and do not require decorations. The generated pairs avoid seasonal catalogs and arch-tempered certificates. For bowguns, the suggested ammo controls Rapid Fire Up and Tetrad Shot jewel eligibility. The planner does not model random Artian rolls, consumable buffs or every event reward. A swap does not replace the target build or spend your materials.
 
 ## Start hunting
 

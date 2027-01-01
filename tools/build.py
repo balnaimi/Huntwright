@@ -7,7 +7,7 @@ from pathlib import Path
 
 from version import ROOT, version
 
-CORE = ('guide.html', 'guide.js', 'guide.css', 'resources.js', 'icon.png', 'release.json',
+CORE = ('forge.js', 'fitting.js', 'data/forge-art.json', 'guide.html', 'guide.js', 'guide.css', 'resources.js', 'icon.png', 'release.json',
         'locales/ar.json', 'data/guide.json', 'data/library.json', 'data/inventory-art.json')
 PUBLIC = CORE + ('index.html', 'home.js', 'home.css')
 DESKTOP = ('main.cjs', 'preload.cjs', 'HunterJournal.lua')
@@ -57,11 +57,30 @@ def build_preview(dist):
     (directory / 'index.json').write_text(json.dumps(preview, ensure_ascii=False), encoding='utf-8')
 
 
+def forge_facts(target):
+    """Use the desktop catalog as the single source of public equipment facts."""
+    def load(name):
+        return json.loads((ROOT / name).read_text(encoding='utf-8'))
+
+    catalog = load('desktop/engine/data/catalog.json')
+    facts = {key: catalog[key] for key in ('info', 'skills', 'routes', 'formulas')}
+    facts['base'] = load('desktop/engine/data/builds.json')
+    facts['weapons'] = load('web/data/weapons.json')
+    facts['profiles'] = load('web/data/profiles.json')
+    for name, spec in facts['weapons'].items():
+        if spec.get('start'):
+            facts['base']['zennyOnly'][name] = spec['start']
+    for name, cost in facts['base']['zennyOnly'].items():
+        facts['formulas'][name] = [{'prev': '', 'mat': {}, 'cost': cost}]
+    (target / 'data/forge.json').write_text(json.dumps(facts, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+
+
 def build(web_only=False):
     dist = ROOT / 'dist'
     reset(dist)
     stage('web', PUBLIC, dist)
     build_preview(dist)
+    forge_facts(dist)
     (dist / '.nojekyll').touch()
     print('Pages:', version())
     if web_only:
@@ -69,6 +88,7 @@ def build(web_only=False):
     app = ROOT / 'build' / 'app'
     reset(app)
     stage('web', CORE, app)
+    shutil.copyfile(dist / 'data/forge.json', app / 'data/forge.json')
     stage('desktop', DESKTOP, app)
     sources = [Path(name) for name in ('importer.py', 'resources.py', 'engine.py', 'plain_wilds.py', 'planner.py',
                'data/builds.json', 'data/catalog.json', 'data/lookup.json', 'data/research.json')]

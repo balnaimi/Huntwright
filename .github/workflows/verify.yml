@@ -23,6 +23,7 @@ jobs:
           python3 tools/version.py check "$BASE"
           python3 tools/check.py
           python3 tools/build.py
+          node tools/forge_test.mjs
           python3 -B desktop/engine/test_engine.py
           python3 -m compileall -q desktop/engine tools
           node --check desktop/main.cjs

@@ -1,0 +1,368 @@
+{
+  "great-sword": {
+    "name": "Great Sword",
+    "armor": [
+      "Weakness Exploit",
+      "Agitator",
+      "Maximum Might",
+      "Quick Sheathe",
+      "Counterstrike",
+      "Partbreaker"
+    ],
+    "weapon": [
+      "Focus",
+      "Critical Boost",
+      "Attack Boost",
+      "Critical Draw",
+      "Offensive Guard"
+    ],
+    "tip": "Use Focus to land charged slashes on weak spots before the monster turns. If you can only land one hit before moving, pair Quick Sheathe with Critical Draw.",
+    "sources": [
+      "https://game8.co/games/Monster-Hunter-Wilds/archives/504295#hm_101",
+      "https://www.monsterhunter.com/wilds/en-us/hunting/weapon/",
+      "https://manual.capcom.com/mhwilds/ar/ps5/page/1/1/",
+      "https://wilds.mhdb.io/ar/skills/60",
+      "https://game8.co/games/Monster-Hunter-Wilds/archives/500759#hm_100"
+    ]
+  },
+  "long-sword": {
+    "name": "Long Sword",
+    "armor": [
+      "Quick Sheathe",
+      "Weakness Exploit",
+      "Agitator",
+      "Maximum Might",
+      "Burst",
+      "Evade Window"
+    ],
+    "weapon": [
+      "Critical Boost",
+      "Attack Boost",
+      "Master's Touch",
+      "Critical Draw",
+      "Power Prolonger",
+      "Focus"
+    ],
+    "tip": "Quick Sheathe gets you into Special Sheathe faster after an attack. Time Iai Spirit Slash against the next hit to raise your Spirit Gauge level, then take advantage of the stronger attacks at red.",
+    "sources": [
+      "https://game8.co/games/Monster-Hunter-Wilds/archives/504295#hm_102",
+      "https://manual.capcom.com/mhwilds/ar/ps5/page/4/2/",
+      "https://wilds.mhdb.io/ar/skills/32",
+      "https://game8.co/games/Monster-Hunter-Wilds/archives/500759#hm_101"
+    ]
+  },
+  "sword-shield": {
+    "name": "Sword & Shield",
+    "armor": [
+      "Weakness Exploit",
+      "Burst",
+      "Agitator",
+      "Maximum Might",
+      "Evade Extender"
+    ],
+    "weapon": [
+      "Offensive Guard",
+      "Critical Boost",
+      "Razor Sharp",
+      "Critical Element",
+      "Guard",
+      "Attack Boost"
+    ],
+    "tip": "Keep Burst active with quick sword combos. If you regularly land Perfect Guards, take Offensive Guard and follow each block with a Counter Slash; if you mostly dodge, favor Razor Sharp instead.",
+    "sources": [
+      "https://game8.co/games/Monster-Hunter-Wilds/archives/504295#hm_103",
+      "https://manual.capcom.com/mhwilds/ar/ps5/page/4/3/",
+      "https://wilds.mhdb.io/ar/skills/66",
+      "https://game8.co/games/Monster-Hunter-Wilds/archives/500759#hm_102"
+    ]
+  },
+  "dual-blades": {
+    "name": "Dual Blades",
+    "armor": [
+      "Burst",
+      "Marathon Runner",
+      "Stamina Surge",
+      "Weakness Exploit",
+      "Agitator",
+      "Constitution",
+      "Evade Window"
+    ],
+    "weapon": [
+      "Razor Sharp",
+      "Critical Element",
+      "Critical Boost",
+      "Focus",
+      "Power Prolonger",
+      "Critical Eye"
+    ],
+    "tip": "Match your blades to an elemental weakness and use Marathon Runner to slow the stamina drain in Demon Mode. Leave the mode while you can still dodge and let Stamina Surge speed up recovery.",
+    "sources": [
+      "https://game8.co/games/Monster-Hunter-Wilds/archives/504295#hm_104",
+      "https://manual.capcom.com/mhwilds/ar/ps5/page/4/4/",
+      "https://wilds.mhdb.io/ar/skills/43",
+      "https://game8.co/games/Monster-Hunter-Wilds/archives/500759#hm_103"
+    ]
+  },
+  "hammer": {
+    "name": "Hammer",
+    "armor": [
+      "Weakness Exploit",
+      "Agitator",
+      "Marathon Runner",
+      "Constitution",
+      "Evade Extender",
+      "Partbreaker"
+    ],
+    "weapon": [
+      "Charge Up",
+      "Focus",
+      "Critical Boost",
+      "Slugger",
+      "Attack Boost"
+    ],
+    "tip": "Aim charged blows at the head for a stun. Choose Charge Up for harder hits and more stun buildup, or prioritize Focus if the head keeps moving out of reach before you finish charging.",
+    "sources": [
+      "https://game8.co/games/Monster-Hunter-Wilds/archives/504295#hm_105",
+      "https://manual.capcom.com/mhwilds/ar/ps5/page/4/5/",
+      "https://wilds.mhdb.io/ar/skills/83",
+      "https://game8.co/games/Monster-Hunter-Wilds/archives/500759#hm_104"
+    ]
+  },
+  "hunting-horn": {
+    "name": "Hunting Horn",
+    "armor": [
+      "Agitator",
+      "Burst",
+      "Weakness Exploit",
+      "Maximum Might",
+      "Earplugs",
+      "Evade Extender"
+    ],
+    "weapon": [
+      "Horn Maestro",
+      "Attack Boost",
+      "Slugger",
+      "Handicraft",
+      "Critical Boost"
+    ],
+    "tip": "Place an Echo Bubble under the monster and play your melodies there to deal damage as you perform. Horn Maestro extends melody effects, but you lose that extension when you swap weapons.",
+    "sources": [
+      "https://game8.co/games/Monster-Hunter-Wilds/archives/504295#hm_106",
+      "https://manual.capcom.com/mhwilds/ar/ps5/page/4/6/",
+      "https://wilds.mhdb.io/ar/skills/29",
+      "https://wilds.mhdb.io/en/skills/29",
+      "https://game8.co/games/Monster-Hunter-Wilds/archives/500759#hm_105"
+    ]
+  },
+  "lance": {
+    "name": "Lance",
+    "armor": [
+      "Weakness Exploit",
+      "Agitator",
+      "Burst",
+      "Constitution",
+      "Evade Extender",
+      "Flayer"
+    ],
+    "weapon": [
+      "Offensive Guard",
+      "Guard",
+      "Critical Boost",
+      "Attack Boost",
+      "Guard Up",
+      "Master's Touch"
+    ],
+    "tip": "Time a block just before impact to trigger Offensive Guard, then counter with thrusts to a weak spot. If blocking pushes you too far back to respond, raise Guard first.",
+    "sources": [
+      "https://game8.co/games/Monster-Hunter-Wilds/archives/504295#hm_107",
+      "https://www.monsterhunter.com/wilds/en-us/hunting/weapon/",
+      "https://manual.capcom.com/mhwilds/ar/ps5/page/1/1/",
+      "https://wilds.mhdb.io/ar/skills/59",
+      "https://game8.co/games/Monster-Hunter-Wilds/archives/500759#hm_106"
+    ]
+  },
+  "gunlance": {
+    "name": "Gunlance",
+    "armor": [
+      "Burst",
+      "Agitator",
+      "Evade Extender",
+      "Counterstrike",
+      "Earplugs",
+      "Divine Blessing"
+    ],
+    "weapon": [
+      "Artillery",
+      "Load Shells",
+      "Offensive Guard",
+      "Guard",
+      "Guard Up"
+    ],
+    "tip": "For shelling, prioritize Artillery and take Load Shells to level 2 for an extra shell before investing in affinity. Sidestep into range and save Burst Fire for a longer opening.",
+    "sources": [
+      "https://game8.co/games/Monster-Hunter-Wilds/archives/504295#hm_108",
+      "https://www.monsterhunter.com/wilds/en-us/hunting/weapon/",
+      "https://manual.capcom.com/mhwilds/ar/ps5/page/1/1/",
+      "https://wilds.mhdb.io/ar/skills/109",
+      "https://game8.co/games/Monster-Hunter-Wilds/archives/500759#hm_107",
+      "https://game8.co/games/Monster-Hunter-Wilds/archives/501585"
+    ]
+  },
+  "switch-axe": {
+    "name": "Switch Axe",
+    "armor": [
+      "Burst",
+      "Weakness Exploit",
+      "Agitator",
+      "Evade Extender",
+      "Counterstrike",
+      "Maximum Might"
+    ],
+    "weapon": [
+      "Power Prolonger",
+      "Rapid Morph",
+      "Focus",
+      "Razor Sharp",
+      "Critical Boost",
+      "Attack Boost"
+    ],
+    "tip": "Refill the Switch Gauge with axe attacks, then switch to sword when the monster is within reach. Favor Rapid Morph if you switch often, or Power Prolonger if you spend long stretches in Amped State.",
+    "sources": [
+      "https://game8.co/games/Monster-Hunter-Wilds/archives/504295#hm_109",
+      "https://manual.capcom.com/mhwilds/ar/ps5/page/4/9/",
+      "https://wilds.mhdb.io/ar/skills/7",
+      "https://game8.co/games/Monster-Hunter-Wilds/archives/500759#hm_108"
+    ]
+  },
+  "charge-blade": {
+    "name": "Charge Blade",
+    "armor": [
+      "Burst",
+      "Agitator",
+      "Weakness Exploit",
+      "Maximum Might",
+      "Evade Extender",
+      "Flayer"
+    ],
+    "weapon": [
+      "Load Shells",
+      "Power Prolonger",
+      "Offensive Guard",
+      "Guard",
+      "Artillery",
+      "Rapid Morph",
+      "Razor Sharp"
+    ],
+    "tip": "With Load Shells level 2, charge five phials as soon as the gauge turns yellow. Use Artillery for Impact Phials, but boost the matching element instead for Element Phials.",
+    "sources": [
+      "https://game8.co/games/Monster-Hunter-Wilds/archives/504295#hm_110",
+      "https://manual.capcom.com/mhwilds/ar/ps5/page/4/10/",
+      "https://wilds.mhdb.io/ar/skills/109",
+      "https://game8.co/games/Monster-Hunter-Wilds/archives/501585",
+      "https://game8.co/games/Monster-Hunter-Wilds/archives/500759#hm_109"
+    ]
+  },
+  "insect-glaive": {
+    "name": "Insect Glaive",
+    "armor": [
+      "Burst",
+      "Weakness Exploit",
+      "Agitator",
+      "Constitution",
+      "Evade Extender",
+      "Maximum Might"
+    ],
+    "weapon": [
+      "Power Prolonger",
+      "Critical Boost",
+      "Razor Sharp",
+      "Airborne",
+      "Focus",
+      "Attack Boost"
+    ],
+    "tip": "Collect red, white and orange extracts with your Kinsect and use Power Prolonger to keep their bonuses longer. If you mostly fight on the ground, prioritize Razor Sharp over Airborne.",
+    "sources": [
+      "https://game8.co/games/Monster-Hunter-Wilds/archives/504295#hm_111",
+      "https://manual.capcom.com/mhwilds/ar/ps5/page/4/11/",
+      "https://wilds.mhdb.io/ar/skills/104",
+      "https://game8.co/games/Monster-Hunter-Wilds/archives/500759#hm_110"
+    ]
+  },
+  "bow": {
+    "name": "Bow",
+    "armor": [
+      "Constitution",
+      "Stamina Surge",
+      "Weakness Exploit",
+      "Burst",
+      "Agitator",
+      "Evade Window"
+    ],
+    "weapon": [
+      "Spread/Power Shots",
+      "Critical Element",
+      "Critical Boost",
+      "Ballistics",
+      "Tetrad Shot"
+    ],
+    "tip": "Use Constitution and Stamina Surge to keep enough stamina for a sidestep after each volley. Take Spread/Power Shots if you finish with Power Shots, or Ballistics if the monster often moves beyond critical range.",
+    "sources": [
+      "https://game8.co/games/Monster-Hunter-Wilds/archives/504295#hm_112",
+      "https://manual.capcom.com/mhwilds/ar/ps5/page/8/3/",
+      "https://wilds.mhdb.io/ar/skills/14",
+      "https://game8.co/games/Monster-Hunter-Wilds/archives/500759#hm_111"
+    ]
+  },
+  "light-bowgun": {
+    "name": "Light Bowgun",
+    "armor": [
+      "Burst",
+      "Maximum Might",
+      "Weakness Exploit",
+      "Agitator",
+      "Evade Extender",
+      "Evade Window"
+    ],
+    "weapon": [
+      "Rapid Fire Up",
+      "Ballistics",
+      "Tetrad Shot",
+      "Opening Shot",
+      "Critical Boost",
+      "Attack Boost"
+    ],
+    "tip": "Check that your main ammo supports Rapid Fire before taking Rapid Fire Up. Aim your bursts at a weak spot, then land regular shots to refill the gauge while you reposition.",
+    "sources": [
+      "https://game8.co/games/Monster-Hunter-Wilds/archives/504295#hm_113",
+      "https://manual.capcom.com/mhwilds/ar/ps5/page/4/12/",
+      "https://wilds.mhdb.io/ar/skills/23",
+      "https://game8.co/games/Monster-Hunter-Wilds/archives/500759#hm_112"
+    ]
+  },
+  "heavy-bowgun": {
+    "name": "Heavy Bowgun",
+    "armor": [
+      "Maximum Might",
+      "Agitator",
+      "Burst",
+      "Weakness Exploit",
+      "Evade Extender",
+      "Divine Blessing"
+    ],
+    "weapon": [
+      "Ballistics",
+      "Tetrad Shot",
+      "Opening Shot",
+      "Special Ammo Boost",
+      "Guard",
+      "Critical Boost"
+    ],
+    "tip": "Stay in critical range and fire at least four rounds before reloading to benefit from Tetrad Shot. If your main ammo has a smaller magazine, choose Opening Shot instead and reload after the monster attacks.",
+    "sources": [
+      "https://game8.co/games/Monster-Hunter-Wilds/archives/504295#hm_114",
+      "https://manual.capcom.com/mhwilds/ar/ps5/page/8/3/",
+      "https://wilds.mhdb.io/ar/skills/137",
+      "https://www.monsterhunter.com/wilds/en-us/hunting/weapon/"
+    ]
+  }
+}

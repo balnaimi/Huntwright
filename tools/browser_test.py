@@ -90,6 +90,60 @@ with sync_playwright() as p:
         page.locator('#card .name').wait_for()
         assert 'guest=1' in page.url and page.locator('#campBar').count() == 0
         assert 'guest=1' in page.locator('a[hreflang]').get_attribute('href')
+        primary = page.locator('[data-hand="0"]')
+        secondary = page.locator('[data-hand="1"]')
+        choices = primary.locator('option').evaluate_all('els => els.map(el => el.value)')
+        assert len(set(choices)) == 14
+        if lang == 'en':
+            decoded = page.evaluate("""async () => {
+              const {images} = await (await fetch('./data/forge-art.json')).json();
+              for(let i=0; i<images.length; i+=20) {
+                await Promise.all(images.slice(i,i+20).map(async url => {
+                  const image = new Image();
+                  image.src = url;
+                  await image.decode();
+                  if(!image.naturalWidth || !image.naturalHeight) throw Error('Invalid illustration');
+                }));
+              }
+              return images.length;
+            }""")
+            print('Decoded', decoded, 'paired weapon and jewel images')
+        secondary.select_option('bow')
+        for weapon in choices:
+            primary.select_option(weapon)
+            assert page.locator('.forge-gear [data-piece]').count() >= 7, (lang, weapon, errors[:1])
+            assert page.locator('.forge-gear img.forge-pic').count() >= 7
+            assert page.locator('.forge-gear').evaluate("el => !/undefined|NaN/.test(el.innerText)")
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), weapon
+        primary.select_option('hammer')
+        page.locator('[data-view="jewels"]').evaluate('el => el.click()')
+        page.locator('.forge-sockets img').first.evaluate('el => el.click()')
+        page.locator('#gearDialog img').evaluate('el => el.decode()')
+        page.keyboard.press('Escape')
+        page.locator('[data-view="prep"]').evaluate('el => el.click()')
+        assert page.locator('.forge-prep').is_visible() and page.locator('[data-prep]').count() >= 8
+        page.locator('[data-mode="0"]').evaluate('el => el.click()')
+        assert not page.locator('.forge-sockets img').count()
+        page.locator('[data-mode="1"]').evaluate('el => el.click()')
+        page.locator('[data-view="gear"]').evaluate('el => el.click()')
+        page.locator('[data-switch]').evaluate('b => b.click()')
+        assert primary.input_value() == 'bow' and secondary.input_value() == 'hammer'
+        page.locator('[data-switch]').evaluate('b => b.click()')
+        page.locator('.alternatives').evaluate('el => el.open = true')
+        page.locator('[data-alternative]').first.wait_for(state='attached')
+        page.locator('.forge-section img').evaluate_all('els => Promise.all(els.map(e => e.decode()))')
+        for selector in ('.forge-gear img.forge-pic', '.alternatives img.forge-pic'):
+            thumb = page.locator(selector).first
+            thumb.evaluate('el => el.click()')
+            zoom = page.locator('#gearDialog img')
+            zoom.wait_for(timeout=5000)
+            assert zoom.get_attribute('src') == thumb.get_attribute('src')
+            page.keyboard.press('Escape')
+        page.locator('a[hreflang]').click()
+        page.locator(f'html[lang={lang}] [data-hand]').first.wait_for(state='attached')
+        assert 'guest=1' in page.url and 'main=hammer' in page.url and 'reserve=bow' in page.url
+        assert primary.input_value() == 'hammer' and secondary.input_value() == 'bow'
+        assert page.locator('#campBar').count() == 0
         page.goto(base + 'guide.html?verify&ui=' + lang)
         page.locator('body[data-test]').wait_for(state='attached', timeout=90000)
         result = page.evaluate('document.body.dataset.test')

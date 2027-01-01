@@ -2,6 +2,12 @@
 
 One entry per release. Versions follow major.minor.patch.
 
+## [0.6.0] - 2027-01-01
+
+- Plan primary and reserve weapons across all 14 classes, with rank-aware recommendations and temporary equipment alternatives.
+- Keep the original dual Great Sword guide. Generate other pairs with shared armor, separate socket layouts, class notes, material plans and bilingual labels. Save both choices locally and include them in shared links.
+- Compare a single replacement, with spare inventory prioritized when a journal is connected. Distinguish shared artwork and keep the original illustrations.
+
 ## [0.5.0] - 2027-01-01
 
 - Introduce Huntwright on GitHub Pages with a choice of browser access or Windows and Linux downloads from GitHub Releases.

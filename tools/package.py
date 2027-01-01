@@ -79,6 +79,7 @@ the following terms:
 
 # Review new public payload names here rather than copying an unchecked tree.
 FILES = set('''package.json guide.html icon.png main.cjs preload.cjs resources.js release.json
+    forge.js fitting.js data/forge-art.json data/forge.json
     guide.js guide.css data/guide.json data/library.json data/inventory-art.json locales/ar.json HunterJournal.lua NOTICE.md
     engine/engine.py engine/importer.py engine/planner.py engine/plain_wilds.py engine/resources.py
     engine/data/builds.json engine/data/catalog.json engine/data/lookup.json engine/data/research.json'''.split())

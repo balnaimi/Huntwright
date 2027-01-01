@@ -28,6 +28,24 @@ for name in files:
 
 pack = json.loads(read(AR, ref))
 keys = set(pack['strings'])
+profiles = json.loads(read('web/data/profiles.json', ref))
+translations = pack['forge']
+for field in ('types', 'tips'):
+    if set(translations[field]) != set(profiles) or not all(translations[field].values()):
+        sys.exit('Incomplete weapon localization: ' + field)
+for key in re.findall(r"""\bt\(\s*['"](\w+)['"]""", read('web/fitting.js', ref)):
+    if not translations.get(key):
+        sys.exit('Missing fitting room translation: ' + key)
+forge = json.loads(read('web/data/forge-art.json', ref))
+weapons = json.loads(read('web/data/weapons.json', ref))
+if not set(weapons) <= set(forge['art']) or set(forge['art']) != set(forge['sources']):
+    sys.exit('Incomplete equipment artwork or credits')
+for key, i in forge['art'].items():
+    source = forge['sources'][key]
+    if not (0 <= i < len(forge['images']) and source['url'].startswith('https://')
+            and isinstance(source['shared'], bool) and forge['images'][i].startswith('data:image/webp;base64,')):
+        sys.exit('Invalid image or source: ' + key)
+print(f"Checked {len(weapons)} weapon facts and {len(forge['art'])} image assignments")
 for name in ('web/data/guide.json', 'web/data/library.json', 'web/guide.js', 'desktop/main.cjs'):
     used = set(re.findall(r'(?:@ar:|arabic\(")([\w-]+)', read(name, ref)))
     if used - keys:

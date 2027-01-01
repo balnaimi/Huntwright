@@ -5080,3 +5080,87 @@ body .cInvite .cGuideHelp {
     display: none;
   }
 }
+
+/* Weapon selection, cut from the same paper as the field guide. */
+.armory,
+.forge-brief {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  gap: 8px;
+  align-items: end;
+  margin-block: 10px;
+}
+.armory label,
+.forge-section small {
+  display: block;
+  color: #654020;
+  font-size: .83rem;
+  font-weight: 700;
+}
+.armory select {
+  display: block;
+  margin-top: 3px;
+  width: 100%;
+  font: inherit;
+  color: #253f31;
+  background: #faeac29e;
+  border: 1px solid #946839;
+  padding: 6px;
+  min-height: 44px;
+  border-radius: 3px;
+}
+.armory button {
+  grid-column: 2;
+  grid-row: 1;
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 1.2rem;
+}
+#card .armory button, #card .forge-brief button {
+  background:#28483d;
+  color:#fff0c4;
+  border:1px solid #775332;
+}
+#card .armory button:hover:not(:disabled), #card .forge-brief button:hover {background:#683224;}
+#card .forge-brief button strong {color:#fff7d9;}
+.armory button:disabled {opacity:.54; cursor:default;}
+.armory select:focus-visible,
+.forge-section img:focus-visible {outline: 3px solid #813824;}
+.forge-brief {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: stretch;
+}
+.forge-brief button {display:flex; align-items:center; gap:6px; padding:5px; text-align:start; font-size:.8rem; white-space:normal;}
+.forge-brief strong {display:block; font-size:.94rem;}
+.forge-section,
+.forge-brief {min-width:0; overflow-wrap:anywhere;}
+.forge-section {
+  border-block-start: 1px solid #85603e82;
+  padding-block: 10px;
+  margin-block: 6px;
+  line-height: 1.58;
+  font-size: .94rem;
+}
+.forge-section h4 {margin: 6px 0; font-size: 1.04rem; color: #294736;}
+.forge-section p {margin:6px 0;}
+.forge-section summary {cursor:pointer; font-weight:700; padding:8px 0; color:#70351f;}
+.forge-item {
+  display:grid;
+  grid-template-columns: clamp(62px,8vw,106px) minmax(0,1fr);
+  gap:13px;
+  padding-block:12px;
+  border-block-start:1px dotted #71502f9e;
+}
+.forge-item>div:first-child {text-align:center;}
+.forge-section img {cursor:zoom-in;}
+.forge-pic {width:100%; aspect-ratio:1; object-fit:contain;}
+.forge-brief img {width:clamp(38px,5vw,65px);}
+.forge-gem {width:36px; height:36px; object-fit:contain;}
+.forge-socket {display:flex; gap:6px; align-items:center; flex-wrap:wrap; padding:6px; border-bottom:1px dotted #825e4270;}
+.forge-section a {text-decoration:underline; text-underline-offset:3px;}
+@media (max-width:560px) {
+  .armory {gap:4px;}
+  .armory select {font-size:.8rem; padding-inline:2px;}
+  .forge-brief button {flex-direction:column; text-align:center;}
+  .forge-item {gap:8px;}
+}

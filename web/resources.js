@@ -30,6 +30,8 @@ export async function loadGuide() {
       arabic,
       release,
       home: locale.home,
+      forgeLocale: locale.forge,
+      engineLocale: locale.engine,
     };
   } catch (error) {
     const label = document.getElementById("loadState");
