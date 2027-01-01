@@ -36,6 +36,7 @@ export async function loadGuide() {
       release,
       home: locale.home,
       trailLocale: locale.trail,
+      atlasLocale: { names: locale.atlasNames, notes: locale.atlasNotes, ui: locale.atlasUI },
       forgeLocale: locale.forge,
       engineLocale: locale.engine,
     };

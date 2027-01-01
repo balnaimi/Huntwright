@@ -2,6 +2,10 @@
 
 One entry per release. Versions follow major.minor.patch.
 
+## [0.18.0] - 2027-01-01
+
+- Browse the bilingual Wilds Atlas offline, follow material and monster links without leaving a build, and search quests, rewards and equipment in either language.
+
 ## [0.17.0] - 2027-01-01
 
 - Open each build item in place to see its own cost, upgrade steps and material locations. Add Bulaqchi gathering areas and cover the remaining planner ingredients.

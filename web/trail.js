@@ -1,5 +1,6 @@
 // The short path and the full journal use the same equipment and illustrations.
 const english = {
+  atlas: "Atlas",
   startGear: "Starter",
   sampleAttack: "Suggested",
   trial: "First drill",
@@ -506,6 +507,10 @@ export function startTrail({
   const t = ar ? locale : english;
   const root = document.getElementById("trail");
   const nav = document.getElementById("viewMode");
+  const atlas = document.getElementById("openAtlas");
+  atlas.textContent = t.atlas;
+  atlas.hidden = false;
+  if (loadFull) atlas.onclick = () => loadFull("#openAtlas");
   const language = document.getElementById("trailLanguage");
   const { kinds, type, photo, credit, goalFor, label } = fitting.trail;
   const prefix = (guest ? "guest:" : "") + "huntwright-trail:";
@@ -1173,6 +1178,7 @@ export function startTrail({
     sync();
   }
   return { sync, dispose() {
+    atlas.onclick = null;
     window.removeEventListener("pageshow", checkRevision);
     window.removeEventListener("popstate", restore);
   } };

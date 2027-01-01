@@ -1,7 +1,8 @@
+import { installAtlas } from "./atlas.js";
 import { loadGuide } from "./resources.js";
 import { fittingRoom } from "./fitting.js";
 import { startTrail } from "./trail.js";
-const { guide, library, release, arabic, forgeLocale, engineLocale, trailLocale, equipment } = await loadGuide();
+const { guide, library, release, arabic, forgeLocale, engineLocale, trailLocale, atlasLocale, equipment } = await loadGuide();
 const initialHash = location.hash;
 const campState = history.state;
 let simpleGuide;
@@ -1098,7 +1099,7 @@ function rankName(k) {
 }
 function jewel(s) {
   const j = jewels[s[3]];
-  return `<li class="gs-jewel" data-slot="${s[2]}" data-size="${j?.size || 0}"><span class="gs-fit">${capSlots(s)}</span>${j ? `${img(decorationIcons[j.name], "jewel-pic", N(j.name))}${ext(j.url, N(j.name))}<span class="jewel-size">${L(arabic("jewel_size_e9f7b1202c"), "Jewel size")} ${b("[" + j.size + "]")}</span>${statBonus(N(j.skill), j.level)}<span class="jewel-why"><strong>${L(arabic("why__201363a677"), "Why?")}</strong> ${esc(jewelNotes[j.skill][ar ? 0 : 1])}</span>` : L(arabic("leave_empty_73cd1cfbb8"), "Leave empty")}</li>`;
+  return `<li class="gs-jewel" data-slot="${s[2]}" data-size="${j?.size || 0}"><span class="gs-fit">${capSlots(s)}</span>${j ? `${img(decorationIcons[j.name], "jewel-pic", N(j.name))}${fitting.trail.atlasLink(j.name, b(N(j.name)))}<span class="jewel-size">${L(arabic("jewel_size_e9f7b1202c"), "Jewel size")} ${b("[" + j.size + "]")}</span>${statBonus(N(j.skill), j.level)}<span class="jewel-why"><strong>${L(arabic("why__201363a677"), "Why?")}</strong> ${esc(jewelNotes[j.skill][ar ? 0 : 1])}</span>` : L(arabic("leave_empty_73cd1cfbb8"), "Leave empty")}</li>`;
 }
 const action = L(
   arabic("charge_when_you_have_an_opening_and_use_fo_9d8ed4c3c6"),
@@ -1183,7 +1184,7 @@ function compareWaist(m) {
   if (m.slug !== "guardian-arkveld" || rank !== 1 || mode !== 1) return "";
   const c = waistCompare;
   const sk = (x) => b(gameAr ? c.names[x] || N(x) : x);
-  return `<details open class="compare"><summary>${L(arabic("rey_sandcoil_comparing_the_two_variants_78e27fc3cc"), "Rey Sandcoil: comparing the two variants")}</summary><div class="compare-grid"><div>${img(armor["Rey Sandcoil β"].art, "", L(c.beta[2], c.beta[1]))}${ext(c.beta[0], L(c.beta[2], c.beta[1]))}<p>${L(arabic("defense_60_slots_3_and_1__7f8da4a1ff"), "Defense 60 · slots [3] and [1]")}</p><p>${sk("Stun Resistance")} 2 · ${sk("Stamina Surge")} 1</p></div><div>${img(c.art, "", L(c.gamma[2], c.gamma[1]))}${ext(c.gamma[0], L(c.gamma[2], c.gamma[1]))}<p>${L(arabic("defense_68_no_slots_46cc63d994"), "Defense 68 · no slots")}</p><p>${sk("Latent Power")} 2 · ${sk("Maximum Might")} 2</p></div></div><p>${L(arabic("both_have_0_dragon_resistance_is_an_offens_acb816e54f"), "Both have 0 dragon resistance. γ is an offensive option with conditional affinity; β fits this build because its Steadfast Jewel completes Stun Resistance 3. A straight swap drops it to 0 in this loadout.")}</p><p>${ext(c.artUrl, L(arabic("source_for_the_image_fcec20d04d"), "Source for the γ image"))}</p></details>`;
+  return `<details open class="compare"><summary>${L(arabic("rey_sandcoil_comparing_the_two_variants_78e27fc3cc"), "Rey Sandcoil: comparing the two variants")}</summary><div class="compare-grid"><div>${img(armor["Rey Sandcoil β"].art, "", L(c.beta[2], c.beta[1]))}${fitting.trail.atlasLink(c.beta[1], b(L(c.beta[2], c.beta[1])))}<p>${L(arabic("defense_60_slots_3_and_1__7f8da4a1ff"), "Defense 60 · slots [3] and [1]")}</p><p>${sk("Stun Resistance")} 2 · ${sk("Stamina Surge")} 1</p></div><div>${img(c.art, "", L(c.gamma[2], c.gamma[1]))}${fitting.trail.atlasLink(c.gamma[1], b(L(c.gamma[2], c.gamma[1])))}<p>${L(arabic("defense_68_no_slots_46cc63d994"), "Defense 68 · no slots")}</p><p>${sk("Latent Power")} 2 · ${sk("Maximum Might")} 2</p></div></div><p>${L(arabic("both_have_0_dragon_resistance_is_an_offens_acb816e54f"), "Both have 0 dragon resistance. γ is an offensive option with conditional affinity; β fits this build because its Steadfast Jewel completes Stun Resistance 3. A straight swap drops it to 0 in this loadout.")}</p><p>${ext(c.artUrl, L(arabic("source_for_the_image_fcec20d04d"), "Source for the γ image"))}</p></details>`;
 }
 function wireGearPhotos() {
   card
@@ -1227,7 +1228,7 @@ function guardianPouch(m, v) {
       .filter((x) => x.opt === k)
       .map(
         (x) =>
-          `<div class="pouch-item">${img(x.icon, "", G(x.ar, x.en))}<div><strong>${ext(L(x.srcAR, x.srcEN), G(x.ar, x.en))}</strong> <bdi class="quantity" dir="ltr">×${x.q}</bdi><p>${esc(x.slug === "nulberry" && (mode === 0 || rank === 0) ? L(arabic("removes_dragonblight_which_disables_your_w_115d3e08cf"), "Removes Dragonblight, which disables your weapon element. Keep it on the radial menu.") : L(x.whyAR, x.whyEN))}</p></div></div>`,
+          `<div class="pouch-item">${img(x.icon, "", G(x.ar, x.en))}<div><strong>${fitting.trail.atlasLink(x.en, b(G(x.ar, x.en)))}</strong> <bdi class="quantity" dir="ltr">×${x.q}</bdi><p>${esc(x.slug === "nulberry" && (mode === 0 || rank === 0) ? L(arabic("removes_dragonblight_which_disables_your_w_115d3e08cf"), "Removes Dragonblight, which disables your weapon element. Keep it on the radial menu.") : L(x.whyAR, x.whyEN))}</p></div></div>`,
       )
       .join("")}</div>`;
   return `<section class="pouch" id="guardian-pouch"><h3>${L(arabic("guardian_arkveld_item_pouch_fd492590b4"), "Guardian Arkveld item pouch")}</h3><p class="quiet">${L(arabic("suggested_amounts_per_hunt_not_required_ca_00f217ff0c"), "Suggested amounts per hunt, not required carry limits.")}</p><h4>${L(arabic("essentials_d067c6b772"), "Essentials")}</h4>${showGroup(0)}<h4>${L(arabic("optional_b185204100"), "Optional")}</h4>${showGroup(1)}<p class="quiet">${ext(guardianBagSource, L(arabic("encounter_loadout_reference_e60b5f823d"), "Encounter loadout reference"))}</p></section>`;
@@ -1327,7 +1328,7 @@ function show(m, k = prefer) {
   const extra = (M) => {
     const x = M.mizutsuneExtra;
     const ss = g.armorTotals.find(([n]) => n === "Evade Window")?.[1] || 0;
-    return `<p class="transcended-why">${L(arabic("after_armor_transcendence_sockets_2_and_1__77f4c034ce"), "After Armor Transcendence: sockets [2] and [1]. Keep your [1] jewel and use the extra slot for")} ${img(x.img, "transcended-pic", G(x.ar, x.name))}${ext(x.url, G(x.ar, x.name))} <span class="transcended-size">[2]</span> · ${b(N("Evade Window"))} ${stepValues(ss, ss + 1)}. ${L(arabic("extends_dodge_invulnerability_not_dodge_di_6923a4137a"), "Extends dodge invulnerability, not dodge distance.")} ${ext(x.source, L(arabic("socket_reference_3cfe6b8c09"), "Socket reference"))}</p>`;
+    return `<p class="transcended-why">${L(arabic("after_armor_transcendence_sockets_2_and_1__77f4c034ce"), "After Armor Transcendence: sockets [2] and [1]. Keep your [1] jewel and use the extra slot for")} ${img(x.img, "transcended-pic", G(x.ar, x.name))}${fitting.trail.atlasLink(x.name, b(G(x.ar, x.name)))} <span class="transcended-size">[2]</span> · ${b(N("Evade Window"))} ${stepValues(ss, ss + 1)}. ${L(arabic("extends_dodge_invulnerability_not_dodge_di_6923a4137a"), "Extends dodge invulnerability, not dodge distance.")} ${ext(x.source, L(arabic("socket_reference_3cfe6b8c09"), "Socket reference"))}</p>`;
   };
   const gems = v.names
     .map((n, i) => {
@@ -4550,6 +4551,8 @@ simpleGuide = startTrail({
   },
 });
 camp.init();
+installAtlas({ ar, gameAr: () => gameAr, locale: atlasLocale, monsters, plate, fitting, db: equipment.db,
+  b, esc, start: bootParams.get("atlas") });
 function assertArtwork(im) {
   if (!im.naturalWidth || !im.naturalHeight) throw Error("empty image");
   const c = document.createElement("canvas");

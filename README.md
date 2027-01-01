@@ -6,6 +6,12 @@
 
 An unofficial, non-commercial field guide for Monster Hunter Wilds. Pick one of 14 weapon classes. No account or journal is needed. Scout 34 monsters across 116 encounter, rank and gear-stage combinations.
 
+## Wilds Atlas
+
+Open **Atlas** from Camp or the advanced guide. Search in Arabic or English. Selecting a material, monster or quest opens a page over your recipe. **Back** retraces the lookup; **Close** returns to the exact build. Try [Yian Kut-Ku](https://balnaimi.github.io/Huntwright/guide.html?atlas=m18) or [Bulaqchi Carapace](https://balnaimi.github.io/Huntwright/guide.html?atlas=i449).
+
+The desktop application includes the snapshot. The website fetches its own copy on first use. No player data or third-party request is required. The catalogue is not a live event schedule. Each rate applies to one eligible roll. Different reward tables can list different rates for the same action. Missing rates are not estimates or guarantees. Some cosmetic sets and special weapons have no ordinary recipe here.
+
 ## Your first hunt
 
 Open [Camp](https://balnaimi.github.io/Huntwright/guide.html?display=simple). Answer three questions or pick a weapon you already enjoy. Watch the official weapon overview on YouTube if you like. Video links open externally; no player is embedded and the desktop lessons work offline.
@@ -73,5 +79,7 @@ python3 -m http.server --bind 127.0.0.1 --directory dist 8000
 ```
 
 Open `http://127.0.0.1:8000/`. For browser tests, install Playwright in an isolated Python environment, run `python -m playwright install chromium` and `python tools/browser_test.py`. See [Contributing](CONTRIBUTING.md) for versioning and releases.
+
+The checked-in atlas needs no scraper at build time. For a data refresh, `python3 tools/atlas.py SNAPSHOT_DIRECTORY` uses `lxml` and local public source snapshots. Use paired `en-` and `ar-` Wilds MHDB JSON files for monsters, items, locations, missions, skills, weapons, armor, armor-sets, charms and decorations; individual small monster records are `en-smallID.json` and `ar-smallID.json`. Supply matching Kiranico index HTML for monsters, quests, awards, food-skills, kinsects, palico-armor and palico-weapons with those same language prefixes. Palico detail tables are `palico-armorN.html` and `palico-weaponsN.html` in zero-based listing order. Review the curated event rows against the references in NOTICE before updating. Rebuild and run both test suites before publishing.
 
 [Security](SECURITY.md) · [Sources & rights](NOTICE.md)

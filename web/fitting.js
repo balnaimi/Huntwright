@@ -393,7 +393,7 @@ export async function fittingRoom({
     const plan = singleRoute(n);
     return `<details class="piece-craft" data-craft="${esc(n)}" data-tier="${rank ? 1 : 0}">
       <summary>${supply.craft} <span class="craft-price">${money(plan.cost)}</span></summary>
-      <div class="craft-body"></div>${url ? `<small>${ext(url, supply.refGear + " ↗")}</small>` : ""}</details>`;
+      <div class="craft-body"></div>${atlasLink(n, b(label(n)), rank ? "high" : "low")}${url ? `<small>${ext(url, supply.refGear + " ↗")}</small>` : ""}</details>`;
   }
   function showRecipe(sheet) {
     const body = sheet.querySelector(".craft-body");
@@ -526,6 +526,8 @@ export async function fittingRoom({
     const routes = [];
     const seen = new Set();
     for (const [m, rank, method, part, chance, qty] of rows) {
+      // Ignore unused rank variants present in the reward tables.
+      if (!guide.monsters.find((v) => v.title === m)?.full[rank === "high" ? 1 : 0]) continue;
       const key = part.slice(4);
       const foreleg = m === "Chatacabra" && method === "broken-part" &&
         ["left foreleg", "right foreleg"].includes(terms[key]);
@@ -541,13 +543,15 @@ export async function fittingRoom({
     routes.sort((a, b) => priority(a) - priority(b) || b.chance - a.chance);
     return { name: n, routes, gather: extra[n] };
   }
+  const atlasLink = (name, text, tier = "") =>
+    `<button type="button" class="atlas-link" data-atlas="${esc(name)}" data-rank="${tier}" aria-haspopup="dialog">${text}</button>`;
   function fieldHeader(route, diagram) {
     const { m, rank } = route;
     const target = guide.monsters.find((v) => v.title === m);
     const quest = m === "Chatacabra" && rank === "low";
-    return `<div class="mat-hunt"><div><strong>${named(m)}</strong> · ${rankText(rank)}
+    return `<div class="mat-hunt"><div><strong>${atlasLink(m, named(m), rank)}</strong> · ${rankText(rank)}
       <div>${area(m)}</div></div>${diagram && diagram(target) ? `<button type="button" data-source-map="${target.slug}">${supply.guide}</button>` : ""}</div>
-      ${quest ? `<div class="mat-quest">${ext(references[ar ? "arQ" : "questEN"], supply.quest + " ↗")}</div>` : ""}`;
+      ${quest ? `<div class="mat-quest">${atlasLink("Beware the Chatacabra", b(supply.quest), rank)}</div>` : ""}`;
   }
   function fieldLine(r) {
     return `<div class="mat-action"><span>${r.action}</span>${r.special ? "" : rate(r.chance, r.qty)}</div>${r.special ? `<small>${supply.specific}</small>` : ""}`;
@@ -567,7 +571,7 @@ export async function fittingRoom({
       let headline = "", action = "", notes = "";
       if (gather) {
         const { method, target, region, rank: tier, source } = gather;
-        headline = [target && b(gameAr() ? locale.supply[target] : target), tier && rankText(tier), region && mapped(region)].filter(Boolean).join(" · ");
+        headline = [target && atlasLink(target, b(gameAr() ? locale.supply[target] : target), tier), tier && rankText(tier), region && mapped(region)].filter(Boolean).join(" · ");
         action = `<div class="mat-action"><span>${supply[method]}</span>${rate(gather.rate, 1)}</div>`;
         if (tier === "low" && region) notes += `<div>${supply.story}</div>`;
         notes += refLink(source);
@@ -579,17 +583,13 @@ export async function fittingRoom({
       let last = gather ? null : best;
       for (const r of routes.slice(gather ? 0 : 1)) {
         if (last?.m !== r.m || last.rank !== r.rank)
-          notes += `<div class="mat-other">${named(r.m)} · ${rankText(r.rank)} · ${area(r.m)}</div>`;
+          notes += `<div class="mat-other">${atlasLink(r.m, named(r.m), r.rank)} · ${rankText(r.rank)} · ${area(r.m)}</div>`;
         notes += fieldLine(r);
         last = r;
       }
-      if (best) {
-        const target = guide.monsters.find((v) => v.title === best.m);
-        const url = best.m === "Chatacabra" ? references[ar ? "arChat" : "ch3"] : guide.refs[target.source][0];
-        notes += ext(url, label(best.m) + " ↗");
-      }
+      if (best) notes += atlasLink(best.m, named(best.m), best.rank);
       return `<section class="mat-row" data-material="${esc(name)}">
-        <div class="mat-name"><strong>${named(name)}</strong> ${number("×" + q)}</div>
+        <div class="mat-name"><strong>${atlasLink(name, named(name), rank ? "high" : "low")}</strong> ${number("×" + q)}</div>
         ${headline ? `<div class="mat-place">${headline}</div>` : ""}${action}
         ${notes ? `<details class="mat-notes"><summary>${supply.notes}</summary>${notes}</details>` : ""}</section>`;
     }).join("")}${rates ? `<small class="mat-rule">${supply.per}</small>` : ""}</section>`;
@@ -850,7 +850,7 @@ export async function fittingRoom({
       },
       displayedAttack: (n) => info[n].attack,
       rawAttack: (n) => weapons[n].raw,
-      materialList,
+      materialList, fieldRoute, supply, mapped, atlasLink,
       goalFor(m, kind, stage, armor) {
         const rank = Math.floor(stage / 2);
         if (!m.full[rank])

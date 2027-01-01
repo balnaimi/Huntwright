@@ -10,6 +10,41 @@ const guide = load("guide"),
   art = load("forge-art"),
   cache = load("inventory-art");
 const { info, profiles, base } = db;
+// Every local route must resolve without a fallback to a third-party page.
+{
+  const atlas = load("atlas"), ids = Object.keys(atlas);
+  const locale = JSON.parse(readFileSync(new URL("../dist/locales/ar.json", import.meta.url)));
+  assert.deepEqual(ids.sort(), Object.keys(locale.atlasNames).sort());
+  const ingredients = new Set(), sources = new Set(), labels = new Set();
+  for (const [id, row] of Object.entries(atlas)) {
+    assert(row.n && locale.atlasNames[id] && locale.atlasUI[row.k], id);
+    labels.add(row.n);
+    if (row.text) assert.equal(row.text.length, locale.atlasNotes[id].length);
+    const links = [row.group, ...row.targets || [], ...row.encounters || [], ...row.places || [], ...row.featured || []];
+    for (const [key] of row.skills || []) links.push(key);
+    for (const [prev, , parts] of row.recipes || []) {
+      if (prev) links.push(prev);
+      for (const [key, count] of parts) {
+        assert(count > 0 && atlas[key]?.k === "Items", id);
+        ingredients.add(key);
+      }
+    }
+    for (const key of row.featured || []) sources.add(key);
+    for (const [key, chance, count] of [...row.rewards || [], ...(row.drops || []).map(([k,,,c,q]) => [k,c,q])]) {
+      assert(atlas[key]?.k === "Items" && chance > 0 && chance <= 100 && count > 0, id);
+      sources.add(key);
+    }
+    for (const [, parts] of row.mix || []) links.push(...parts);
+    for (const key of links) if (key != null) assert(atlas[key], id + " -> " + key);
+    if (row.k === "Items" && (row.obtain || row.mix || db.sourcing.extra[row.n] || db.routes[row.n]?.some(
+      ([m, tier]) => guide.monsters.find(t => t.title === m)?.full[Number(tier === "high")]))) sources.add(id);
+  }
+  for (const key of ingredients) assert(sources.has(key), atlas[key].n);
+  for (const k of [...Object.keys(db.formulas), ...Object.keys(db.routes), ...guide.monsters.map(r => r.title)]) assert(labels.has(k), k);
+  assert.equal(atlas.m18.n, "Yian Kut-Ku");
+  assert(atlas.q40.targets.includes("m45") && atlas.m45.drops.some(([k, r, m, p]) => k === "i449" && r === "high" && m === "carve" && p === 100));
+  console.log({ atlas: ids.length, ingredients: ingredients.size, sourcedItems: sources.size });
+}
 function shown(n) {
   return !!(
     guide.weps[n]?.art ||

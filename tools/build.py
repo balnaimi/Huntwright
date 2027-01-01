@@ -8,7 +8,7 @@ from pathlib import Path
 
 from version import ROOT, version
 
-CORE = ('camp.webp', 'yard.webp', 'smithy.webp', 'trail.js', 'forge.js', 'fitting.js', 'data/forge-art.json', 'guide.html', 'guide.js', 'guide.css', 'resources.js', 'icon.png', 'release.json',
+CORE = ('camp.webp', 'yard.webp', 'smithy.webp', 'trail.js', 'atlas.js', 'data/atlas.json', 'forge.js', 'fitting.js', 'data/forge-art.json', 'guide.html', 'guide.js', 'guide.css', 'resources.js', 'icon.png', 'release.json',
         'locales/ar.json', 'data/guide.json', 'data/library.json', 'data/inventory-art.json')
 PUBLIC = CORE + ('index.html', 'home.js', 'home.css', 'entry.js')
 DESKTOP = ('main.cjs', 'preload.cjs', 'HunterJournal.lua')

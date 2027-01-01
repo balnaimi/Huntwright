@@ -410,7 +410,7 @@ with sync_playwright() as p:
         page.goto(base + 'guide.html?ui=' + lang + '&display=simple&help=hurt&weapon=great-sword&stage=0&section=trailGoal')
         page.click('.camp-recipe > summary')
         recipe = page.locator('.camp-recipe')
-        assert recipe.locator('.mat-common .mat-quest a').count() == 1
+        assert recipe.locator('.mat-common .mat-quest [data-atlas]').count() == 1
         assert recipe.locator('.mat-row > .mat-action .mat-rate').all_inner_texts() == ['50%', '100%', '50%']
         assert recipe.locator('.mat-name > .numeric-token').all_inner_texts() == ['×2', '×1', '×2']
         recipe.locator('[data-source-map=chatacabra]').click()
@@ -439,6 +439,34 @@ with sync_playwright() as p:
         ingredient.wait_for()
         assert before == (page.url, len(page.context.pages), page.locator('[data-prep]:checked').count())
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        atlas = page.locator('#wildsAtlas')
+        ingredient.locator('[data-atlas="Bulaqchi"]').first.click()
+        atlas.locator('[data-entry="q40"]').click()
+        assert '×12' in atlas.inner_text()
+        atlas.locator('[data-back]').click()
+        assert '100%' in atlas.inner_text()
+        atlas.locator('[data-close]').click()
+        assert sheet.get_attribute('open') is not None
+        assert before == (page.url, len(page.context.pages), page.locator('[data-prep]:checked').count())
+        page.goto(base + 'guide.html?ui=' + lang + '&display=simple')
+        page.locator('#openAtlas').click()
+        search = atlas.locator('input')
+        search.fill('yian kut ku')
+        atlas.locator('[data-entry="m18"]').click()
+        assert atlas.locator('[data-switch="low"]').count() == 0
+        atlas.locator('[data-part]').first.click()
+        assert atlas.locator('[data-part][aria-pressed=true]').count() == 1
+        atlas.locator('[data-entry="i482"]').click()
+        assert '100%' in atlas.inner_text()
+        assert atlas.locator('.at-body').evaluate('e=>e.scrollWidth<=e.clientWidth')
+        atlas.locator('[data-back]').click()
+        atlas.locator('[data-back]').click()
+        assert search.input_value() == 'yian kut ku'
+        search.fill('Mimiphyta Ticket')
+        atlas.locator('[data-entry="i566"]').click()
+        atlas.locator('[data-entry="e0"]').click()
+        assert 'Kut-Ku Gone Cuckoo' in atlas.inner_text()
+        page.keyboard.press('Escape')
         page.goto(base + 'guide.html?verify&ui=' + lang)
         page.locator('body[data-test]').wait_for(state='attached', timeout=90000)
         result = page.evaluate('document.body.dataset.test')

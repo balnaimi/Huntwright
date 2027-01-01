@@ -386,6 +386,7 @@ async function start() {
       ["guide.js", "text/javascript"],
       ["forge.js", "text/javascript"],
       ["fitting.js", "text/javascript"],
+      ["atlas.js", "text/javascript"],
       ["camp.webp", "image/webp"],
       ["yard.webp", "image/webp"],
       ["smithy.webp", "image/webp"],
@@ -393,7 +394,7 @@ async function start() {
       ["resources.js", "text/javascript"],
       ["guide.css", "text/css"],
       ["icon.png", "image/png"],
-      ...["data/guide", "data/forge", "data/forge-art", "data/library", "data/inventory-art", "locales/ar", "release"].map((n) => [
+      ...["data/guide", "data/atlas", "data/forge", "data/forge-art", "data/library", "data/inventory-art", "locales/ar", "release"].map((n) => [
         n + ".json",
         "application/json",
       ]),

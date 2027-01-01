@@ -5693,3 +5693,55 @@ body .cInvite .cGuideHelp {
   .mat-list .mat-row,.mat-list .mat-common {padding:8px}
   .mat-action>span:first-child {flex-basis:8rem}
 }
+/* A second leaf over the open recipe, not a second page. */
+#openAtlas {min-height:44px;padding:4px 12px;font-weight:bold;color:#ffe5ae;background:#173734;border:1px solid #d7b87896;border-radius:3px}
+#openAtlas:hover {background:#30534b}
+#trail .atlas-link,body .atlas-link {font:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px;text-align:start;max-width:100%;padding:2px 0;color:inherit;line-height:inherit;min-height:0;background:none;border:0;box-shadow:none;overflow-wrap:anywhere}
+body .atlas-link:hover,#trail .atlas-link:hover {text-decoration-style:solid;filter:brightness(1.2)}
+body:has(#wildsAtlas[open]) {overflow:hidden}
+#wildsAtlas {padding:0;position:fixed;inset:0;margin:auto;width:min(820px,96vw);max-width:none;max-height:92dvh;border:2px solid #bb9c64;border-radius:6px;color:#302c20;background:radial-gradient(ellipse at top,#fff6de,#e6d4ae);box-shadow:0 20px 60px #080f0fe6;overflow:hidden;text-align:start;line-height:1.55;font-size:1rem}
+#wildsAtlas[open] {display:flex;flex-direction:column}
+#wildsAtlas::backdrop {background:#051514bb;backdrop-filter:blur(3px)}
+#wildsAtlas header {display:flex;align-items:center;gap:8px;flex:none;position:static;padding:8px 14px;background:linear-gradient(115deg,#132e2d,#2b4940);color:#ffedbf;border-bottom:2px solid #b99e66}
+#wildsAtlas header strong {font-size:1.22rem}
+#wildsAtlas [data-close] {margin-inline-start:auto}
+#wildsAtlas button,.at-search input,.at-search select {color:inherit;font:inherit;border:1px solid #98825c80;background:#fffbef87;padding:7px 12px;border-radius:4px;box-shadow:none;min-width:0;min-height:44px}
+#wildsAtlas header button,#wildsAtlas button[aria-pressed=true] {background:#18332e;color:#ffedbf;border-color:#cfb17a}
+#wildsAtlas button:hover {box-shadow:inset 0 0 0 2px #b98740}
+#wildsAtlas :focus-visible {outline:3px solid #b37528;outline-offset:-3px}
+#wildsAtlas .at-body {overflow:auto;overscroll-behavior:contain;min-height:0;min-width:0;padding:18px 24px 32px;overflow-wrap:anywhere}
+#wildsAtlas .at-search {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) auto;align-items:center;gap:8px;margin-bottom:12px}
+#wildsAtlas .at-count {font-variant-numeric:tabular-nums;color:#61421d}
+#wildsAtlas .at-grid {display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+#wildsAtlas .at-row {display:flex;align-items:center;justify-content:flex-start;width:100%;gap:10px;text-align:start;min-width:0;line-height:1.4;flex-wrap:wrap}
+#wildsAtlas .at-row span {flex:1 1 9rem;min-width:0}
+#wildsAtlas .at-row small,#wildsAtlas .at-title small {display:block;color:#70573a;font-size:.9rem;line-height:1.5}
+#wildsAtlas .at-row img,#wildsAtlas .at-title img {width:42px;height:42px;object-fit:contain;flex-shrink:0}
+#wildsAtlas .at-title img {width:68px;height:68px}
+#wildsAtlas .at-row em {font-style:normal;color:#175044;font-weight:bold;max-width:100%}
+#wildsAtlas .at-title,#wildsAtlas .at-stats,#wildsAtlas .at-tabs {display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;margin-bottom:10px}
+#wildsAtlas .at-title>div {flex:1;min-width:0}
+#wildsAtlas .at-stats {margin-top:12px;gap:5px}
+#wildsAtlas .at-stats div {padding:3px 9px;background:#64532a13;border-inline-start:2px solid #83693770}
+#wildsAtlas .at-focus {background:#fff9e49e;padding:10px 12px;border-inline-start:4px solid #34654f;margin-top:14px}
+#wildsAtlas h2,#wildsAtlas h3 {color:#223d34;letter-spacing:normal;text-shadow:none;text-align:start;line-height:1.45;margin:0;font-size:1.55rem;outline:none}
+#wildsAtlas h3 {display:block;font-size:1.12rem;margin:17px 0 7px;border-bottom:1px solid #98733c75;padding:0 0 4px}
+#wildsAtlas p {margin:10px 0}
+#wildsAtlas .at-hint {font-size:.92rem;color:#5c4933}
+#wildsAtlas details {margin-top:6px;color:inherit;background:none;padding:0;border:0}
+#wildsAtlas summary {padding:7px;color:#234c42}
+#wildsAtlas [data-more],#wildsAtlas .exhibit {margin-top:12px}
+#wildsAtlas .at-portrait {display:block;margin:auto;max-width:100%;height:240px;object-fit:contain}
+#wildsAtlas .plate button {padding:4px;min-height:40px;font-size:clamp(.74rem,2vw,.9rem);line-height:1.25;background:#f6eac8;color:#342613}
+#wildsAtlas .plate button[aria-pressed=true] {color:#fff0cd;background:#72331d}
+@media(max-width:620px){
+  #openAtlas {padding:3px 7px;font-size:.85rem}
+  .simple-guide .hw-tools {flex-wrap:wrap}
+  #wildsAtlas .at-body {padding:12px 10px 22px}
+  #wildsAtlas .at-search {grid-template-columns:minmax(0,1fr) auto}
+  #wildsAtlas .at-search input {grid-column:1/-1}
+  #wildsAtlas header {padding:6px;gap:5px}
+  #wildsAtlas header button {padding:6px 10px}
+  #wildsAtlas .at-title img {width:50px;height:50px}
+  #wildsAtlas .at-title h2 {font-size:1.25rem}
+}
