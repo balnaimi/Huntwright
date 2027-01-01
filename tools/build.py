@@ -119,6 +119,7 @@ def forge_facts(target):
     facts['base'] = load('desktop/engine/data/builds.json')
     facts['weapons'] = load('web/data/weapons.json')
     facts['profiles'] = load('web/data/profiles.json')
+    facts['sourcing'] = load('web/data/sourcing.json')
     for name, spec in facts['weapons'].items():
         if spec.get('start'):
             facts['base']['zennyOnly'][name] = spec['start']

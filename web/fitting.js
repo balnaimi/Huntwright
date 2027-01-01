@@ -427,18 +427,129 @@ export async function fittingRoom({
       )
       .join("")}`;
   }
+  const { extra, terms, references } = db.sourcing;
+  const supply = ar ? locale.supply : {
+    "bone": "Search bonepiles. Mark one with the map filter and follow the route.",
+    "mine": "Mine an outcrop. Mark one with the map filter and follow the route.",
+    "small": "Slay this small monster and carve its body if intact.",
+    "symbolI": "Check the rewards for a 5\u2605 Tempered monster quest.",
+    "symbolII": "Check the rewards for a 6\u2605 Tempered monster quest.",
+    "symbolIII": "Check the rewards for a 7\u2605 or 8\u2605 Tempered monster quest.",
+    "exchange": "Check Gawdygog\u2019s item trades at the Wudwud Hideout. If listed, trade 10 Ancient Wyvern Coins.",
+    "stout": "Check the rewards for the 4\u2605 optional quest A Futile Fight.",
+    "stout2": "Check the rewards for the optional quest Doshaguma Hunt.",
+    "keen": "Check the rewards for the optional quest All Hail the Queen.",
+    "azure": "Check Event Quests for A Flash of Brilliance (8\u2605, HR 41+).",
+    "cloth": "Check Event Quests for Running Wild (HR 21+) when available.",
+    "sketch": "Check Event Quests for Just What the Doctor Ordered (HR 100+) when available.",
+    "frenzy": "Hunt a Frenzied Blangonga and check the quest rewards.",
+    "target-reward": "Hunt as the quest target and check rewards.",
+    "carve": "Slay the monster and carve its body.",
+    "broken-part": "Break this part:",
+    "broken-fragment": "Collect a broken fragment.",
+    "carve-severed": "Sever the part, then carve it.",
+    "carve-rotten": "Carve the decayed remains.",
+    "carve-rotten-severed": "Carve the decayed severed part.",
+    "carve-crystallized": "Carve the crystallized remains.",
+    "wound-destroyed": "Destroy a wound with a Focus Strike.",
+    "tempered-wound-destroyed": "Destroy a Tempered wound.",
+    "both": "Low or High Rank",
+    "low": "Low Rank",
+    "high": "High Rank",
+    "quest": "Optional quest \u00b7 1\u2605 \u00b7 Beware the Chatacabra",
+    "guide": "View monster diagram",
+    "one": "Where to go",
+    "ref": "Source",
+    "per": "Each percentage is for one eligible reward roll, not the entire hunt. Tables vary. Do not add the rates.",
+    "specific": "Only in certain reward tables. Not guaranteed on every hunt.",
+    "unknown": "No confirmed source in this guide. Check the item description in the game.",
+    "story": "If you are already in High Rank, start a Low Rank optional quest in this region.",
+    "aim": "Hit the same spot to open a wound, then destroy it with a Focus Strike. Carve the body after a kill for more chances.",
+    "notes": "Details and sources",
+    "get": "How to get it",
+    "bothLegs": "Break either foreleg."
+  };
+  const mapped = (key) => b(gameAr() ? names[key] : terms[key]);
+  const rate = (c, q) => c ? `<span class="mat-rate">${number(c + "%")}${q > 1 ? " · " + number("×" + q) : ""}</span>` : "";
+  const refLink = (key) => ext(references[key], supply.ref + " ↗");
+  const rankText = (v) => b(supply[v]);
+  const area = (m) => info[m].places.map((p) => mapped(p.slice(4))).join(" / ");
+  function fieldRoute(n, preferred) {
+    const rows = db.routes[n] || [];
+    const routes = [];
+    const seen = new Set();
+    for (const [m, rank, method, part, chance, qty] of rows) {
+      const key = part.slice(4);
+      const foreleg = m === "Chatacabra" && method === "broken-part" &&
+        ["left foreleg", "right foreleg"].includes(terms[key]);
+      const id = [m, rank, method, foreleg ? "foreleg" : part, chance, qty].join("|");
+      if (seen.has(id)) continue;
+      seen.add(id);
+      const special = method === "target-reward" && chance === 100;
+      const action = foreleg ? supply.bothLegs : supply[method] + (part ? " " + mapped(key) : "");
+      routes.push({ m, rank, method, chance, qty, special, action });
+    }
+    // Prefer a repeatable action at the requested rank. Special tables are not ordinary quest odds.
+    const priority = (r) => r.special ? 3 : r.method.includes("rotten") ? 2 : r.rank !== preferred ? 1 : 0;
+    routes.sort((a, b) => priority(a) - priority(b) || b.chance - a.chance);
+    return { name: n, routes, gather: extra[n] };
+  }
+  function fieldHeader(route, diagram) {
+    const { m, rank } = route;
+    const target = guide.monsters.find((v) => v.title === m);
+    const quest = m === "Chatacabra" && rank === "low";
+    return `<div class="mat-hunt"><div><strong>${named(m)}</strong> · ${rankText(rank)}
+      <div>${area(m)}</div></div>${diagram && diagram(target) ? `<button type="button" data-source-map="${target.slug}">${supply.guide}</button>` : ""}</div>
+      ${quest ? `<div class="mat-quest">${ext(references[ar ? "arQ" : "questEN"], supply.quest + " ↗")}</div>` : ""}`;
+  }
+  function fieldLine(r) {
+    return `<div class="mat-action"><span>${r.action}</span>${r.special ? "" : rate(r.chance, r.qty)}</div>${r.special ? `<small>${supply.specific}</small>` : ""}`;
+  }
+  function materialList(items, rank, diagram) {
+    const list = Object.entries(items).map(([n, q]) => ({ ...fieldRoute(n, rank ? "high" : "low"), q }));
+    if (!list.length) return "";
+    const first = list[0].routes[0];
+    const shared = list.length > 1 && first && list.every(({ gather, routes }) =>
+      !gather && routes[0]?.m === first.m && routes[0].rank === first.rank);
+    const rates = list.some(({ gather, routes }) => gather?.rate || routes.length);
+    const wounds = list.some(({ routes }) => routes[0]?.method === "wound-destroyed");
+    const header = shared ? `<div class="mat-common"><small>${supply.one}</small>${fieldHeader(first, diagram)}
+      ${wounds ? `<div class="mat-tip">${supply.aim}</div>` : ""}</div>` : "";
+    return `<section class="mat-list" aria-label="${supply.get}">${header}${list.map(({ name, q, routes, gather }) => {
+      const best = routes[0];
+      let headline = "", action = "", notes = "";
+      if (gather) {
+        const { method, target, region, rank: tier, source } = gather;
+        headline = [target && b(gameAr() ? locale.supply[target] : target), tier && rankText(tier), region && mapped(region)].filter(Boolean).join(" · ");
+        action = `<div class="mat-action"><span>${supply[method]}</span>${rate(gather.rate, 1)}</div>`;
+        if (tier === "low" && region) notes += `<div>${supply.story}</div>`;
+        notes += refLink(source);
+      } else if (best) {
+        if (!shared) headline = fieldHeader(best, diagram);
+        action = fieldLine(best);
+        if (!shared && best.method === "wound-destroyed") notes += `<div>${supply.aim}</div>`;
+      } else action = `<small>${supply.unknown}</small>`;
+      let last = gather ? null : best;
+      for (const r of routes.slice(gather ? 0 : 1)) {
+        if (last?.m !== r.m || last.rank !== r.rank)
+          notes += `<div class="mat-other">${named(r.m)} · ${rankText(r.rank)} · ${area(r.m)}</div>`;
+        notes += fieldLine(r);
+        last = r;
+      }
+      if (best) {
+        const target = guide.monsters.find((v) => v.title === best.m);
+        const url = best.m === "Chatacabra" ? references[ar ? "arChat" : "ch3"] : guide.refs[target.source][0];
+        notes += ext(url, label(best.m) + " ↗");
+      }
+      return `<section class="mat-row" data-material="${esc(name)}">
+        <div class="mat-name"><strong>${named(name)}</strong> ${number("×" + q)}</div>
+        ${headline ? `<div class="mat-place">${headline}</div>` : ""}${action}
+        ${notes ? `<details class="mat-notes"><summary>${supply.notes}</summary>${notes}</details>` : ""}</section>`;
+    }).join("")}${rates ? `<small class="mat-rule">${supply.per}</small>` : ""}</section>`;
+  }
   function materials(x) {
     if (snapshot) return "";
-    return `<details class="forge-section forge-prep"><summary>${t("forge", "From scratch at the smithy")} · ${number(x.cost.toLocaleString("en-US"))} ${t("money", "z")}</summary><ol>${x.steps.map((s) => `<li>${named(s.name)} · ${number(s.cost)} ${t("money", "z")}${s.from ? " · " + t("uses", "Uses") + " " + named(s.from) : ""}</li>`).join("")}</ol><h4>${t("materials", "Combined materials")}</h4>${Object.entries(
-      x.materials,
-    )
-      .map(([n, q]) => {
-        const route =
-          db.routes[n]?.find(([, , kind]) => kind === "target-reward") ||
-          db.routes[n]?.[0];
-        return `<div>${named(n)} ${number("×" + q)} ${route ? " · " + named(route[0]) + " · " + term(route[1]) : ""}</div>`;
-      })
-      .join("")}</details>`;
+    return `<details class="forge-section forge-prep"><summary>${t("forge", "From scratch at the smithy")} · ${number(x.cost.toLocaleString("en-US"))} ${t("money", "z")}</summary><ol>${x.steps.map((s) => `<li>${named(s.name)} · ${number(s.cost)} ${t("money", "z")}${s.from ? " · " + t("uses", "Uses") + " " + named(s.from) : ""}</li>`).join("")}</ol><h4>${t("materials", "Combined materials")}</h4>${materialList(x.materials, x.rank)}</details>`;
   }
   function alternatives(choices, x) {
     const rows = new Set();
@@ -690,11 +801,7 @@ export async function fittingRoom({
       },
       displayedAttack: (n) => info[n].attack,
       rawAttack: (n) => weapons[n].raw,
-      materialSource(n) {
-        const rows = db.routes[n] || [];
-        const route = rows.find((r) => r[2] === "target-reward") || rows[0];
-        return route ? named(route[0]) + " · " + term(route[1]) : "";
-      },
+      materialList,
       goalFor(m, kind, stage, armor) {
         const rank = Math.floor(stage / 2);
         if (!m.full[rank])

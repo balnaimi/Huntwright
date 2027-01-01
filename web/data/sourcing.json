@@ -1,0 +1,479 @@
+{
+  "references": {
+    "bone": "https://www.powerpyx.com/monster-hunter-wilds-all-bones-locations-bonepiles",
+    "ore": "https://www.powerpyx.com/monster-hunter-wilds-all-ore-mining-outcrop-locations",
+    "Gracium": "https://www.polygon.com/monster-hunter-wilds-guide/533544/gracium-ore-location-how-to-get",
+    "tali2": "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470443",
+    "kran": "https://gamewith.ai/monster-hunter-wilds/en/articles/data-487705",
+    "wing2": "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470448",
+    "Piragill": "https://www.powerpyx.com/monster-hunter-wilds-piragill-small-monster",
+    "Guardian Seikret": "https://www.powerpyx.com/monster-hunter-wilds-guardian-seikret-small-monster",
+    "Conga": "https://www.powerpyx.com/monster-hunter-wilds-conga-small-monster",
+    "Vespoid": "https://www.powerpyx.com/monster-hunter-wilds-vespoid-small-monster",
+    "body": "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470442",
+    "Comaqchi": "https://www.powerpyx.com/monster-hunter-wilds-comaqchi-small-monster",
+    "cera": "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470416",
+    "Blango": "https://www.powerpyx.com/monster-hunter-wilds-blango-small-monster",
+    "symbol": "https://www.polygon.com/monster-hunter-wilds-guide/533864/hunter-symbols-how-to-get",
+    "Scarred Scale": "https://gamewith.ai/monster-hunter-wilds/en/articles/data-487792",
+    "Drearisite Scraps": "https://gamewith.ai/monster-hunter-wilds/en/articles/data-487743",
+    "hib": "https://gamewith.ai/monster-hunter-wilds/en/articles/data-487791",
+    "Suja Textiles": "https://gamewith.ai/monster-hunter-wilds/en/articles/data-487793",
+    "Great Hornfly": "https://gamewith.ai/monster-hunter-wilds/en/articles/data-487719",
+    "stout": "https://www.powerpyx.com/monster-hunter-wilds-stoutbone-location",
+    "great": "https://www.powerpyx.com/monster-hunter-wilds-great-stoutbone-location",
+    "keen": "https://www.powerpyx.com/monster-hunter-wilds-monster-keenbone-location",
+    "usj": "https://www.monsterhunter.com/wilds/en-us/topics/collabo-usj/",
+    "seald": "https://deltiasgaming.com/monster-hunter-wilds-how-to-obtain-sealed-dragon-cloth",
+    "rom": "https://monsterhunterwiki.org/wiki/Just_What_the_Doctor_Ordered_(MHWilds_Quest)",
+    "frenzy": "https://www.polygon.com/monster-hunter-wilds-guide/547334/frenzy-shard-how-to-get",
+    "arQ": "https://mhwilds.kiranico.com/ar/data/quests/lhtrs-mn-tshtkbr",
+    "questEN": "https://monsterhunterwilds.wiki.fextralife.com/Beware_the_Chatacabra",
+    "chat": "https://mhwilds.gamertw.com/en/material/chatacabra-shell",
+    "ch3": "https://mhwilds.gamertw.com/en/monster/chatacabra",
+    "arChat": "https://mhwilds.gamertw.com/ar/monster/chatacabra",
+    "fang": "https://www.eurogamer.net/how-to-get-acute-fang-monster-hunter-wilds",
+    "gem2": "https://gamewith.ai/monster-hunter-wilds/en/articles/data-547056",
+    "Sealed Dragon Cloth": "https://gamewith.ai/monster-hunter-wilds/en/articles/data-498505",
+    "rewards": "https://wilds.mhdb.io/en/monsters",
+    "arRewards": "https://wilds.mhdb.io/ar/monsters"
+  },
+  "terms": {
+    "routes.guardian_scale.1.3": "left foreleg",
+    "routes.guardian_scale.2.3": "right foreleg",
+    "types.head": "head",
+    "routes.guardian_blood.1.3": "head hide",
+    "routes.guardian_pelt.0.3": "left wingarm hide",
+    "routes.guardian_pelt.1.3": "right wingarm hide",
+    "routes.guardian_pelt.2.3": "left wingblade",
+    "routes.guardian_pelt.3.3": "right wingblade",
+    "routes.guardian_doshaguma_fur.0.3": "tail hair",
+    "routes.rey_dau_wingtalon.0.3": "hide",
+    "routes.lala_barina_claw.0.3": "left claw",
+    "routes.lala_barina_claw.1.3": "right claw",
+    "routes.lala_barina_stinger.0.3": "petal",
+    "routes.congalala_pelt.0.3": "tail",
+    "routes.gore_magala_wing_plus.0.3": "left wing",
+    "routes.gore_magala_wing_plus.1.3": "right wing",
+    "routes.gore_magala_feeler_plus.0.3": "feelers",
+    "routes.gravios_carapace.3.3": "back",
+    "routes.gravios_carapace.4.3": "left leg",
+    "routes.gravios_carapace.5.3": "right leg",
+    "routes.gravios_pleura_plus.0.3": "belly",
+    "routes.mizutsune_fin_plus.1.3": "dorsal fin",
+    "routes.frost_sac.2.3": "large frozen core after transformation",
+    "routes.xu_wu_claw.0.3": "left forearm",
+    "routes.xu_wu_claw.1.3": "right forearm",
+    "routes.xu_wu_fang.0.3": "mouth",
+    "routes.jin_dahaad_iceplate.1.3": "waist iceplate",
+    "routes.jin_dahaad_claw_plus.2.3": "right hind leg",
+    "routes.jin_dahaad_claw_plus.3.3": "left hind leg",
+    "routes.guardian_ebony_sinew.0.3": "tail tip",
+    "routes.lagiacrus_claw_plus.0.3": "forelegs",
+    "routes.omega_axle.0.3": "periscope",
+    "types.chest": "chest",
+    "routes.gogmazios_shredders.0.3": "left wingleg",
+    "routes.gogmazios_shredders.1.3": "right wingleg",
+    "info.zoh_shia.places.0": "Ruins of Wyveria",
+    "info.rey_dau.places.0": "Windward Plains",
+    "info.lala_barina.places.0": "Scarlet Forest",
+    "info.nerscylla.places.0": "Oilwell Basin",
+    "info.nerscylla.places.2": "Iceshard Cliffs"
+  },
+  "extra": {
+    "Mystery Bone": {
+      "method": "bone",
+      "source": "bone",
+      "region": "info.rey_dau.places.0",
+      "rank": "low"
+    },
+    "Sturdy Bone": {
+      "method": "bone",
+      "source": "bone",
+      "region": "info.rey_dau.places.0",
+      "rank": "both"
+    },
+    "Dragonbone Relic": {
+      "method": "bone",
+      "source": "bone",
+      "region": "info.rey_dau.places.0",
+      "rank": "high"
+    },
+    "Quality Bone": {
+      "method": "bone",
+      "source": "bone",
+      "region": "info.rey_dau.places.0",
+      "rank": "high"
+    },
+    "Charred Oilbone": {
+      "method": "bone",
+      "source": "bone",
+      "region": "info.nerscylla.places.0",
+      "rank": "both"
+    },
+    "Frozen Icebone": {
+      "method": "bone",
+      "source": "bone",
+      "region": "info.nerscylla.places.2",
+      "rank": "both"
+    },
+    "Tough Guardian Bone": {
+      "method": "bone",
+      "source": "bone",
+      "region": "info.zoh_shia.places.0",
+      "rank": "both"
+    },
+    "Iron Ore": {
+      "method": "mine",
+      "source": "ore",
+      "region": "info.rey_dau.places.0",
+      "rank": "low"
+    },
+    "Machalite Ore": {
+      "method": "mine",
+      "source": "ore",
+      "region": "info.rey_dau.places.0",
+      "rank": "low"
+    },
+    "Earth Crystal": {
+      "method": "mine",
+      "source": "ore",
+      "region": "info.rey_dau.places.0",
+      "rank": "both"
+    },
+    "Lightcrystal": {
+      "method": "mine",
+      "source": "ore",
+      "region": "info.rey_dau.places.0",
+      "rank": "high"
+    },
+    "Fucium Ore": {
+      "method": "mine",
+      "source": "ore",
+      "region": "info.rey_dau.places.0",
+      "rank": "high"
+    },
+    "Carbalite Ore": {
+      "method": "mine",
+      "source": "ore",
+      "region": "info.rey_dau.places.0",
+      "rank": "high"
+    },
+    "Novacrystal": {
+      "method": "mine",
+      "source": "ore",
+      "region": "info.rey_dau.places.0",
+      "rank": "high"
+    },
+    "Dragonite Ore": {
+      "method": "mine",
+      "source": "ore",
+      "region": "info.nerscylla.places.0",
+      "rank": "both"
+    },
+    "Firestone": {
+      "method": "mine",
+      "source": "ore",
+      "region": "info.nerscylla.places.0",
+      "rank": "both"
+    },
+    "Icium": {
+      "method": "mine",
+      "source": "ore",
+      "region": "info.nerscylla.places.2",
+      "rank": "both"
+    },
+    "Gracium": {
+      "method": "mine",
+      "source": "Gracium",
+      "region": "info.nerscylla.places.2",
+      "rank": "high"
+    },
+    "Talioth Scale": {
+      "method": "small",
+      "source": "tali2",
+      "region": "info.rey_dau.places.0",
+      "rank": "low",
+      "target": "Talioth",
+      "rate": 70
+    },
+    "Talioth Scale+": {
+      "method": "small",
+      "source": "tali2",
+      "region": "info.rey_dau.places.0",
+      "rank": "high",
+      "target": "Talioth",
+      "rate": 70
+    },
+    "Kranodath Skull": {
+      "method": "small",
+      "source": "kran",
+      "region": "info.nerscylla.places.0",
+      "rank": "low",
+      "target": "Kranodath",
+      "rate": 75
+    },
+    "Kranodath Skull+": {
+      "method": "small",
+      "source": "kran",
+      "region": "info.nerscylla.places.0",
+      "rank": "high",
+      "target": "Kranodath",
+      "rate": 75
+    },
+    "Wingdrake Hide": {
+      "method": "small",
+      "source": "wing2",
+      "region": "info.rey_dau.places.0",
+      "rank": "low",
+      "target": "Baunos",
+      "rate": 100
+    },
+    "Wingdrake Hide+": {
+      "method": "small",
+      "source": "wing2",
+      "region": "info.rey_dau.places.0",
+      "rank": "high",
+      "target": "Baunos",
+      "rate": 100
+    },
+    "Piragill Fin": {
+      "method": "small",
+      "source": "Piragill",
+      "region": "info.lala_barina.places.0",
+      "rank": "low",
+      "target": "Piragill"
+    },
+    "Piragill Fin+": {
+      "method": "small",
+      "source": "Piragill",
+      "region": "info.lala_barina.places.0",
+      "rank": "high",
+      "target": "Piragill"
+    },
+    "Guardian Seikret Feather": {
+      "method": "small",
+      "source": "Guardian Seikret",
+      "region": "info.zoh_shia.places.0",
+      "rank": "low",
+      "target": "Guardian Seikret"
+    },
+    "Guardian Seikret Feather+": {
+      "method": "small",
+      "source": "Guardian Seikret",
+      "region": "info.zoh_shia.places.0",
+      "rank": "high",
+      "target": "Guardian Seikret"
+    },
+    "Conga Pelt": {
+      "method": "small",
+      "source": "Conga",
+      "region": "info.lala_barina.places.0",
+      "rank": "low",
+      "target": "Conga"
+    },
+    "Conga Pelt+": {
+      "method": "small",
+      "source": "Conga",
+      "region": "info.lala_barina.places.0",
+      "rank": "high",
+      "target": "Conga"
+    },
+    "Vespoid Shell": {
+      "method": "small",
+      "source": "Vespoid",
+      "region": "info.lala_barina.places.0",
+      "rank": "low",
+      "target": "Vespoid"
+    },
+    "Vespoid Wing": {
+      "method": "small",
+      "source": "Vespoid",
+      "region": "info.lala_barina.places.0",
+      "rank": "low",
+      "target": "Vespoid"
+    },
+    "Vespoid Carapace": {
+      "method": "small",
+      "source": "Vespoid",
+      "region": "info.lala_barina.places.0",
+      "rank": "high",
+      "target": "Vespoid"
+    },
+    "Vespoid Innerwing": {
+      "method": "small",
+      "source": "Vespoid",
+      "region": "info.lala_barina.places.0",
+      "rank": "high",
+      "target": "Vespoid"
+    },
+    "Bulaqchi Shell": {
+      "method": "small",
+      "source": "body",
+      "region": "info.rey_dau.places.0",
+      "rank": "low",
+      "target": "Bulaqchi",
+      "rate": 100
+    },
+    "Bulaqchi Carapace": {
+      "method": "small",
+      "source": "body",
+      "region": "info.rey_dau.places.0",
+      "rank": "high",
+      "target": "Bulaqchi",
+      "rate": 100
+    },
+    "Comaqchi Shell": {
+      "method": "small",
+      "source": "Comaqchi",
+      "region": "info.nerscylla.places.2",
+      "rank": "low",
+      "target": "Comaqchi"
+    },
+    "Comaqchi Carapace": {
+      "method": "small",
+      "source": "Comaqchi",
+      "region": "info.nerscylla.places.2",
+      "rank": "high",
+      "target": "Comaqchi"
+    },
+    "Herbivore Shell": {
+      "method": "small",
+      "source": "cera",
+      "region": "info.rey_dau.places.0",
+      "rank": "low",
+      "target": "Ceratonoth"
+    },
+    "Herbivore Carapace": {
+      "method": "small",
+      "source": "cera",
+      "region": "info.rey_dau.places.0",
+      "rank": "high",
+      "target": "Ceratonoth"
+    },
+    "Sharp Fang": {
+      "method": "small",
+      "source": "Piragill",
+      "region": "info.lala_barina.places.0",
+      "rank": "low",
+      "target": "Piragill"
+    },
+    "Acute Fang": {
+      "method": "small",
+      "source": "Piragill",
+      "region": "info.lala_barina.places.0",
+      "rank": "high",
+      "target": "Piragill"
+    },
+    "Brute Bone": {
+      "method": "small",
+      "source": "Conga",
+      "region": "info.lala_barina.places.0",
+      "rank": "low",
+      "target": "Conga"
+    },
+    "Colossal Bone": {
+      "method": "small",
+      "source": "Conga",
+      "region": "info.lala_barina.places.0",
+      "rank": "high",
+      "target": "Conga"
+    },
+    "Blango Pelt+": {
+      "method": "small",
+      "source": "Blango",
+      "region": "info.nerscylla.places.2",
+      "rank": "high",
+      "target": "Blango"
+    },
+    "Monster Fluid": {
+      "method": "small",
+      "source": "Vespoid",
+      "region": "info.lala_barina.places.0",
+      "rank": "low",
+      "target": "Vespoid"
+    },
+    "Monster Broth": {
+      "method": "small",
+      "source": "Vespoid",
+      "region": "info.lala_barina.places.0",
+      "rank": "high",
+      "target": "Vespoid"
+    },
+    "Hunter Symbol I": {
+      "method": "symbolI",
+      "source": "symbol",
+      "rank": "high"
+    },
+    "Hunter Symbol II": {
+      "method": "symbolII",
+      "source": "symbol",
+      "rank": "high"
+    },
+    "Hunter Symbol III": {
+      "method": "symbolIII",
+      "source": "symbol",
+      "rank": "high"
+    },
+    "Scarred Scale": {
+      "method": "exchange",
+      "source": "Scarred Scale",
+      "region": "info.lala_barina.places.0"
+    },
+    "Drearisite Scraps": {
+      "method": "exchange",
+      "source": "Drearisite Scraps",
+      "region": "info.lala_barina.places.0"
+    },
+    "Great Hibiscus": {
+      "method": "exchange",
+      "source": "hib",
+      "region": "info.lala_barina.places.0"
+    },
+    "Suja Textiles": {
+      "method": "exchange",
+      "source": "Suja Textiles",
+      "region": "info.lala_barina.places.0"
+    },
+    "Great Hornfly": {
+      "method": "exchange",
+      "source": "Great Hornfly",
+      "region": "info.lala_barina.places.0"
+    },
+    "Stoutbone": {
+      "method": "stout",
+      "source": "stout",
+      "rank": "high"
+    },
+    "Great Stoutbone": {
+      "method": "stout2",
+      "source": "great",
+      "rank": "high"
+    },
+    "Monster Keenbone": {
+      "method": "keen",
+      "source": "keen",
+      "rank": "high"
+    },
+    "Azure Stargem": {
+      "method": "azure",
+      "source": "usj",
+      "rank": "high"
+    },
+    "Sealed Dragon Cloth": {
+      "method": "cloth",
+      "source": "seald",
+      "rank": "high"
+    },
+    "Rompopolo Sketch": {
+      "method": "sketch",
+      "source": "rom",
+      "rank": "high"
+    },
+    "Frenzy Shard": {
+      "method": "frenzy",
+      "source": "frenzy",
+      "rank": "high"
+    }
+  }
+}

@@ -2,6 +2,10 @@
 
 One entry per release. Versions follow major.minor.patch.
 
+## [0.16.0] - 2027-01-01
+
+- Show where to gather crafting materials, which parts to break and the reward odds in Camp and the Journal.
+
 ## [0.15.0] - 2027-01-01
 
 - Match the game’s weapon Attack display with or without coefficients. Restart Camp without clearing preferences or journal data.

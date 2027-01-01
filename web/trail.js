@@ -46,8 +46,6 @@ const english = {
   zenny: "z",
   haveIt: "Already in your imported equipment. Try equipping it before crafting another.",
   locked: "Recipe locked? Keep playing with your current gear or check the temporary option.",
-  bones: "Windward Plains · Low Rank bonepiles",
-  ore: "Windward Plains · Low Rank mining outcrops",
   drillGuide: "Follow the buttons",
   drillNext: "Next move",
   drillEnd: "End practice",
@@ -766,11 +764,6 @@ export function startTrail({
   const item = (n, caption) =>
     `<div class="trail-item"><div><img src="${photo(n)}" alt="${esc(label(n))}">${credit(n)}</div><div><small>${caption}</small><strong>${b(label(n))}</strong></div></div>`;
   const amount = (n) => `<bdi dir="ltr">${n}</bdi>`;
-  function source(n) {
-    if (["Mystery Bone", "Sturdy Bone"].includes(n)) return t.bones;
-    if (n === "Iron Ore") return t.ore;
-    return fitting.trail.materialSource(n);
-  }
   function recipe({ route, held }) {
     if (held) return `<p class="pass-mark">${t.haveIt}</p>`;
     const steps = route.filter((s) => s.name !== samples[kind]);
@@ -778,8 +771,8 @@ export function startTrail({
     return `<details class="camp-recipe"><summary>${t.buildIt}</summary><small>${t.atForge}</small>
       <ol>${steps.map((s) => `<li><strong>${b(label(s.name))}</strong> · ${amount(s.cost)} ${t.zenny}
         <small>${s.from ? `${t.from} ${b(label(s.from))}` : t.forgeNow}</small>
-        ${Object.entries(s.materials).map(([n, q]) => `<div>${b(label(n))} ${amount("×" + q)}<small>${source(n)}</small></div>`).join("")}</li>`).join("")}</ol>
-      <p>${t.locked}</p></details>`;
+        ${fitting.trail.materialList(s.materials, Math.floor(stage / 2), hasDiagram)}</li>`).join("")}</ol>
+      ${page === "gear" ? `<p>${t.locked}</p>` : ""}</details>`;
   }
   function example() {
     if (!kind) return "";
@@ -1021,6 +1014,11 @@ export function startTrail({
     }
     if (loadFull && ["monster", "gear", "hurt", "slow", "start", "trained"].includes(choice))
       return loadFull(`#trail [data-help="${choice}"]`);
+    if (btn.dataset.sourceMap) {
+      const target = monsters.find((m) => m.slug === btn.dataset.sourceMap);
+      if (target && hasDiagram(target)) diagram(target);
+      return;
+    }
     if (choice === "diagram") {
       diagram(monster);
       return;

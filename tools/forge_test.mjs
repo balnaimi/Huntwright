@@ -22,6 +22,22 @@ function shown(n) {
 }
 const planner = createPlanner(db, shown);
 const { kinds } = planner;
+const campItems = new Set(), generalItems = new Set();
+const { extra, terms, references } = db.sourcing;
+const { engine, forge } = JSON.parse(readFileSync(new URL("../web/locales/ar.json", import.meta.url)));
+for (const [name, { method, region, target, source }] of Object.entries(extra)) {
+  assert(forge.supply[method] && references[source]?.startsWith("https://"), name);
+  if (region) assert(terms[region] && engine[region], name);
+  if (target) assert(forge.supply[target], name);
+}
+for (const [name, routes] of Object.entries(db.routes)) {
+  for (const [m, tier, method, part, chance, quantity] of routes) {
+    assert(forge.supply[method] && forge.supply[tier], name);
+    assert(chance > 0 && chance <= 100 && quantity > 0, name);
+    for (const key of [...info[m].places, part].filter(Boolean))
+      assert(terms[key.slice(4)] && engine[key.slice(4)], name);
+  }
+}
 assert.equal(kinds.length, 14);
 const used = new Set(),
   gems = new Set(),
@@ -311,12 +327,19 @@ for (const m of guide.monsters)
             "general",
           );
           verifyKit(x, [k, k], "general", m);
+          for (const name of Object.keys(x.materials)) generalItems.add(name);
+          for (const i of [0, 3])
+            for (const step of planner.costFor([x.gear[i]], [[]], null).steps)
+              for (const name of Object.keys(step.materials)) campItems.add(name);
           const id = [k, r, z].join("/"),
             signature = [x.gear, x.fit, x.cost, x.rounds];
           if (!fixed.has(id)) fixed.set(id, signature);
           assert.deepEqual(fixed.get(id), signature, id);
           generalChecks++;
         }
+for (const name of [...campItems, ...generalItems])
+  assert(db.routes[name]?.length || extra[name], `No source for ${name}`);
+console.log({ campMaterials: campItems.size, allRoundMaterials: generalItems.size });
 const mark = guide.monsters.find((m) => m.slug === "ajarakan");
 for (const [index, k] of kinds.entries())
   for (const pair of [

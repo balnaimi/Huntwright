@@ -5638,3 +5638,32 @@ body .cInvite .cGuideHelp {
   #trail .camp-resume [data-restart=ask] {margin-inline:auto}
   .settings .journal-scale>span {width:100%}
 }
+
+/* Keep the action and its rate together in either reading direction. */
+.mat-list {--accent:#22573f;--stroke:#885a3044;--wash:#7347240d;line-height:1.6;overflow-wrap:anywhere;margin-top:8px;text-align:start}
+#trail .mat-list {--accent:var(--glint);--stroke:var(--rule);--wash:#0b201dbf;font-size:.96rem}
+.mat-row,.mat-common {padding:10px 12px;margin-top:6px;background:var(--wash);border-inline-start:2px solid var(--stroke)}
+.mat-common {border-color:var(--accent)}
+.mat-hunt,.mat-name,.mat-action {display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+.mat-hunt>div,.mat-action>span:first-child {flex:1 1 10rem}
+.mat-name {font-size:1.04rem;line-height:1.5}
+.mat-name>.numeric-token {font-weight:750;white-space:nowrap}
+.mat-rate {color:var(--accent);font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mat-action,.mat-place,.mat-tip {margin-top:6px}
+.mat-place,.mat-other {font-size:.93em}
+.mat-other {border-top:1px solid var(--stroke);padding-top:8px;margin-top:8px;font-weight:700}
+.mat-list a {text-underline-offset:4px;display:inline-block;padding-block:5px}
+#trail .mat-list a {color:var(--metal)}
+#trail .mat-list [data-source-map] {font-size:.9rem;border:1px solid var(--rule);padding:6px 10px;min-height:44px;width:auto;justify-content:center}
+#trail .mat-list [data-source-map]:hover {background:#264839}
+#trail .camp-recipe .mat-notes,.forge-prep .mat-notes {border:0;padding:0;margin:0;font-size:.92em}
+#trail .camp-recipe .mat-notes summary,.forge-prep .mat-notes summary {min-height:42px;padding:9px 0 4px;line-height:1.6}
+.mat-notes .mat-action {border-top:1px dotted var(--stroke);padding-block:5px}
+.mat-rule {display:block;margin-block:9px;line-height:1.55}
+#trail .mat-list .mat-tip {font-size:.94em;color:#f0e8d8}
+#trail .camp-recipe li .mat-rule {color:#e8d5aa}
+@media(max-width:450px){
+  #trail .camp-recipe ol {padding-inline-start:16px}
+  .mat-list .mat-row,.mat-list .mat-common {padding:8px}
+  .mat-action>span:first-child {flex-basis:8rem}
+}

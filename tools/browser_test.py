@@ -340,6 +340,7 @@ with sync_playwright() as p:
         page.keyboard.press('Escape')
         page.locator('[data-view="prep"]').evaluate('el => el.click()')
         assert page.locator('.forge-prep').is_visible() and page.locator('[data-prep]').count() >= 8
+        assert page.locator('.forge-prep .mat-action').count() > 0
         progress = page.locator('[data-prep-count]')
         assert progress.text_content() == '0/8'
         page.locator('[data-prep][data-optional]').first.evaluate('el => el.click()')
@@ -402,6 +403,18 @@ with sync_playwright() as p:
         page.click('[data-level=simple]')
         page.reload()
         page.wait_for_selector('#trail h1')
+        page.goto(base + 'guide.html?ui=' + lang + '&display=simple&help=hurt&weapon=great-sword&stage=0&section=trailGoal')
+        page.click('.camp-recipe > summary')
+        recipe = page.locator('.camp-recipe')
+        assert recipe.locator('.mat-common .mat-quest a').count() == 1
+        assert recipe.locator('.mat-row > .mat-action .mat-rate').all_inner_texts() == ['50%', '100%', '50%']
+        assert recipe.locator('.mat-name > .numeric-token').all_inner_texts() == ['×2', '×1', '×2']
+        recipe.locator('[data-source-map=chatacabra]').click()
+        page.wait_for_selector('#folioZoom[open] .etch')
+        page.keyboard.press('Escape')
+        recipe.locator('.mat-notes > summary').first.click()
+        assert '30%' in recipe.locator('.mat-notes[open]').inner_text()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.goto(base + 'guide.html?verify&ui=' + lang)
         page.locator('body[data-test]').wait_for(state='attached', timeout=90000)
         result = page.evaluate('document.body.dataset.test')
