@@ -2,6 +2,13 @@
 
 One entry per release. Versions follow major.minor.patch.
 
+## [0.9.0] - 2027-01-01
+
+- Prioritize all-round performance across all 14 classes and show temporary alternatives under each piece.
+- Rank regular All-round equipment by combat utility, defense and class synergy, not smithy costs or ingredient rarity. Keep cost scoring in Easy craft only. Upgraded targets now consider higher-rarity gear, charms and compatible level-three or dual-skill jewels.
+- Keep one kit per class, rank and stage. Inspect an individual temporary swap, including skill changes, lost sockets, jewel placement and supported ammunition. Prefer spares in a local journal without changing the target checklist.
+- Add price-independence, swap and bilingual browser regression checks. Preserve the Classic guide and its original artwork.
+
 ## [0.8.0] - 2027-01-01
 
 - Start with one All-round build for each of the 14 weapon classes. Keep the same equipment and checklist across monsters at the same rank and stage. Optional jewels do not block readiness.

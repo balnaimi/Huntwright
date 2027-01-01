@@ -160,7 +160,12 @@ with sync_playwright() as p:
         for weapon in choices:
             primary.select_option(weapon)
             assert page.locator('.forge-gear [data-piece]').count() >= 7, (lang, weapon, errors[:1])
-            assert page.locator('.forge-gear img.forge-pic').count() >= 7
+            assert page.locator('.forge-gear img.forge-pic').count() == 8
+            assert page.locator('[data-swap]').count()==8
+            swap = page.locator('[data-swap="0"]')
+            swap.evaluate('el=>el.open=true')
+            swap.locator('[data-alternative="0"] img.forge-pic').first.evaluate('el=>el.decode()')
+            assert swap.locator('h4').count() == 1
             assert page.locator('.forge-gear').evaluate("el => !/undefined|NaN/.test(el.innerText)")
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), weapon
         primary.select_option('hammer')
@@ -171,15 +176,15 @@ with sync_playwright() as p:
         page.locator('[data-view="prep"]').evaluate('el => el.click()')
         assert page.locator('.forge-prep').is_visible() and page.locator('[data-prep]').count() >= 8
         progress = page.locator('[data-prep-count]')
-        assert progress.text_content() == '0/7'
+        assert progress.text_content() == '0/8'
         page.locator('[data-prep][data-optional]').first.evaluate('el => el.click()')
-        assert progress.text_content() == '0/7'
+        assert progress.text_content() == '0/8'
         page.locator('[data-prep]:not([data-optional])').first.evaluate('el => el.click()')
-        assert progress.text_content() == '1/7'
+        assert progress.text_content() == '1/8'
         page.locator('[data-turn="1"]').first.evaluate('el => el.click()')
-        assert '#ajarakan' not in page.url and progress.text_content() == '1/7'
+        assert '#ajarakan' not in page.url and progress.text_content() == '1/8'
         page.locator('[data-turn="-1"]').first.evaluate('el => el.click()')
-        assert '#ajarakan' in page.url and progress.text_content() == '1/7'
+        assert '#ajarakan' in page.url and progress.text_content() == '1/8'
         page.locator('[data-mode="0"]').evaluate('el => el.click()')
         assert not page.locator('.forge-sockets img').count()
         page.locator('[data-mode="1"]').evaluate('el => el.click()')

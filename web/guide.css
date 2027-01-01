@@ -5152,6 +5152,10 @@ body .cInvite .cGuideHelp {
   border-block-start:1px dotted #71502f9e;
 }
 .forge-item>div:first-child {text-align:center;}
+.swap-inline {grid-column:1/-1; padding:6px 10px; background:#7250240c; border-inline-start:2px solid #91682c;}
+.swap-inline>summary {cursor:pointer; color:#614019; font-weight:700; font-size:.9rem;}
+.swap-inline[open]>summary {margin-bottom:6px;}
+.swap-inline p {font-size:.9rem;}
 .forge-section img {cursor:zoom-in;}
 .forge-pic {width:100%; aspect-ratio:1; object-fit:contain;}
 .forge-brief img {width:clamp(38px,5vw,65px);}

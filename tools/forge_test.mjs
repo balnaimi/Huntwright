@@ -274,8 +274,8 @@ function verifyKit(x, pair, goal, m) {
             info[g].forType === (j < 2 ? "weapon" : "armor"),
           where + " " + g,
         );
-        if (goal === "general")
-          assert(Object.keys(info[g].skills).length === 1 && info[g].size <= 2);
+        if (goal === "general" && ammo)
+          assert(!info[g].skills["Critical Element"]);
         if (info[g].skills["Rapid Fire Up"])
           assert(ammo[x.rounds[j]][2], where);
         if (info[g].skills["Tetrad Shot"])
@@ -291,7 +291,8 @@ function verifyKit(x, pair, goal, m) {
   }
   if (!x.rank || !x.mode || goal === "budget")
     assert(!x.fit.flat().some(Boolean), where);
-  if (["general", "budget"].includes(goal)) assert(!x.gear[7], where);
+  if (goal === "general") assert.equal(!!x.gear[7], !!x.mode, where);
+  if (goal === "budget") assert(!x.gear[7], where);
   if (goal !== "owned")
     assert.deepEqual(x.missing, countOf([...x.gear, ...x.fit.flat()]));
 }
@@ -378,4 +379,88 @@ for (const [index, k] of kinds.entries())
         }
       }
   }
-console.log({ generalChecks, goalChecks, stableKits: fixed.size });
+// Metamorphic test: make every selected target prohibitively costly in a
+// disposable catalog. The shopping list must change, never the recommendation.
+const costly = structuredClone(db);
+for (const [gear] of fixed.values())
+  for (const name of gear.filter(Boolean)) {
+    for (const step of costly.formulas[name]) step.cost = 5000000;
+  }
+const altered = createPlanner(costly, shown);
+let swapsChecked = 0,
+  priceChecks = 0;
+for (const k of kinds)
+  for (const r of [0, 1])
+    for (const z of [0, 1]) {
+      const x = planner.build(
+        mark,
+        r,
+        z,
+        [k, k],
+        null,
+        "specialized",
+        "general",
+      );
+      const y = altered.build(
+        mark,
+        r,
+        z,
+        [k, k],
+        null,
+        "specialized",
+        "general",
+      );
+      assert.deepEqual(x.gear, y.gear);
+      assert.deepEqual(x.fit, y.fit);
+      assert(y.cost > x.cost);
+      priceChecks++;
+      if (r && z)
+        assert(x.gear.slice(0, 7).some((n) => n && info[n].rarity > 6));
+      const original = JSON.stringify(x);
+      const swaps = planner
+        .alternatives(x, mark, null)
+        .filter((a) => a.slot < 0);
+      assert.equal(swaps.length, x.gear.filter(Boolean).length);
+      for (const a of swaps) {
+        const { idx, original: n, n: b, row } = a;
+        assert.equal(info[n].kind, info[b].kind);
+        assert(shown(b) && !x.gear.includes(b));
+        const test = structuredClone(x);
+        test.gear[idx] = b;
+        test.fit[idx] = row;
+        assert.equal(row.length, info[b].slots.length);
+        for (const [j, g] of row.entries())
+          if (g)
+            assert(info[g].size <= info[b].slots[j] && x.fit[idx].includes(g));
+        const before = planner.total(x, 0),
+          after = planner.total(test, 0);
+        for (const s of new Set([
+          ...Object.keys(before),
+          ...Object.keys(after),
+          ...Object.keys(a.delta),
+        ]))
+          assert.equal(a.delta[s] || 0, (after[s] || 0) - (before[s] || 0));
+        if (db.weapons[b]?.ammo)
+          assert(db.weapons[b].ammo[a.backupRound][1] > 0);
+        swapsChecked++;
+      }
+      const stock = {
+        gear: [{ n: swaps[0].n }],
+        free: {},
+        mounted: {},
+        box: {},
+      };
+      assert(
+        planner
+          .alternatives(x, mark, stock)
+          .some((a) => a.held && a.n === swaps[0].n),
+      );
+      assert.equal(JSON.stringify(x), original);
+    }
+console.log({
+  generalChecks,
+  goalChecks,
+  stableKits: fixed.size,
+  priceChecks,
+  swapsChecked,
+});

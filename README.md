@@ -8,7 +8,9 @@ An unofficial, non-commercial field guide for Monster Hunter Wilds. Pick one of 
 
 ## Start with one set
 
-**All-round** is the default. Pick your rank and start with one weapon and five armor pieces. Keep the same kit and checklist across monsters at that rank and stage, whether you hunt solo or with a random party. Switch to upgraded gear when you have access to its recipes. Decorations are optional here: tick them separately without holding up the readiness counter. Upgrade your armor in game before tougher fights.
+**All-round** is the default. Pick your rank and start with one weapon and five armor pieces. Keep the same kit and checklist across monsters at that rank and stage, whether you hunt solo or with a random party. All-round ranks combat skills, weapon compatibility and defense without charging a penalty for cost, upgrade steps or rare ingredients. Starting gear uses rarity 1 in Low Rank and rarity 5 in High Rank. Upgrade when ready to target later gear in the rank, including a charm. These are rank goals, not a claim that every recipe is unlocked on your first hunt. The planner uses illustrated, non-random equipment with complete supported recipes and retains its exclusions for limited and special rewards.
+
+Open **Temporary alternative and trade-offs** below a target piece. A spare from your journal has priority; otherwise look for an earlier upgrade or a substitute. Compare one swap at a time, including skill losses and jewels that no longer fit. Swaps do not change the target or the shopping list. Decorations are optional here: tick them separately without holding up the readiness counter. Upgrade your armor in game before tougher fights.
 
 ## Advanced options
 

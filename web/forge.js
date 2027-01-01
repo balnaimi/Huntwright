@@ -548,6 +548,12 @@ export function createPlanner(db, illustrated) {
     return expenses.get(n);
   }
   const top = (xs, n) => xs.sort((a, b) => b.value - a.value).slice(0, n);
+  // Progress limits are independent of the price, tree and material list.
+  function inStage(n, r, z) {
+    const { rarity: v, kind } = info[n];
+    if (kind === "charm") return !!z && v <= (r ? 8 : 4);
+    return v >= (r ? 5 : 1) && v <= (r ? (z ? 8 : 5) : z ? 4 : 1);
+  }
   function optimize(m, r, z, pair, style, goal, stock) {
     const owner = goal === "owned",
       flexible = goal === "general",
@@ -578,48 +584,24 @@ export function createPlanner(db, illustrated) {
     };
     const targets = counter ? options(m, r, z).elements : [];
     const owned = countOf((stock?.gear || []).map((t) => t.n));
-    const simple = flexible || budget;
     const allowed = (n) => {
-      const item = info[n],
-        v = item.rarity,
-        weapon = weapons[n];
+      const v = info[n].rarity;
       if (owner) return !!owned[n] && (r || v <= 4);
-      if (!simple) return options(m, r, z).valid(n) && (!z || r || v <= 4);
-      if (weapon) {
-        if (!early.has(weapon.tree)) return false;
-        if (!z || budget)
-          return r
-            ? v === 5 || (v === 4 && weapon.tree === "Ore Tree")
-            : v === 1;
-        return r ? v <= 6 && v >= 5 : v <= 3;
-      }
-      if (item.kind === "charm") return false;
-      if (!z || budget)
-        return /^(Hope|Alloy|Bone) /.test(n) && (r ? v === 5 : v === 1);
-      if (
-        [...materialsFor(n)].some((t) =>
-          /Gem$|Jewel$|Plate$|Orb$|Certificate|Symbol|Voucher|Medulla|Mantle$/.test(
-            t,
-          ),
-        )
-      )
-        return false;
-      return (
-        /^(Hope|Alloy|Bone|Ingot|Chatacabra|Quematrice|Balahara|Barina|Conga|Doshaguma|Hirabami|Nerscylla|Rompopolo|Kut-Ku|Battle|Rathian|Rathalos|Ajarakan|Udra|Duna|Rey|Gravios|Blango) /.test(
-          n,
-        ) && (r ? v >= 5 && v <= 6 : v <= 3)
-      );
+      if (flexible) return inStage(n, r, z);
+      if (!budget) return options(m, r, z).valid(n) && (!z || r || v <= 4);
+      const w = weapons[n];
+      if (w)
+        return (
+          early.has(w.tree) &&
+          (r ? v === 5 || (v === 4 && w.tree === "Ore Tree") : v === 1)
+        );
+      return /^(Hope|Alloy|Bone) /.test(n) && v === (r ? 5 : 1);
     };
     const pool = (k) => pools[k].filter(allowed);
     const useJewels = !!(r && z && !budget);
     const canUse = (g, used) =>
       !owner || (stock.free[g] || 0) + (stock.mounted[g] || 0) > (used[g] || 0);
-    const jewels = pools.gem.filter(
-      (n) =>
-        useJewels &&
-        canUse(n, {}) &&
-        (!flexible || (keys(info[n].skills).length === 1 && info[n].size <= 2)),
-    );
+    const jewels = pools.gem.filter((n) => useJewels && canUse(n, {}));
     function fitSlots(ns, prio, used, valid = () => true) {
       const category = weapons[ns[0]] ? "weapon" : "armor";
       const candidates = jewels.filter(
@@ -681,12 +663,11 @@ export function createPlanner(db, illustrated) {
               m.skills.includes(e[0].toUpperCase() + e.slice(1) + " Resistance")
             )
               value += q * 2.5;
-        if (budget || flexible) value -= effort(n) * (budget ? 4 : 1.05);
+        if (budget) value -= effort(n) * 4;
       }
       return value;
     };
-    const price = (n) =>
-      budget ? effort(n) * 6 : flexible ? effort(n) * 1.1 : 0;
+    const price = (n) => (budget ? effort(n) * 6 : 0);
     function candidates(k, j, excluded, locked) {
       const elements = j ? [...targets].reverse() : targets;
       const poolHere = pool(k).filter((n) => n !== excluded);
@@ -704,7 +685,11 @@ export function createPlanner(db, illustrated) {
             : targets.some((e) => elementsOf(n).includes(e))
               ? 20
               : 0) +
-          (defensive ? w.defense || 0 : 0) +
+          (defensive
+            ? w.defense || 0
+            : flexible
+              ? (w.defense || 0) * 0.55
+              : 0) +
           (locked
             ? reserveFit(
                 n,
@@ -718,27 +703,37 @@ export function createPlanner(db, illustrated) {
           price(n);
         return { n, value: score };
       });
-      return top(scored, 5).map(({ n, value }) => {
-        const pr = {
-          "Attack Boost": offense ? 12 : 3,
-          "Critical Eye": offense ? 9 : 3,
-        };
-        profiles[k].weapon.forEach((s, i) => add(pr, s, 10 / (1 + i * 0.35)));
-        for (const [s, e] of entries(elementalSkills))
-          if (elementsOf(n).includes(e)) pr[s] = counter ? 6 : 2;
-        const valid = (s) => compatibleSkill(n, s, elements);
-        for (const s of keys(pr)) if (!valid(s)) delete pr[s];
-        const layout = fitSlots([n], pr, {}, valid)[0];
-        const levels = combine([n, ...layout]);
-        return {
-          n,
-          value: value + sum(entries(levels).map(([s, v]) => v * (pr[s] || 0))),
-          pr,
-          valid,
-          layout,
-          round: mainAmmo(n, elements),
-        };
-      });
+      // For All-round, evaluate class skills and decorations on every eligible
+      // weapon before shortlisting. Do not let raw damage alone prune utility.
+      const evaluated = (flexible ? scored : top(scored, 5)).map(
+        ({ n, value }) => {
+          const pr = {
+            "Attack Boost": offense ? 12 : 3,
+            "Critical Eye": offense ? 9 : 3,
+          };
+          profiles[k].weapon.forEach((s, i) => add(pr, s, 10 / (1 + i * 0.35)));
+          for (const [s, e] of entries(elementalSkills))
+            if (elementsOf(n).includes(e)) pr[s] = counter ? 6 : 2;
+          const valid = (s) =>
+            compatibleSkill(n, s, elements) &&
+            (!flexible ||
+              !weapons[n].ammo ||
+              (s !== "Critical Element" && !elementalSkills[s]));
+          for (const s of keys(pr)) if (!valid(s)) delete pr[s];
+          const layout = fitSlots([n], pr, {}, valid)[0];
+          const levels = combine([n, ...layout]);
+          return {
+            n,
+            value:
+              value + sum(entries(levels).map(([s, v]) => v * (pr[s] || 0))),
+            pr,
+            valid,
+            layout,
+            round: mainAmmo(n, elements),
+          };
+        },
+      );
+      return flexible ? top(evaluated, 10) : evaluated;
     }
     const lock =
       style === "focus"
@@ -761,9 +756,9 @@ export function createPlanner(db, illustrated) {
     if (!second.length) return remember(null);
     let beam = [{ ns: [], value: 0 }];
     if (!lock) {
-      for (const part of [...body, ...(z && !simple ? ["charm"] : [])]) {
+      for (const part of [...body, ...(z && !budget ? ["charm"] : [])]) {
         const names = pool(part).filter(
-          (n) => part !== "charm" || owner || families[n],
+          (n) => part !== "charm" || owner || flexible || families[n],
         );
         if (!names.length) {
           if (part === "charm") continue;
@@ -774,7 +769,7 @@ export function createPlanner(db, illustrated) {
             n,
             value: armorValue([n]) + (useJewels ? slotPower(n) * 1.8 : 0),
           })),
-          8,
+          flexible ? 14 : 8,
         );
         const next = [];
         for (const q of beam)
@@ -786,7 +781,7 @@ export function createPlanner(db, illustrated) {
                 armorValue(ns) + (useJewels ? sum(ns.map(slotPower)) * 1.8 : 0),
             });
           }
-        beam = top(next, 10);
+        beam = top(next, flexible ? 20 : 10);
       }
     }
     const sets = lock
@@ -913,7 +908,10 @@ export function createPlanner(db, illustrated) {
   }
   // Each alternative is a single independent change, not a second shopping list.
   function alternatives(x, m, stock) {
-    const { pool, elements } = options(m, x.rank, x.mode);
+    const general = x.goal === "general";
+    const { pool, elements } = general
+      ? { pool: pools, elements: [] }
+      : options(m, x.rank, x.mode);
     if (x.goal === "owned") return [];
     const held = countOf((stock?.gear || []).map((t) => t.n));
     const required = countOf([...x.gear, ...x.fit.flat()]);
@@ -925,10 +923,43 @@ export function createPlanner(db, illustrated) {
       const weapon = idx < 2;
       const active = weapon ? idx : 0;
       const old = total(x, active);
-      const current = info[original];
-      const possible = candidates.filter(
+      let possible = candidates.filter(
         (n) => n !== original && !x.gear.includes(n),
       );
+      // A temporary option is never fed back into the target ranking.
+      if (general && slot < 0) {
+        const previous = new Set(
+          (formulas[original] || []).map((edge) => edge.prev).filter(Boolean),
+        );
+        const starter = (k) =>
+          weapons[k]
+            ? early.has(weapons[k].tree)
+            : /^(Hope|Alloy|Bone) /.test(k);
+        possible = possible.filter(
+          (k) =>
+            inStage(k, x.rank, x.mode) ||
+            (x.rank &&
+              info[k].rarity <= 4 &&
+              (spare(k) || previous.has(k) || starter(k))),
+        );
+        const owned = possible.filter(spare);
+        const path = possible.filter((k) => previous.has(k));
+        const accessible = possible.filter(
+          (k) => starter(k) && info[k].rarity <= (x.rank ? 5 : 1),
+        );
+        const simpler = possible.filter(
+          (k) =>
+            info[k].rarity < info[original].rarity &&
+            effort(k) < effort(original),
+        );
+        const related = simpler.filter((k) =>
+          keys(info[k].skills).some((s) => info[original].skills[s]),
+        );
+        possible =
+          [owned, path, related, accessible, simpler, possible].find(
+            (group) => group.length,
+          ) || [];
+      }
       const n = best(possible, (n) => quality(n) + (spare(n) ? 10000 : 0));
       if (!n) return;
       const next = {
@@ -944,6 +975,21 @@ export function createPlanner(db, illustrated) {
         for (const gem of x.fit[idx]
           .filter(Boolean)
           .sort((a, b) => info[b].size - info[a].size)) {
+          if (
+            general &&
+            weapon &&
+            keys(info[gem].skills).some(
+              (s) =>
+                !compatibleSkill(n, s, []) ||
+                (elementalSkills[s] &&
+                  !elementsOf(n).includes(elementalSkills[s])) ||
+                (weapons[n].ammo &&
+                  (s === "Critical Element" || elementalSkills[s])),
+            )
+          ) {
+            lost.push(gem);
+            continue;
+          }
           const at = best(
             slots
               .map((_, j) => j)
@@ -956,6 +1002,10 @@ export function createPlanner(db, illustrated) {
         next.fit[idx] = row;
       }
       const now = total(next, active);
+      const backupRound =
+        weapon && slot < 0
+          ? mainAmmo(n, idx === 1 ? [...elements].reverse() : elements)
+          : null;
       const delta = {};
       for (const s of new Set([...keys(old), ...keys(now)])) {
         const value = (now[s] || 0) - (old[s] || 0);
@@ -967,6 +1017,7 @@ export function createPlanner(db, illustrated) {
         idx,
         slot,
         held: spare(n),
+        backupRound,
         lost,
         delta,
         row: next.fit[idx],
@@ -985,7 +1036,23 @@ export function createPlanner(db, illustrated) {
       const poolHere = pool[kind] || [];
       const active =
         idx === 1 && elements.length > 1 ? [...elements].reverse() : elements;
+      const backupSkills =
+        general && idx >= 2
+          ? new Set([
+              ...profiles[info[x.gear[0]].kind].armor,
+              "Stun Resistance",
+              "Divine Blessing",
+              "Evade Window",
+              "Recovery Up",
+              "Speed Eating",
+            ])
+          : new Set();
       const score = (k) =>
+        sum(
+          entries(info[k].skills).map(([s, v]) =>
+            backupSkills.has(s) ? 4 * v : 0,
+          ),
+        ) +
         same(k) * 9 +
         slotPower(k) * 2 +
         (idx < 2
@@ -1009,8 +1076,14 @@ export function createPlanner(db, illustrated) {
         const compatible = pools.gem.filter(
           (k) =>
             (idx >= 2 ||
-              keys(info[k].skills).every((s) =>
-                compatibleSkill(n, s, active),
+              keys(info[k].skills).every(
+                (s) =>
+                  compatibleSkill(n, s, active) &&
+                  (!general ||
+                    ((!elementalSkills[s] ||
+                      elementsOf(n).includes(elementalSkills[s])) &&
+                      (!weapons[n].ammo ||
+                        (s !== "Critical Element" && !elementalSkills[s])))),
               )) &&
             info[k].forType === gem.forType &&
             info[k].size <= slots[j] &&

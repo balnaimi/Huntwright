@@ -101,7 +101,7 @@ export async function fittingRoom({
   const reasons = {
     general: t(
       "generalTip",
-      "One set for solo hunts or random groups. Keep it across monsters at the same rank and stage.",
+      "One set for solo hunts or random groups. Ranked by combat performance, not crafting cost. Keep it across monsters at the same rank and stage.",
     ),
     damage: t(
       "damageTip",
@@ -386,7 +386,11 @@ export async function fittingRoom({
             .map(([k, v]) => term(k) + " " + number(sign(v)))
             .join(" · ")}`
         : "";
-    return `<section class="forge-item" data-piece="${j}"><div>${picture(n)}${credit(n)}</div><div><small>${role(j)}${p ? " · " + esc(type(f.kind)) : ""}</small><h4>${name}</h4><div>${detail}</div><div>${list(f.skills)}</div><small>${t("slots", "Slots")}: ${slots(n, x.sockets?.[n])}${x.sockets?.[n] ? " · " + t("upgradeSlots", "Requires upgraded slots") : ""}</small>${p ? `<p>${esc(ar ? locale.tips[f.kind] : p.tip)} ${p.sources.map((url, i) => ext(url, "[" + (i + 1) + "]")).join(" ")}</p>` : ""}</div></section>`;
+    const swap =
+      x.goal === "general"
+        ? `<details class="swap-inline" data-swap="${j}"><summary>${t("swapHere", "Temporary alternative and trade-offs")}</summary></details>`
+        : "";
+    return `<section class="forge-item" data-piece="${j}"><div>${picture(n)}${credit(n)}</div><div><small>${role(j)}${p ? " · " + esc(type(f.kind)) : ""}</small><h4>${name}</h4><div>${detail}</div><div>${list(f.skills)}</div><small>${t("slots", "Slots")}: ${slots(n, x.sockets?.[n])}${x.sockets?.[n] ? " · " + t("upgradeSlots", "Requires upgraded slots") : ""}</small>${p ? `<p>${esc(ar ? locale.tips[f.kind] : p.tip)} ${p.sources.map((url, i) => ext(url, "[" + (i + 1) + "]")).join(" ")}</p>` : ""}</div>${swap}</section>`;
   }
   function sockets(x) {
     return (
@@ -423,46 +427,58 @@ export async function fittingRoom({
       })
       .join("")}</details>`;
   }
-  function alternatives(x, m) {
-    const choices = planner.alternatives(x, m, snapshot);
+  function alternatives(choices, x) {
     const rows = new Set();
     return (
       `<p>${t("single", "Compare one change at a time. The target build and crafting list stay unchanged. Check your smithy for unlocks.")}</p>` +
       choices
-        .map(({ idx, slot, original, n, held, delta, lost, row, missing }) => {
-          const id = idx + ":" + original;
-          if (rows.has(id)) return "";
-          rows.add(id);
-          const old = info[original],
-            now = info[n],
-            weapon = !!weapons[n];
-          const stats = [];
-          if (weapon) {
-            stats.push(
-              stat(t("attack", "Attack"), sign(now.attack - old.attack)),
-              stat(
-                t("crit", "Affinity"),
-                sign(now.affinity - old.affinity) + "%",
-              ),
-            );
-          }
-          if (old.res) {
-            stats.push(
-              stat(t("def", "Defense"), sign(now.defense - old.defense)),
-            );
-            for (const [k, v] of Object.entries(now.res))
-              if (old.res[k] !== v)
-                stats.push(term(k) + " " + number(sign(v - old.res[k])));
-          }
-          if (slot < 0)
-            stats.push(
-              `${t("slots", "Slots")}: ${slots(original, x.sockets?.[original])} ${ar ? "←" : "→"} ${slots(n)}`,
-            );
-          const state = snapshot
-            ? `${missing ? t("short", "Short") + " " + number(missing) + " · " : ""}${held ? t("available", "Spare owned") : t("target", "Not spare · craft or obtain")}`
-            : "";
-          return `<section class="forge-item" data-alternative="${idx}"><div>${picture(n, slot >= 0)}${credit(n)}</div><div><small>${role(idx)} ${slot >= 0 ? " · " + stat(t("slot", "Slot"), slot + 1) : ""} ${state ? " · " + state : ""}</small><h4>${named(original)} ${ar ? "←" : "→"} ${named(n)}</h4><div>${stats.join(" · ")}</div>${weapon ? `<div>${feature(n)}</div>` : ""}<div>${t("delta", "Skill change")}: ${list(delta, true) || t("same", "No change")}</div>${lost.length ? `<strong>${t("lost", "No longer fit")}: ${lost.map(named).join(" · ")}</strong>` : ""}${slot < 0 && row.length ? `<small>${t("refit", "Refit in slot order")}: ${row.map((g) => (g ? named(g) : t("empty", "Empty"))).join(" · ")}</small>` : ""}</div></section>`;
-        })
+        .map(
+          ({
+            idx,
+            slot,
+            original,
+            n,
+            held,
+            delta,
+            lost,
+            row,
+            missing,
+            backupRound,
+          }) => {
+            const id = idx + ":" + original;
+            if (rows.has(id)) return "";
+            rows.add(id);
+            const old = info[original],
+              now = info[n],
+              weapon = !!weapons[n];
+            const stats = [];
+            if (weapon) {
+              stats.push(
+                stat(t("attack", "Attack"), sign(now.attack - old.attack)),
+                stat(
+                  t("crit", "Affinity"),
+                  sign(now.affinity - old.affinity) + "%",
+                ),
+              );
+            }
+            if (old.res) {
+              stats.push(
+                stat(t("def", "Defense"), sign(now.defense - old.defense)),
+              );
+              for (const [k, v] of Object.entries(now.res))
+                if (old.res[k] !== v)
+                  stats.push(term(k) + " " + number(sign(v - old.res[k])));
+            }
+            if (slot < 0)
+              stats.push(
+                `${t("slots", "Slots")}: ${slots(original, x.sockets?.[original])} ${ar ? "←" : "→"} ${slots(n)}`,
+              );
+            const state = snapshot
+              ? `${missing ? t("short", "Short") + " " + number(missing) + " · " : ""}${held ? t("available", "Spare owned") : t("target", "Not spare · craft or obtain")}`
+              : "";
+            return `<section class="forge-item" data-alternative="${idx}"><div>${picture(n, slot >= 0)}${credit(n)}</div><div><small>${role(idx)} ${slot >= 0 ? " · " + stat(t("slot", "Slot"), slot + 1) : ""} ${state ? " · " + state : ""}</small><h4>${named(original)} ${ar ? "←" : "→"} ${named(n)}</h4><div>${stats.join(" · ")}</div>${weapon ? `<div>${feature(n, backupRound)}</div>` : ""}<div>${t("delta", "Skill change")}: ${list(delta, true) || t("same", "No change")}</div>${lost.length ? `<strong>${t("lost", "No longer fit")}: ${lost.map(named).join(" · ")}</strong>` : ""}${slot < 0 && row.length ? `<small>${t("refit", "Refit in slot order")}: ${row.map((g) => (g ? named(g) : t("empty", "Empty"))).join(" · ")}</small>` : ""}</div></section>`;
+          },
+        )
         .join("")
     );
   }
@@ -532,17 +548,27 @@ export async function fittingRoom({
     details.className = "forge-section alternatives";
     details.innerHTML = `<summary>${t("temporary", "Missing a piece? Compare temporary swaps")}</summary>`;
     target.before(details);
-    details.ontoggle = () => {
-      if (!details.open || details.children.length > 1) return;
-      details.insertAdjacentHTML(
-        "beforeend",
-        alternatives(
-          x || planner.build(m, r, z, pair, snapshot, style, goal),
-          m,
-        ),
-      );
-      zoom();
-    };
+    let all;
+    for (const section of [details, ...card.querySelectorAll("[data-swap]")]) {
+      section.ontoggle = () => {
+        if (!section.open || section.children.length > 1) return;
+        x ??= planner.build(m, r, z, pair, snapshot, style, goal);
+        all ??= planner.alternatives(x, m, snapshot);
+        const swaps =
+          section === details
+            ? all
+            : all.filter(
+                (a) => a.idx === Number(section.dataset.swap) && a.slot < 0,
+              );
+        section.insertAdjacentHTML(
+          "beforeend",
+          swaps.length
+            ? alternatives(swaps, x)
+            : `<p>${t("noSwap", "No verified alternative at this stage.")}</p>`,
+        );
+        zoom();
+      };
+    }
   }
   function rationale(x, m) {
     const optional = x.goal === "general" && x.fit.flat().some(Boolean);
@@ -569,14 +595,14 @@ export async function fittingRoom({
     const intro =
       x.goal !== "general"
         ? ""
-        : !x.fit.flat().some(Boolean)
+        : !x.gear[7]
           ? t(
               "baseRoute",
-              "Start with the weapon and five armor pieces. No jewels or charm required.",
+              "Start with your weapon and five armor pieces. Check the temporary swap under any piece you have not unlocked yet.",
             )
           : t(
               "route",
-              "Start with the weapon and five armor pieces. Add the suggested jewels as you find them; do not wait to complete every slot.",
+              "Work toward the weapon, armor and charm. Add jewels as you find them. Use temporary swaps for anything still locked.",
             );
     const fromBase = () => {
       if (x.goal === "general") return "";
