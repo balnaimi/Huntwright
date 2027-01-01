@@ -2,6 +2,11 @@
 
 One entry per release. Versions follow major.minor.patch.
 
+## [0.5.0] - 2027-01-01
+
+- Introduce Huntwright on GitHub Pages with a choice of browser access or Windows and Linux downloads from GitHub Releases.
+- Preview the original journal illustrations one at a time without loading the full guide. Keep the existing guide, shared links and desktop startup unchanged.
+
 ## [0.4.3] - 2027-01-01
 
 - Restore the original monster index icons, book textures, and annotated hit zones. The parts diagram opens first when available. Switch to Monster image to see the color portrait.

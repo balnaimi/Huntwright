@@ -19,71 +19,69 @@
   </head>
   <body>
     <header>
-      <a class="logo"
-        ><img src="icon.png" width="46" height="46" alt="" />Huntwright</a
-      >
+      <a class="logo">
+        <img src="icon.png" width="48" height="48" alt="" />
+        <span>Huntwright<small data-text="motto">Built by a Hunter, for Hunters.</small></span>
+      </a>
       <nav>
-        <a id="language" hreflang="ar">AR</a
-        ><a href="https://github.com/balnaimi/Huntwright">GitHub ↗</a>
+        <a id="language" hreflang="ar">AR</a>
+        <a dir="ltr" href="https://github.com/balnaimi/Huntwright">GitHub ↗</a>
       </nav>
     </header>
+    <noscript>Enable JavaScript to use the browser guide or choose Download for the GitHub release.</noscript>
     <main>
-      <section>
-        <div class="kicker" data-text="category">
-          Monster Hunter Wilds · Field guide
-        </div>
-        <h1 data-text="motto">Built by a Hunter, for Hunters.</h1>
-        <p data-text="intro">
-          Choose a monster. See where to strike, which Great Swords to bring and
-          how to fit each jewel. Start without an account or save file.
-        </p>
+      <section aria-labelledby="title">
+        <div class="kicker" data-text="category">Hunter’s field guide</div>
+        <h1 id="title"><span data-text="headline">Plan your hunt in</span> <em dir="ltr">Monster Hunter Wilds</em></h1>
+        <p data-text="intro">Huntwright helps you find a monster’s weak spots, pick a Great Sword build for your rank and see which armor, jewels and supplies to bring.</p>
         <div class="actions">
-          <a class="primary" id="open" data-text="open">Open field guide</a
-          ><a
-            href="https://github.com/balnaimi/Huntwright/releases/latest"
-            data-text="get"
-            >Download for Windows &amp; Linux</a
-          >
+          <a id="download" class="primary" href="https://github.com/balnaimi/Huntwright/releases/latest" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+            <span data-text="get">Download</span>
+          </a>
+          <a id="open">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1zM12 6v14"/></svg>
+            <span data-text="open">Use in browser</span>
+          </a>
         </div>
+        <p class="hint" data-text="hint">Browse without an account or save file. On Windows and Linux, you can also import your inventory locally to see what you still need to craft.</p>
         <div class="stats">
-          <div>
-            <b id="count">—</b><span data-text="monsters">Monsters</span>
-          </div>
-          <div>
-            <b id="builds">—</b><span data-text="sets">Great Sword builds</span>
-          </div>
-          <div>
-            <b id="version">—</b
-            ><a
-              href="https://github.com/balnaimi/Huntwright/releases"
-              data-text="changes"
-              >Changelog ↗</a
-            >
-          </div>
+          <div><b id="count">—</b><span data-text="monsters">Monsters</span></div>
+          <div><b id="builds">—</b><span data-text="sets">Great Sword builds</span></div>
+          <a href="https://github.com/balnaimi/Huntwright/releases/latest"><b id="version">—</b><span data-text="changes">Changelog ↗</span></a>
         </div>
       </section>
-      <article>
+      <article hidden>
         <div class="label">
-          <span data-text="notes">Hunter’s notes</span
-          ><bdi id="number" dir="ltr"></bdi>
+          <span data-text="notes">Inside the guide</span><bdi id="number" dir="ltr"></bdi>
         </div>
-        <div class="art">
-          <div></div>
-          <img id="ink" alt="" />
-        </div>
+        <div class="art"><div></div><img id="ink" alt="" /></div>
         <div aria-live="polite">
-          <h2 id="name">Huntwright</h2>
-          <p id="loadState">Opening the field guide…</p>
+          <h2 id="name"></h2>
+          <p id="loadState"></p>
         </div>
         <div class="foot">
           <a id="focus" data-text="focus">View builds</a>
           <div class="arrows">
-            <button id="prev" aria-label="Previous monster">‹</button
-            ><button id="next" aria-label="Next monster">›</button>
+            <button id="prev" aria-label="Previous monster">‹</button>
+            <button id="next" aria-label="Next monster">›</button>
           </div>
         </div>
       </article>
     </main>
+    <dialog id="downloads" aria-labelledby="downloadTitle">
+      <form method="dialog"><button id="close" aria-label="Close">×</button></form>
+      <div class="kicker" dir="ltr">Huntwright · <b id="edition"></b></div>
+      <h2 id="downloadTitle" data-text="choose">Choose your system</h2>
+      <p data-text="source">Both downloads come directly from GitHub Releases.</p>
+      <a class="package" id="windows">
+        <span><strong dir="ltr">Windows · x64</strong><small data-text="winHelp">Extract the entire ZIP, then run Huntwright.exe.</small></span><bdi>ZIP ↓</bdi>
+      </a>
+      <a class="package" id="linux">
+        <span><strong dir="ltr">Linux · x86-64</strong><small data-text="linuxHelp">Allow the AppImage to run as a program, then open it. Inventory import requires Python 3.</small></span><bdi>AppImage ↓</bdi>
+      </a>
+      <a class="releases" href="https://github.com/balnaimi/Huntwright/releases/latest" data-text="releases">View release on GitHub ↗</a>
+    </dialog>
     <footer>
       <span data-text="credit"
         >Unofficial fan guide · Monster Hunter Wilds © CAPCOM CO., LTD.</span

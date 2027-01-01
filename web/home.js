@@ -1,4 +1,3 @@
-import { loadGuide } from "./resources.js";
 const $ = (s) => document.querySelector(s),
   ar = new URLSearchParams(location.search).get("ui") === "ar";
 const guest = new URLSearchParams(location.search).get("guest") === "1";
@@ -11,7 +10,9 @@ function route(path, arabic = ar) {
 $("#language").href = route("./", !ar);
 $(".logo").href = route("./");
 $("#open").href = route("guide.html");
-const { guide, library, release, home } = await loadGuide();
+const response = await fetch("./preview/index.json");
+if (!response.ok) throw Error("Cannot load the guide preview");
+const { samples: list, home, builds, version } = await response.json();
 if (ar) {
   document.documentElement.lang = "ar";
   document.documentElement.dir = "rtl";
@@ -19,23 +20,28 @@ if (ar) {
     node.textContent = home[node.dataset.text];
   $("#language").hreflang = "en";
   $("#language").textContent = "English";
-  for (const k of ["prev", "next"]) $("#" + k).ariaLabel = home[k];
+  for (const k of ["prev", "next", "close"]) $("#" + k).ariaLabel = home[k];
   document.title = "Huntwright — " + home.motto;
 } else $("#language").textContent = home.language;
-const list = guide.monsters;
 $("#count").textContent = list.length;
-$("#builds").textContent = list.reduce(
-  (n, m) => n + m.full.filter(Boolean).length * 2,
-  0,
-);
-$("#version").textContent = "v" + release.version;
+$("#builds").textContent = builds;
+$("#version").textContent = $("#edition").textContent = "v" + version;
+const prefix = `https://github.com/balnaimi/Huntwright/releases/download/v${version}/Huntwright-${version}`;
+$("#windows").href = prefix + "-windows-x64.zip";
+$("#linux").href = prefix + "-x86_64.AppImage";
+$("#download").onclick = (event) => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !$("#downloads").showModal) return;
+  event.preventDefault();
+  $("#downloads").showModal();
+};
+$("article").hidden = false;
 let index = 0;
 function show(step) {
   index = (index + list.length + step) % list.length;
   const m = list[index];
   $("#number").textContent =
     `${String(index + 1).padStart(2, "0")} / ${list.length}`;
-  $("#ink").src = library.plates[m.slug]?.art || m.art;
+  $("#ink").src = `preview/${index}.webp`;
   $("#ink").alt = ar ? m.labelAR : m.title;
   $("#name").textContent = ar ? m.labelAR : m.title;
   $("#loadState").textContent = ar ? m.tipAR : m.tipEN;

@@ -2,7 +2,7 @@
 
 **Built by a Hunter, for Hunters.**
 
-[Open the guide](https://balnaimi.github.io/Huntwright/) · [Downloads](https://github.com/balnaimi/Huntwright/releases/latest) · [Changelog](CHANGELOG.md) · [Discuss builds](https://github.com/balnaimi/Huntwright/discussions)
+[About Huntwright](https://balnaimi.github.io/Huntwright/) · [Use in browser](https://balnaimi.github.io/Huntwright/guide.html) · [Downloads](https://github.com/balnaimi/Huntwright/releases/latest) · [Changelog](CHANGELOG.md) · [Discuss builds](https://github.com/balnaimi/Huntwright/discussions)
 
 An unofficial, non-commercial field guide for Monster Hunter Wilds. Pick a monster and rank, compare first-hunt and unlocked builds, and see how each weapon, armor piece and jewel fits together. The first public edition covers 34 monsters and 116 **Great Sword** builds. Other weapon families are not yet supported.
 

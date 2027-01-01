@@ -1,4 +1,5 @@
 """Build Pages and desktop staging from an explicit allowlist, never the workspace."""
+import base64
 import json
 import shutil
 import sys
@@ -30,10 +31,37 @@ def reset(target):
     target.mkdir(parents=True)
 
 
+def build_preview(dist):
+    """Keep the introduction independent of the full journal data download."""
+    def load(name):
+        return json.loads((dist / name).read_text(encoding='utf-8'))
+
+    monsters = load('data/guide.json')['monsters']
+    plates = load('data/library.json')['plates']
+    locale = load('locales/ar.json')
+    directory = dist / 'preview'
+    directory.mkdir()
+    samples = []
+    for index, monster in enumerate(monsters):
+        art = plates.get(monster['slug'], monster)['art']
+        prefix, encoded = art.split(',', 1)
+        if prefix != 'data:image/webp;base64':
+            raise ValueError('Unexpected preview format')
+        (directory / f'{index}.webp').write_bytes(base64.b64decode(encoded, validate=True))
+        sample = {key: monster[key] for key in ('slug', 'title', 'tipEN')}
+        for field in ('labelAR', 'tipAR'):
+            sample[field] = locale['strings'][monster[field].removeprefix('@ar:')]
+        samples.append(sample)
+    preview = {'version': version(), 'home': locale['home'], 'samples': samples,
+               'builds': sum(2 for m in monsters for item in m['full'] if item)}
+    (directory / 'index.json').write_text(json.dumps(preview, ensure_ascii=False), encoding='utf-8')
+
+
 def build(web_only=False):
     dist = ROOT / 'dist'
     reset(dist)
     stage('web', PUBLIC, dist)
+    build_preview(dist)
     (dist / '.nojekyll').touch()
     print('Pages:', version())
     if web_only:

@@ -10,7 +10,7 @@ body {
   background: #101e1c
     radial-gradient(ellipse at 67% 38%, #29483f, transparent 64%);
   font:
-    16px/1.6 system-ui,
+    16px/1.6 "Segoe UI", "Noto Sans",
     sans-serif;
   color: #f8efd9;
 }
@@ -58,7 +58,7 @@ footer,
 }
 header,
 footer {
-  padding: 24px 0;
+  padding: 18px 0;
   border-bottom: 1px solid #d5bd8244;
   font-size: 14px;
 }
@@ -73,7 +73,7 @@ main {
   flex: 1;
   justify-content: space-between;
   gap: 6%;
-  padding: 56px 0;
+  padding: clamp(30px, 5vh, 60px) 0;
 }
 section {
   max-width: 54%;
@@ -100,18 +100,19 @@ p {
   margin: 0;
 }
 h1 {
-  font: normal clamp(54px, 6.6vw, 90px)/1.02 Georgia;
+  font: normal clamp(44px, 5.1vw, 68px)/1.08 Georgia;
   letter-spacing: -0.05em;
   text-wrap: balance;
-  margin: 27px 0;
+  margin: 18px 0 22px;
 }
 section p {
   color: #c6d3ca;
-  max-width: 510px;
+  max-width: 540px;
   font-size: 18px;
 }
 .actions {
-  margin: 34px 0;
+  margin: 26px 0 14px;
+  gap: 14px;
   flex-wrap: wrap;
   font-size: 15px;
   font-weight: 600;
@@ -132,7 +133,8 @@ button:hover {
 }
 .stats {
   gap: clamp(16px, 3vw, 43px);
-  padding-top: 22px;
+  margin-top: 25px;
+  padding-top: 17px;
   border-top: 1px solid #d5bd823d;
   color: #bfcdc3;
   font-size: 14px;
@@ -205,8 +207,8 @@ article p {
 }
 button {
   cursor: pointer;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   background: none;
   border: 1px solid #77593480;
   color: inherit;
@@ -233,18 +235,112 @@ footer {
   letter-spacing: normal;
 }
 :lang(ar) h1 {
-  font: 700 clamp(42px, 5vw, 75px)/1.45 system-ui;
+  font: 700 clamp(38px, 4.5vw, 60px)/1.34 "Segoe UI", sans-serif;
+}
+html[dir="rtl"] h1 em,
+html[dir="rtl"] #downloads .kicker {
+  text-align: right;
 }
 :lang(ar) h2 {
   font: 700 30px/1.4 system-ui;
 }
-:lang(ar) button {
+:lang(ar) .arrows button {
   transform: scaleX(-1);
 }
 :lang(ar) .label,
 :lang(ar) .kicker {
   letter-spacing: 0;
   font-size: 16px;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #49bcb0;
+  outline-offset: 4px;
+}
+.logo small {
+  display: block;
+  font: italic 14px/1.45 Georgia, serif;
+  color: #dfcead;
+}
+.logo:hover { text-decoration: none; }
+h1 em {
+  color: #f1ca87;
+  display: block;
+  font: italic 0.91em/1.15 Georgia, serif;
+  letter-spacing: -0.05em;
+}
+.actions a,
+.package,
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.actions a {
+  gap: 10px;
+  justify-content: center;
+  border: 1px solid #f1ca87;
+  border-radius: 3px;
+  padding: 13px 21px;
+}
+.actions svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+#open:hover {
+  background: #f1ca871c;
+  text-decoration: none;
+}
+section .hint {
+  color: #bcd1c8;
+  font-size: 14px;
+  line-height: 1.65;
+}
+:lang(ar) .hint { font-size: 16px; }
+#downloads {
+  width: min(94vw, 505px);
+  background: #f5e6c5;
+  border: 1px solid #ae9667;
+  outline: 1px solid #85653e8a;
+  outline-offset: -8px;
+  color: #27392f;
+  padding: clamp(24px, 5vw, 39px);
+  box-shadow: 0 24px 70px #0007;
+}
+#downloads::backdrop { background: #081510dc; }
+#downloads form { float: inline-end; }
+#downloads .kicker { color: #735025; margin: 10px 0 24px; font-size: 12px; }
+#downloads p { margin-bottom: 20px; }
+.package {
+  width: 100%;
+  gap: 15px;
+  justify-content: space-between;
+  padding: 16px 0;
+  border-block-start: 1px solid #77593455;
+}
+.package small { display: block; font-size: 14px; margin-top: 4px; }
+.package strong { font-size: 18px; }
+.package bdi {
+  padding: 6px 12px;
+  border-radius: 3px;
+  background: #213d34;
+  color: #fff6e1;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.package:hover { text-decoration: none; }
+.package:hover bdi { background: #39654b; }
+.releases {
+  display: block;
+  border-top: 1px solid #77593455;
+  padding-top: 17px;
+  color: #694622;
+  font-weight: bold;
 }
 @media (max-width: 850px) {
   main {
@@ -280,7 +376,7 @@ footer {
     gap: 12px;
   }
   h1 {
-    font-size: clamp(42px, 10vw, 65px);
+    font-size: clamp(32px, 8.7vw, 54px);
   }
   section p {
     font-size: 16px;
@@ -300,4 +396,23 @@ footer {
   .label {
     letter-spacing: 0.08em;
   }
+}
+@media (max-width: 540px) {
+  .actions { gap: 10px; }
+  .actions a { flex: 1 1 auto; padding: 12px 9px; gap: 7px; font-size: 14px; }
+  .logo small { font-size: 11px; }
+  header { padding: 12px 0; font-size: 13px; }
+  main { padding: 30px 0; gap: 34px; }
+  :lang(ar) h1 { font-size: 9vw; }
+  .stats { gap: 10px; }
+  .stats b { font-size: 22px; }
+  .package { flex-wrap: wrap; gap: 7px; }
+  .package span { flex: 1 1 170px; }
+  .label { gap: 8px; }
+  article { padding: 24px; }
+}
+@media (max-width: 369px) {
+  .actions a { width: 100%; }
+  .foot { flex-wrap: wrap; }
+  .logo small { display: none; }
 }

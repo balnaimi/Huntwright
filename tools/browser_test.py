@@ -28,6 +28,24 @@ with sync_playwright() as p:
         assert page.locator('#version').text_content() == 'v' + version()
         assert page.locator('html').get_attribute('lang') == lang
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        assert not page.locator('#card').count()
+        assert page.locator('#title').is_visible() and page.locator('#open').is_visible()
+        assert not page.evaluate("performance.getEntriesByType('resource').some(r=>r.name.includes('/data/'))")
+        page.locator('#download').click()
+        page.locator('#downloads[open]').wait_for()
+        release = 'https://github.com/balnaimi/Huntwright/releases/'
+        for platform, suffix in [('windows', 'windows-x64.zip'), ('linux', 'x86_64.AppImage')]:
+            link = page.locator('#' + platform)
+            assert link.is_visible()
+            assert link.get_attribute('href') == f'{release}download/v{version()}/Huntwright-{version()}-{suffix}'
+        assert page.locator('.releases').get_attribute('href') == release + 'latest'
+        page.locator('#close').click()
+        page.locator('#downloads').wait_for(state='hidden')
+        page.locator('#open').click()
+        page.wait_for_selector('#card .name')
+        assert 'guide.html' in page.url and page.locator('html').get_attribute('lang') == lang
+        page.go_back()
+        page.locator('#ink[src]').wait_for()
         count = int(page.locator('#count').inner_text())
         builds = int(page.locator('#builds').inner_text())
         for _ in range(count):
