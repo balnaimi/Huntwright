@@ -20,6 +20,28 @@ export async function fittingRoom({
   const { db, art, inventoryArt } = equipment;
   const { info, profiles, weapons, skills } = db;
   const t = (key, en) => (ar ? locale[key] : en);
+  // The coefficient only affects presentation. Never reverse a rounded value.
+  const scaleKey = (guest ? "guest:" : "") + "huntwright-attack";
+  let raw = false;
+  try {
+    raw = !params.has("verify") && !params.has("selftest") && localStorage.getItem(scaleKey) === "raw";
+  } catch {}
+  const attack = {
+    value(n, fallback = info[n]?.attack) {
+      return raw ? weapons[n]?.raw ?? fallback : fallback;
+    },
+    control() {
+      return `<div class="attack-switch" role="group" aria-label="${t("attackDisplay", "Weapon Attack Power Display")}">
+        <button type="button" data-scale="display" aria-pressed="${!raw}">${t("withFactor", "With coefficient")}</button>
+        <button type="button" data-scale="raw" aria-pressed="${raw}">${t("noFactor", "Without coefficient")}</button></div>`;
+    },
+    set(mode) {
+      if (raw === (mode === "raw")) return false;
+      raw = mode === "raw";
+      try { localStorage.setItem(scaleKey, mode); } catch {}
+      return true;
+    },
+  };
   function label(n) {
     if (!gameAr()) return n;
     const field = info[n]?.ar || skills[n]?.ar;
@@ -321,7 +343,7 @@ export async function fittingRoom({
     const w = weapons[n],
       f = info[n];
     const data = [
-      stat(t("attack", "Attack"), f.attack),
+      stat(t("attack", "Attack"), attack.value(n)),
       stat(t("crit", "Affinity"), sign(f.affinity) + "%"),
     ];
     for (const [kind, v] of f.specials) data.push(`${term(kind)} ${number(v)}`);
@@ -445,7 +467,7 @@ export async function fittingRoom({
             const stats = [];
             if (weapon) {
               stats.push(
-                stat(t("attack", "Attack"), sign(now.attack - old.attack)),
+                stat(t("attack", "Attack"), sign(attack.value(n) - attack.value(original))),
                 stat(
                   t("crit", "Affinity"),
                   sign(now.affinity - old.affinity) + "%",
@@ -648,6 +670,7 @@ export async function fittingRoom({
     return { brief, gear, jewels, shopping, prep: materials(x) };
   }
   return {
+    attack,
     trail: {
       kinds: planner.kinds,
       samples: Object.fromEntries(

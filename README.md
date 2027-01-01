@@ -14,6 +14,8 @@ Open [Camp](https://balnaimi.github.io/Huntwright/guide.html?display=simple). An
 2. **Smithy:** choose a story milestone rather than a rank. Keep your gear if hunts feel comfortable. The weapon and optional armor come from the same All-round set as the Journal. Milestones suggest targets, not guaranteed unlocks.
 3. **Hunt:** pick a monster for a supply and target, open the annotated Journal, or review how the hunt went. Camp remembers your next step per weapon on this device. No save is required.
 
+Returning to Camp? Choose **Continue** or **Start over**. Confirming a restart clears only the Camp route for this profile, not your Journal or preferences. In the Smithy and Journal, choose **With coefficient** or **Without coefficient** to [match the game](https://www.monsterhunter.com/support/wilds/en/faq/detail/075). This changes the numbers, not the build or damage. The choice stays on this device.
+
 References: [Capcom weapon guide](https://www.monsterhunter.com/wilds/en-us/hunting/weapon/), [default inputs](https://primagames.com/tips/monster-hunter-wilds-complete-controls-pc-controller), [training](https://www.playstation.com/ar-sa/games/monster-hunter-wilds/monster-hunter-wilds-starters-guide/), [rank progression](https://www.polygon.com/monster-hunter-wilds-guide/528902/high-rank-how-to-unlock-hr-soft-caps/).
 
 Switch to **Hunter’s Journal** for the full field guide. The view switch remembers your choice on this device. A direct monster or build link opens the full journal without changing that preference. Guest preferences stay separate.

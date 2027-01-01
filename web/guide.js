@@ -784,7 +784,8 @@ function viewCards() {
   syncGuide();
 }
 function guideControls(m) {
-  return `<div class="guideNav">${m.full[0] ? `<div class="ranks" aria-label="${L(arabic("hunt_rank_cdf495ef2a"), "Hunt rank")}">${opt(rankName(0), 0)}${opt(rankName(1), 1)}</div>` : ""}${modebar()}</div>`;
+  return `<div class="guideNav">${m.full[0] ? `<div class="ranks" aria-label="${L(arabic("hunt_rank_cdf495ef2a"), "Hunt rank")}">${opt(rankName(0), 0)}${opt(rankName(1), 1)}</div>` : ""}${modebar()}
+    <div class="journal-scale"><span>${L(arabic("attack_18983446e3"), "Attack")}</span>${fitting.attack.control()}</div></div>`;
 }
 function utilities(m) {
   return `<div class="tools"><button type="button" class="guideBtn" data-fav aria-pressed="${favorites.has(m.slug)}">${favorites.has(m.slug) ? L(arabic("_saved_70ff42b89b"), "★ Saved") : L(arabic("_save_favorite_7a033a2234"), "☆ Save favorite")}</button><button type="button" class="guideBtn" data-share>${L(arabic("copy_build_link_ab3b8f0f25"), "Copy build link")}</button></div>`;
@@ -836,6 +837,16 @@ async function shareGuide() {
   }
 }
 function wireGuide(m) {
+  for (const button of card.querySelectorAll("[data-scale]")) {
+    button.onclick = () => {
+      const scale = button.dataset.scale;
+      if (!fitting.attack.set(scale)) return;
+      const opened = [...card.querySelectorAll("details")].map((d) => d.open);
+      show(m, rank);
+      card.querySelectorAll("details").forEach((d, i) => { d.open = opened[i]; });
+      card.querySelector(`[data-scale="${scale}"]`).focus({ preventScroll: true });
+    };
+  }
   card.querySelectorAll("[data-view]").forEach(
     (b) =>
       (b.onclick = () => {
@@ -1007,7 +1018,7 @@ function swordCard(x, i) {
   return `<article class="gs-weapon" id="sword${i}" tabindex="-1" aria-labelledby="swordTitle${i}"><h4 id="swordTitle${i}">${badge(i)}<span>${i ? L(arabic("on_your_seikret_0960afbb07"), "On your Seikret") : L(arabic("in_hand_1c5a11aeb5"), "In hand")}</span></h4>
  <div class="gs-w-name">${img(w.art, "", N(w.name))}<div>${ext(w.url, N(w.name))}<div class="bladeKind">${L(arabic("great_sword_b652912b29"), "Great Sword")} · ${bladeElement(w)} ${w.power ? b(w.power) : ""}</div></div></div>
  ${w.artShared ? `<small class="quiet">${L(arabic("image_from_the_lagiacrus_weapon_tree_ed018ed8f6"), "Image from the Lagiacrus weapon tree")}</small>` : ""}
- <div class="bladeStats">${stat(L(arabic("attack_18983446e3"), "Attack"), w.attack)}${stat(L(arabic("affinity_70c775f162"), "Affinity"), (w.affinity > 0 ? "+" : "") + w.affinity + "%")}</div>
+ <div class="bladeStats">${stat(L(arabic("attack_18983446e3"), "Attack"), fitting.attack.value(x.name, w.attack))}${stat(L(arabic("affinity_70c775f162"), "Affinity"), (w.affinity > 0 ? "+" : "") + w.affinity + "%")}</div>
  ${x.fit.length ? `<ul>${x.fit.map(jewel).join("")}</ul>` : p(L(arabic("no_decoration_slots__dafd261ab1"), "No decoration slots."))}
  ${x.totals.length ? `<div class="bladeTotal">${L(arabic("skills_with_decorations_47d25039b0"), "Skills with decorations")}${listMeta(x.totals)}</div>` : ""}</article>`;
 }
@@ -1222,13 +1233,15 @@ function guardianPouch(m, v) {
 }
 function arkWeaponGuide(m) {
   if (m.slug !== "guardian-arkveld") return "";
-  const t = (a, e) => L(a, e);
+  const t = (a, e) => L(a, e)
+    .replaceAll("{guardianAttack}", fitting.attack.value("G. Stalwart Lamorak"))
+    .replaceAll("{standardAttack}", fitting.attack.value("Stalwart Lamorak"));
   const terms = [
     [
       t(arabic("attack_18983446e3"), "Attack"),
       t(
         arabic("physical_weapon_power_the_guardian_weapon__31c7943f1d"),
-        "Physical weapon power. The Guardian weapon’s displayed 1152 is not damage per hit; the move, charge, sharpness and hit part affect that damage.",
+        "Physical weapon power. The Guardian weapon’s displayed {guardianAttack} is not damage per hit; the move, charge, sharpness and hit part affect that damage.",
       ),
     ],
     [
@@ -1261,7 +1274,7 @@ function arkWeaponGuide(m) {
   ];
   const cmp = t(
     arabic("g_stalwart_lamorak_attack_1152_dragon_300__e9e7beee6e"),
-    "G. Stalwart Lamorak: attack 1152, dragon 300, base affinity −10%. Stalwart Lamorak: attack 1056, dragon 500, base affinity 0%. Weakness Exploit raises affinity when you hit a weak point, not on every hit.",
+    "G. Stalwart Lamorak: attack {guardianAttack}, dragon 300, base affinity −10%. Stalwart Lamorak: attack {standardAttack}, dragon 500, base affinity 0%. Weakness Exploit raises affinity when you hit a weak point, not on every hit.",
   );
   return `<details class="compare weapon-explainer" open><summary>${t(arabic("how_to_read_weapon_stats_and_affinity_3423f56312"), "How to read weapon stats and affinity")}</summary>${terms.map(([h, text]) => `<p><strong>${esc(h)}</strong><br>${numericProse(text)}</p>`).join("")}<p><strong>${t(arabic("your_two_weapons_da8ca677bc"), "Your two weapons")}</strong><br>${numericProse(cmp)}</p><p>${ext("https://game8.co/games/Monster-Hunter-Wilds/archives/500335", t(arabic("affinity_and_damage_reference_2ed8da7cfa"), "Affinity and damage reference"))} · ${ext("https://monsterhunterwiki.org/wiki/G._Stalwart_Lamorak_(MHWilds)", t(arabic("guardian_weapon_stats_d07c258e36"), "Guardian weapon stats"))}</p></details>`;
 }
@@ -2812,7 +2825,7 @@ const camp =
         (t.attack
           ? tr(arabic("base_attack__064e6a4c7f"), "Base attack ")
           : tr(arabic("base_defense__30c5e30ed1"), "Base defense ")) +
-          qty(t.attack || t.defense),
+          qty(t.attack ? fitting.attack.value(n, t.attack) : t.defense),
       );
     if (t.slots?.length)
       h += small(
@@ -4516,7 +4529,7 @@ simpleGuide = startTrail({
     return { name: N(name), icon: guardianBag.find(x => x.en === name)?.icon || carryIcons[name] };
   },
   openBook(action, m, kind, stage) {
-    if (!action) return syncGuide();
+    if (!action) return show(selected, rank);
     activeView = action === "map" ? "hunt" : "gear";
     if (kind) {
       prefer = Math.floor(stage / 2);

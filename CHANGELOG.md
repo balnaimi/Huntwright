@@ -2,6 +2,10 @@
 
 One entry per release. Versions follow major.minor.patch.
 
+## [0.15.0] - 2027-01-01
+
+- Match the game’s weapon Attack display with or without coefficients. Restart Camp without clearing preferences or journal data.
+
 ## [0.14.1] - 2027-01-01
 
 - Explain Smithy Attack beside each comparison, show the difference from the starter, and match both in-game display settings without implying damage per hit.

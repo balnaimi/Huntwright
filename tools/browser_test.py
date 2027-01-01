@@ -71,6 +71,31 @@ with sync_playwright() as p:
         page.click('.camp-cta[data-help=slow]')
         page.wait_for_selector('#trailGoal[open]')
         assert page.locator('#trailGoal select').first.input_value() == 'hammer'
+        page.select_option('#trailStage', '2')
+        page.click('#trail [data-scale=raw]')
+        page.click('.trail-back')
+        page.goto(base + 'guide.html?ui=' + lang)
+        page.wait_for_selector('[data-restart=ask]')
+        page.evaluate("localStorage.setItem('guest:huntwright-trail:weapon','bow')")
+        page.click('[data-restart=ask]')
+        page.click('[data-restart=cancel]')
+        page.click('.camp-cta[data-help=slow]')
+        page.wait_for_selector('#trailGoal[open]')
+        assert page.input_value('#trailStage') == '2'
+        assert page.locator('#trail [data-scale=raw]').get_attribute('aria-pressed') == 'true'
+        page.click('.trail-back')
+        page.click('[data-restart=ask]')
+        page.click('[data-restart=confirm]')
+        page.wait_for_selector('.camp-cta[data-help=finder]')
+        page.go_back()
+        page.wait_for_selector('.camp-cta[data-help=finder]')
+        page.reload()
+        page.wait_for_selector('.camp-cta[data-help=finder]')
+        assert not page.locator('[data-restart], .camp-current').count()
+        assert not any(k in page.url for k in ('weapon=', 'stage=', 'target=', 'help='))
+        assert page.evaluate("localStorage.getItem('guest:huntwright-trail:weapon')") == 'bow'
+        assert page.evaluate("localStorage.getItem('huntwright-attack')") == 'raw'
+        assert not page.evaluate("Object.keys(localStorage).some(k=>/^huntwright-trail:(weapon|target|stage|next:|section:)/.test(k))")
         page.evaluate('localStorage.clear()')
         page.goto(base + 'guide.html?ui=' + lang)
         page.wait_for_selector('#trail h1')
@@ -82,6 +107,12 @@ with sync_playwright() as p:
         assert '528' in page.locator('.attack-scale').inner_text()
         assert '432' in page.locator('.attack-scale').inner_text()
         assert page.locator('.attack-verdict bdi').inner_text() == '96'
+        page.click('#trail [data-scale=raw]')
+        assert page.locator('.power-row strong bdi').all_inner_texts() == ['110', '90']
+        assert page.locator('.attack-verdict bdi').inner_text() == '20'
+        assert page.locator('.camp-recipe[open]').count()
+        page.click('#trail [data-scale=display]')
+        assert page.locator('.power-row strong bdi').all_inner_texts() == ['528', '432']
         assert page.locator('.attack-meaning').is_visible()
         assert page.locator('.power-row strong small').count() == 2
         page.click('.attack-guide summary')
@@ -91,7 +122,13 @@ with sync_playwright() as p:
         assert '×2' in page.locator('.camp-recipe').inner_text()
         page.click('[data-help=set]')
         page.wait_for_selector('.forge-gear')
+        weapon = page.locator('.forge-gear [data-piece="0"]')
+        assert '528' in weapon.inner_text()
+        page.click('#card [data-scale=raw]')
+        assert '110' in weapon.inner_text()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.go_back()
+        assert page.locator('.power-row strong bdi').all_inner_texts() == ['110', '90']
         page.wait_for_selector('.camp-recipe[open]')
         assert page.locator('.smith-class').get_attribute('data-equipped') == 'great-sword'
         page.go_forward()

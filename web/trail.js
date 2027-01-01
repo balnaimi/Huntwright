@@ -19,6 +19,10 @@ const english = {
   beastPath: "I’m stuck on a monster",
   forgePath: "What should I upgrade?",
   nextMove: "Continue",
+  restart: "Start over",
+  restartTitle: "Start Camp over?",
+  restartInfo: "Choose your weapon, story milestone and monster again. Your settings and Hunter Journal will stay as they are.",
+  cancelReset: "Cancel",
   practicePath: "I know my weapon · Start training",
   progressPath: "Review my last hunt",
   now: "Try this first",
@@ -31,9 +35,9 @@ const english = {
   gain: "The suggested weapon has {n} more Attack than the starter.",
   loss: "The suggested weapon has {n} less Attack than the starter.",
   equalPower: "Both weapons have the same Attack.",
-  whyAttack: "Why are the numbers so high?",
+  whyAttack: "How does Attack display work?",
   coefficient: "The game multiplies base Attack by a number specific to each weapon type for display. Compare weapons of the same type.",
-  displayPath: "Seeing the smaller number? Check Options › Game Settings › Weapon Attack Power Display. Display Without Coefficient shows base Attack. Neither setting changes damage.",
+  displayPath: "To match the game, check Options › Game Settings › Weapon Attack Power Display. Without coefficient shows base Attack. Neither setting changes damage.",
   attackHelp: "Capcom: Attack display",
   buildIt: "How do I craft it?",
   atForge: "At the Smithy, follow this branch. Skip any steps you have already made.",
@@ -519,6 +523,12 @@ export function startTrail({
       localStorage.setItem(prefix + k, v);
     } catch {}
   };
+  let revision = saved("revision") || "";
+  const expired = (state) => state?.camp && (state.revision || "") !== revision;
+  if (expired(campState ?? history.state)) {
+    params = new URLSearchParams({ display: "simple" });
+    campState = null;
+  }
   const deep =
     hash ||
     [
@@ -717,7 +727,14 @@ export function startTrail({
       ? `<div class="camp-current">${icon(kind)}<b>${b(type(kind))}</b>${go("picker", t.change, "trail-link")}</div>
          ${go(next, `${t.nextMove} · ${resume[next]}`, "trail-secondary camp-cta")}`
       : mission("finder", t.findPath, true);
-    return `<h1>${t.need}</h1>${top}
+    const reset = kind || stage || saved("target") ? `
+      <button type="button" data-restart="ask" class="trail-link">${t.restart}</button>
+      <dialog class="camp-reset" aria-labelledby="resetTitle" aria-describedby="resetNote">
+        <h2 id="resetTitle">${t.restartTitle}</h2><p id="resetNote">${t.restartInfo}</p>
+        <div><button type="button" data-restart="cancel" autofocus>${t.cancelReset}</button>
+        <button type="button" data-restart="confirm" class="trail-secondary">${t.restart}</button></div>
+      </dialog>` : "";
+    return `<h1>${t.need}</h1><div class="camp-resume">${top}${reset}</div>
       <div class="mission-list">${Object.entries(paths)
         .filter(([id]) => id !== (next || "finder"))
         .map(([id, text]) => mission(id, text)).join("")}</div>
@@ -768,16 +785,17 @@ export function startTrail({
     if (!kind) return "";
     const armor = page === "hurt";
     const goal = goalFor(monster, kind, stage, armor);
-    const { gear, swap, attack, outfit, innate } = goal;
+    const { gear, swap, outfit, innate } = goal;
+    const attack = armor ? goal.attack : fitting.attack.value(gear);
     const starter = samples[kind];
     const reason = innate.find((s) => t.benefits[s]);
     const { displayedAttack, rawAttack } = fitting.trail;
-    const base = displayedAttack(starter);
+    const base = fitting.attack.value(starter);
     const difference = attack - base;
     const verdict = (difference > 0 ? t.gain : difference < 0 ? t.loss : t.equalPower)
       .replace("{n}", amount(Math.abs(difference)));
     // Starter values are exact; some later weapons round their displayed Attack.
-    const factor = base / rawAttack(starter);
+    const factor = displayedAttack(starter) / rawAttack(starter);
     function explain(name) {
       const raw = rawAttack(name), shown = displayedAttack(name);
       const op = Math.abs(raw * factor - shown) < 0.001 ? "=" : "≈";
@@ -790,6 +808,7 @@ export function startTrail({
     const comparison = armor || starter === gear ? "" : `
       <div class="attack-scale"><b>${t.compareStart}</b>
         <div class="attack-meaning">${t.notDamage}</div>
+        ${fitting.attack.control()}
         ${row(gear, t.sampleAttack, attack)}${row(starter, t.startGear, base)}
         <div class="attack-verdict">${verdict}</div></div>
       <details class="attack-guide"><summary>${t.whyAttack}</summary>
@@ -857,10 +876,10 @@ export function startTrail({
     );
     if (expanded) url.searchParams.set("section", expanded.id);
     if (page === "train") url.searchParams.set("pad", String(pad));
-    if (page === "monster" || monster !== active())
+    if (page === "monster" || (monster !== active() && (kind || saved("target"))))
       url.searchParams.set("target", monster.slug);
     const opened = [...root.querySelectorAll("details")].map((el) => el.open);
-    history.replaceState({ camp: true, kind, page, answers, candidate, pad, stage,
+    history.replaceState({ camp: true, revision, kind, page, answers, candidate, pad, stage,
       target: monster.slug, section, opened, practice }, "", url.href);
     url.searchParams.set("ui", ar ? "en" : "ar");
     language.href = url.href;
@@ -962,10 +981,44 @@ export function startTrail({
     journalJump = false;
     changeMode(!simple, true, action, true);
   };
+  function restart() {
+    // Invalidate old Back entries without clearing preferences or the journal.
+    revision = Date.now().toString(36);
+    save("revision", revision);
+    const keys = ["weapon", "stage", "target", ...kinds.flatMap((k) =>
+      [`next:${k}`, `section:${k}:slow`, `section:${k}:hurt`])];
+    try { for (const key of keys) localStorage.removeItem(prefix + key); } catch {}
+    page = "home";
+    kind = candidate = "";
+    stage = 0;
+    practice = -1;
+    answers = [];
+    section = null;
+    journalJump = false;
+    monster = monsters.find((m) => m.slug === "chatacabra") || monsters[0];
+    changeMode(true, true);
+  }
   root.onclick = (e) => {
     const btn = e.target.closest("button");
     if (!btn) return;
-    const { answer, sample, help: choice } = btn.dataset;
+    const { answer, sample, help: choice, restart: reset, scale } = btn.dataset;
+    if (reset) {
+      const dialog = root.querySelector(".camp-reset");
+      if (reset === "ask") return dialog.showModal();
+      dialog.close();
+      if (reset === "confirm") restart();
+      return;
+    }
+    if (scale) {
+      if (!fitting.attack.set(scale)) return;
+      const box = root.querySelector("#trailExample");
+      const opened = [...box.querySelectorAll("details")].map((d) => d.open);
+      box.innerHTML = example();
+      box.querySelectorAll("details").forEach((d, i) => { d.open = opened[i]; });
+      box.querySelector(`[data-scale="${scale}"]`).focus({ preventScroll: true });
+      sync();
+      return;
+    }
     if (loadFull && ["monster", "gear", "hurt", "slow", "start", "trained"].includes(choice))
       return loadFull(`#trail [data-help="${choice}"]`);
     if (choice === "diagram") {
@@ -1087,6 +1140,11 @@ export function startTrail({
   };
   function restore(event) {
     const state = event.state;
+    if (expired(state)) {
+      // Keep the new route even if Back lands on an old weapon or drill.
+      changeMode(true, true);
+      return;
+    }
     if (!state?.camp) {
       // The full journal owns its query, selected tab, rank and fragment.
       if (simple && location.hash) {
@@ -1103,11 +1161,19 @@ export function startTrail({
     });
     sync();
   }
+  function checkRevision(event) {
+    if (event.persisted && history.state?.camp && (saved("revision") || "") !== revision)
+      location.reload();
+  }
+  window.addEventListener("pageshow", checkRevision);
   window.addEventListener("popstate", restore);
   changeMode(simple, false);
   if (returning && Array.isArray(campState.opened)) {
     root.querySelectorAll("details").forEach((entry, i) => { entry.open = !!campState.opened[i]; });
     sync();
   }
-  return { sync, dispose() { window.removeEventListener("popstate", restore); } };
+  return { sync, dispose() {
+    window.removeEventListener("pageshow", checkRevision);
+    window.removeEventListener("popstate", restore);
+  } };
 }
