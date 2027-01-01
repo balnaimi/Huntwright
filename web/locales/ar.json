@@ -836,7 +836,6 @@
     "defense_68_no_slots_46cc63d994": "دفاع 68 · بدون فتحات",
     "both_have_0_dragon_resistance_is_an_offens_acb816e54f": "الاثنتين مقاومة التنين 0. نسخة γ خيار هجومي مع مهارات الحسم المشروطة؛ نسخة β أنسب لهالتوزيعة: حلية الثبات في الخصر تكمّل مقاومة الصعق 3. التبديل المباشر ينزّلها إلى 0 في هالطقم.",
     "source_for_the_image_fcec20d04d": "مصدر صورة نسخة γ",
-    "_illustrated_category_marker_e803b626eb": " · رمز توضيحي للفئة",
     "removes_dragonblight_which_disables_your_w_115d3e08cf": "يزيل تأثير التنين اللي يعطّل عنصر سلاحك. خلّه قريب في قائمة الاختصارات.",
     "guardian_arkveld_item_pouch_fd492590b4": "شنطة آركفيلد الحارس",
     "suggested_amounts_per_hunt_not_required_ca_00f217ff0c": "هذي كميات مقترحة للصيدة، مب شرط تاخذ الحد الأقصى.",
@@ -902,7 +901,6 @@
     "swapping_weapons_capcom_eb6ab553e5": "تبديل السلاح · كابكوم",
     "decoration_data_and_colors_66006036c4": "بيانات الحُلي وألوانها",
     "item_artwork_53124bf6fa": "صور الأغراض",
-    "weapon_jewel_reference_a299857e48": "مرجع حلي السلاح",
     "decoration_icons_7d18a8f2f3": "صور الحُلي",
     "game_patch_notes_1_043_00_00_829215fd79": "ملاحظات تحديث اللعبة 1.043.00.00",
     "label_b3a126add7": "قاعدة بيانات أسماء اللعبة بالعربي",
@@ -1222,7 +1220,9 @@
     "credit_gogmazios": "لقطات كابكوم عبر غيم رانت",
     "fight_gogmazios_0": "بداية القتال: النار تلين الزيت. غيّر للتنين يوم يلين الزيت وتنكشف نقاط الضعف.",
     "fight_gogmazios_1": "مرحلة الطيران: جهّز سلاح التنين وراقب فرص ضرب ذراع الجناح والرأس.",
-    "monster_image": "صورة الوحش"
+    "monster_image": "صورة الوحش",
+    "shared_weapon_jewel": "رمز مشترك لحُلي السلاح البنية [3]",
+    "shared_focus_icon": " · رمز مشترك لحُلي السلاح البنية من مقاس ٣"
   },
   "home": {
     "language": "العربية",

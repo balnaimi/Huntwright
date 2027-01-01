@@ -387,7 +387,7 @@ async function start() {
       ["resources.js", "text/javascript"],
       ["guide.css", "text/css"],
       ["icon.png", "image/png"],
-      ...["data/guide", "data/library", "locales/ar", "release"].map((n) => [
+      ...["data/guide", "data/library", "data/inventory-art", "locales/ar", "release"].map((n) => [
         n + ".json",
         "application/json",
       ]),

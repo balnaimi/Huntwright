@@ -37,16 +37,26 @@ with sync_playwright() as p:
         page.locator('#focus').click()
         page.wait_for_selector('#card .name')
         assert '#ajarakan' in page.url and page.locator('html').get_attribute('dir') == direction
-        page.locator('.model img').wait_for()
-        page.locator('[data-expand]').click()
-        page.locator('#folioZoom .model img').wait_for()
-        page.keyboard.press('Escape')
-        page.locator('[data-art="ink"]').click()
         page.locator('#card .plate .etch').wait_for()
+        assert page.locator('#card .plate [data-weak="true"]').count() > 0
+        page.locator('#card .plate [data-weak="true"]').first.click()
+        assert page.locator('#card .plate .lit').count() == 1
         page.locator('[data-expand]').click()
         page.locator('#folioZoom .plate .etch').wait_for()
         page.keyboard.press('Escape')
         page.locator('[data-art="model"]').click()
+        page.locator('#card .model img').wait_for()
+        page.locator('[data-expand]').click()
+        page.locator('#folioZoom .model img').wait_for()
+        page.keyboard.press('Escape')
+        for selector in ('.gs-w-name > img', '.jewel-pic', '.kit-piece img', '.kit-charm img'):
+            thumb = page.locator('#card ' + selector).first
+            thumb.evaluate('img => img.click()')
+            zoom = page.locator('#gearDialog img')
+            zoom.wait_for(timeout=5000)
+            zoom.evaluate('img => img.decode()')
+            assert zoom.get_attribute('src') == thumb.get_attribute('src')
+            page.keyboard.press('Escape')
         page.locator('a[hreflang]').click()
         page.locator(f'html:not([lang={lang}]) #card .name').wait_for()
         assert '#ajarakan' in page.url

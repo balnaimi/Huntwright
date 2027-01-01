@@ -2,6 +2,12 @@
 
 One entry per release. Versions follow major.minor.patch.
 
+## [0.4.3] - 2027-01-01
+
+- Restore the original monster index icons, book textures, and annotated hit zones. The parts diagram opens first when available. Switch to Monster image to see the color portrait.
+- Restore Great Sword, armor, jewel, charm, skill and supply images in the guide, including their zoom views and shared-art notes.
+- Restore the journal inventory art library on opening an existing or newly imported journal. No reimport is needed.
+
 ## [0.4.2] - 2027-01-01
 
 - Restore all 34 full-color monster images and their book icons, with the original target markers and combat screenshots. Open the monster image by default and switch to the separate parts diagram where available.

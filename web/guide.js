@@ -193,6 +193,21 @@ function syncGuide() {
   updateLanguageLinks();
 }
 const plates = library.plates;
+let inventoryRequest;
+function inventoryArtwork() {
+  inventoryRequest ??= fetch("./data/inventory-art.json").then(async (response) => {
+    if (!response.ok) throw Error("Inventory artwork not available");
+    const {art, images} = await response.json();
+    if (!images.every((src) => /^data:image\/webp;base64,[A-Za-z0-9+/=]+$/.test(src)) ||
+        !Object.values(art).every((i) => Number.isInteger(i) && i >= 0 && i < images.length))
+      throw Error("Invalid inventory artwork");
+    return {art, images};
+  }).catch((error) => {
+    inventoryRequest = undefined;
+    throw error;
+  });
+  return inventoryRequest;
+}
 // Localized transcriptions of the supplied Arabic journal plates. The numbers belong to parts, not damage.
 const anatomy = {
   tongue: [arabic("label_5c2f97d33d"), "Tongue"],
@@ -272,7 +287,7 @@ const markText = (key) =>
     .join(" · ");
 const titleOf = (m) => G(m.labelAR, m.title);
 const mobile = () => matchMedia("(max-width:800px)").matches;
-let illustration = "model";
+let illustration = "ink";
 const shapes = {
   hunt: "M12 2v5M12 17v5M2 12h5M17 12h5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M11 12h2",
   gear: "M8 3 2 6l2 6 3-1-1 9 6 2 6-2-1-9 3 1 2-6-6-3-1 3-3 2-3-2zM7 14l5 2 5-2",
@@ -524,7 +539,7 @@ function installFolio() {
   revealTile();
 }
 
-const chatFieldSketch = plates.chatacabra.art;
+const chatFieldSketch = library.chatFieldSketch;
 let fieldView = "ecology";
 
 const sourcedNotes = library.sourcedNotes;
@@ -1163,7 +1178,7 @@ function compareWaist(m) {
 function wireGearPhotos() {
   card
     .querySelectorAll(
-      ".kit-piece img,.gs-gear-photo,.gs-w-name > img,.compare img,.fb-art img,.jewel-pic,.transcended-pic",
+      ".kit-piece img,.kit-charm img,.gs-gear-photo,.gs-w-name > img,.compare img,.fb-art img,.jewel-pic,.transcended-pic",
     )
     .forEach((i) => {
       i.tabIndex = 0;
@@ -1180,10 +1195,9 @@ function wireGearPhotos() {
         dlg.querySelector("img").alt = i.alt;
         dlg.querySelector("p").textContent =
           i.alt +
-          L(
-            arabic("_illustrated_category_marker_e803b626eb"),
-            " · Illustrated category marker",
-          );
+          (i.alt === N("Focus Jewel III [3]")
+            ? L(arabic("shared_focus_icon"), " · Shared brown size 3 weapon jewel icon")
+            : "");
         dlg.showModal();
       };
       i.onclick = showPic;
@@ -1255,7 +1269,7 @@ function arkWeaponGuide(m) {
 }
 
 function show(m, k = prefer) {
-  if (selected !== m) illustration = "model";
+  if (selected !== m) illustration = "ink";
   selected = m;
   rank = m.full[k] ? k : 1;
   const v = mode === 0 ? m.full[rank].starter : m.full[rank],
@@ -1339,7 +1353,7 @@ function show(m, k = prefer) {
         arabic("if_the_opening_is_short_use_a_quick_hit_an_37ca132840"),
         "If the opening is short, use a quick hit and move out of range.",
       ));
-  card.innerHTML = `<div class="name"><button data-turn="-1" aria-label="${L(arabic("previous_monster_a776359a03"), "Previous monster")}">${glyph("arrow")}</button><div class="entryTitle">${img(m.icon)}<div><h2 aria-live="polite">${b(name)}</h2><p>${rankName(rank)} · ${L(arabic("great_sword_d4bf657427"), "Great Sword")}</p></div></div>${utilities(m)}<button data-turn="1" aria-label="${L(arabic("next_monster_164f5af531"), "Next monster")}">${glyph("arrow")}</button></div>${guideTabs()}${camp.personal(m, v)}${specimen(m)}${quick(m, v)}<div class="settings">${guideControls(m)}</div><div class="details">${hit}<div><section class="panel"><h3>${L(arabic("weapon_element_01712c5785"), "Weapon element")} ${ref(m.source)}</h3><div class="inline">${elements}</div></section><section class="panel"><h3>${L(arabic("recommended_charm_411cd99202"), "Recommended charm")} ${ref(help.charms)}</h3><div class="inline">${img(charmIcons[v.charm], "charm")}${b(char)}</div>${p(b(cskill))}</section><section class="panel"><h3>${L(arabic("recommended_armor_skills_3f05643fd9"), "Recommended armor skills")} ${ref(help.skills)}</h3><ul class="skills">${m.skills.map((s) => `<li>${img(icons[s])}${b(N(s))}</li>`).join("")}</ul></section></div></div>${fieldGuide(m, rank)}${guardianPouch(m, v)}${pictureTips(m)}<section id="campPrep"></section>${shopping(m, v)}<section class="pouch prep-note"><h3>${L(arabic("before_you_leave_23ed629cbb"), "Before you leave")}</h3>${p(extraTools)}</section><section class="kit" id="kit"><h3>${L(arabic("full_armor_set_9fa45344cc"), "Full armor set")}</h3><p class="quiet">${rankName(rank)}</p><div class="kit-list">${parts}</div><p>${L(arabic("armor_totals_before_the_charm_decorations__83a8fc1744"), "Armor totals before the charm, decorations, and food:")}</p><div class="kit-totals"><span>${L(arabic("base_defense_8caca49558"), "Base defense")} ${v.defense}</span>${v.element ? `<span>${L(arabic("label_31e6d89abb") + chars[v.element], v.element + " Resistance")} ${tokenNumber(v.elementRes)}</span>` : ""}${v.rec.map(([s, l]) => b(`${N(s)} ${l}`)).join("")}</div><div class="kit-charm">${img(charmIcons[v.charm], "", char)}<span>${L(arabic("charm_for_this_set__07e73d3c28"), "Charm for this set:")} ${b(char)} ${ref(help.charms)} · ${b(cskill)}${v.changed ? L(arabic("_replaces_the_original_charm_because_that__faf0a5762e"), " — replaces the original charm because that skill is already capped on the armor.") : ""}</span></div><p class="foot">${L(arabic("a_five_piece_mixed_set_some_pieces_may_req_8e57713b8f"), "A five-piece mixed set. Some pieces may require later unlocks or repeat hunts.")}</p></section><section class="gs-build" id="gs-build"><h3>${L(arabic("great_sword_decorations_1b91f50352"), "Great Sword & decorations")}</h3><p class="quiet">${L(arabic("swap_via_your_seikret_only_the_active_swor_818dd77ad5"), "Swap via your Seikret. Only the active sword grants its skills and decorations. The two sets do not stack.")}</p><div class="gs-weapons">${we}</div>${arkWeaponGuide(m)}<h4>${L(arabic("armor_decorations_by_piece_cf23d40089"), "Armor decorations by piece")}</h4><p>${L(arabic("the_number_in_brackets_is_the_required_slo_1a9a790c05"), "The number in brackets is the required slot size. The number after the skill is how many skill levels the jewel adds.")}</p>${g.armor.length ? `<div class="gs-armor">${gems}</div>` : p(L(arabic("this_armor_set_has_no_decoration_slots__5308dd3ddc"), "This armor set has no decoration slots."))}${compareWaist(m)}${p(L(arabic("key_armor_skills_after_the_charm_and_decor_f42f9591a8"), "Key armor skills after the charm and decorations:"))}${listMeta(g.armorTotals)}${v.element ? p(L(arabic("label_31e6d89abb") + chars[v.element] + arabic("label_91cc4f603e"), v.element + " resistance after the charm and decorations, before food: ") + tokenNumber(v.audit.resistance) + (v.audit.resistance >= 20 ? L(arabic("_prevents_this_element_s_blight__bc80fbfd96"), " — prevents this element’s blight.") : L(arabic("_below_the_threshold_for_blight_immunity_2_b9af66534f"), " — below the threshold for blight immunity (20)."))) : ""}<details open><summary>${L(arabic("playstyle_and_items_eea90c1c79"), "Playstyle and items")}</summary>${p(action)}${p(extraTools)}</details><p>${L(arabic("weapon_and_armor_decorations_are_separate__5b77b23da7"), "Weapon and armor decorations are separate. If a decoration has not dropped yet, leave its slot empty for now.")}</p></section><div class="refs">${L(arabic("sources__dfb146a400"), "Sources:")} ${sources} ${ext("https://manual.capcom.com/mhwilds/" + (ar ? "ar" : "en") + "/ps5/page/3/8/", L(arabic("swapping_weapons_capcom_eb6ab553e5"), "Swapping weapons · Capcom"))} ${ext("https://wilds.mhdb.io/" + lang + "/decorations", L(arabic("decoration_data_and_colors_66006036c4"), "Decoration data and colors"))} ${ext("https://mhwilds.kiranico.com/data/items", L(arabic("item_artwork_53124bf6fa"), "Item artwork"))} ${ext("https://monsterhunterwilds.wiki.fextralife.com/Focus-Frost_Jewel_3", L(arabic("weapon_jewel_reference_a299857e48"), "Weapon jewel reference"))} ${ext("https://monsterhunterwilds.wiki.fextralife.com/Decorations", L(arabic("decoration_icons_7d18a8f2f3"), "Decoration icons"))} ${ext(waistCompare.update, L(arabic("game_patch_notes_1_043_00_00_829215fd79"), "Game patch notes 1.043.00.00"))}${ar ? ` <a target="_blank" rel="noopener" href="https://mhwilds.kiranico.com/ar/data/skills">${arabic("label_b3a126add7")}</a>` : ""}</div>`;
+  card.innerHTML = `<div class="name"><button data-turn="-1" aria-label="${L(arabic("previous_monster_a776359a03"), "Previous monster")}">${glyph("arrow")}</button><div class="entryTitle">${img(m.icon)}<div><h2 aria-live="polite">${b(name)}</h2><p>${rankName(rank)} · ${L(arabic("great_sword_d4bf657427"), "Great Sword")}</p></div></div>${utilities(m)}<button data-turn="1" aria-label="${L(arabic("next_monster_164f5af531"), "Next monster")}">${glyph("arrow")}</button></div>${guideTabs()}${camp.personal(m, v)}${specimen(m)}${quick(m, v)}<div class="settings">${guideControls(m)}</div><div class="details">${hit}<div><section class="panel"><h3>${L(arabic("weapon_element_01712c5785"), "Weapon element")} ${ref(m.source)}</h3><div class="inline">${elements}</div></section><section class="panel"><h3>${L(arabic("recommended_charm_411cd99202"), "Recommended charm")} ${ref(help.charms)}</h3><div class="inline">${img(charmIcons[v.charm], "charm")}${b(char)}</div>${p(b(cskill))}</section><section class="panel"><h3>${L(arabic("recommended_armor_skills_3f05643fd9"), "Recommended armor skills")} ${ref(help.skills)}</h3><ul class="skills">${m.skills.map((s) => `<li>${img(icons[s])}${b(N(s))}</li>`).join("")}</ul></section></div></div>${fieldGuide(m, rank)}${guardianPouch(m, v)}${pictureTips(m)}<section id="campPrep"></section>${shopping(m, v)}<section class="pouch prep-note"><h3>${L(arabic("before_you_leave_23ed629cbb"), "Before you leave")}</h3>${p(extraTools)}</section><section class="kit" id="kit"><h3>${L(arabic("full_armor_set_9fa45344cc"), "Full armor set")}</h3><p class="quiet">${rankName(rank)}</p><div class="kit-list">${parts}</div><p>${L(arabic("armor_totals_before_the_charm_decorations__83a8fc1744"), "Armor totals before the charm, decorations, and food:")}</p><div class="kit-totals"><span>${L(arabic("base_defense_8caca49558"), "Base defense")} ${v.defense}</span>${v.element ? `<span>${L(arabic("label_31e6d89abb") + chars[v.element], v.element + " Resistance")} ${tokenNumber(v.elementRes)}</span>` : ""}${v.rec.map(([s, l]) => b(`${N(s)} ${l}`)).join("")}</div><div class="kit-charm">${img(charmIcons[v.charm], "", char)}<span>${L(arabic("charm_for_this_set__07e73d3c28"), "Charm for this set:")} ${b(char)} ${ref(help.charms)} · ${b(cskill)}${v.changed ? L(arabic("_replaces_the_original_charm_because_that__faf0a5762e"), " — replaces the original charm because that skill is already capped on the armor.") : ""}</span></div><p class="foot">${L(arabic("a_five_piece_mixed_set_some_pieces_may_req_8e57713b8f"), "A five-piece mixed set. Some pieces may require later unlocks or repeat hunts.")}</p></section><section class="gs-build" id="gs-build"><h3>${L(arabic("great_sword_decorations_1b91f50352"), "Great Sword & decorations")}</h3><p class="quiet">${L(arabic("swap_via_your_seikret_only_the_active_swor_818dd77ad5"), "Swap via your Seikret. Only the active sword grants its skills and decorations. The two sets do not stack.")}</p><div class="gs-weapons">${we}</div>${arkWeaponGuide(m)}<h4>${L(arabic("armor_decorations_by_piece_cf23d40089"), "Armor decorations by piece")}</h4><p>${L(arabic("the_number_in_brackets_is_the_required_slo_1a9a790c05"), "The number in brackets is the required slot size. The number after the skill is how many skill levels the jewel adds.")}</p>${g.armor.length ? `<div class="gs-armor">${gems}</div>` : p(L(arabic("this_armor_set_has_no_decoration_slots__5308dd3ddc"), "This armor set has no decoration slots."))}${compareWaist(m)}${p(L(arabic("key_armor_skills_after_the_charm_and_decor_f42f9591a8"), "Key armor skills after the charm and decorations:"))}${listMeta(g.armorTotals)}${v.element ? p(L(arabic("label_31e6d89abb") + chars[v.element] + arabic("label_91cc4f603e"), v.element + " resistance after the charm and decorations, before food: ") + tokenNumber(v.audit.resistance) + (v.audit.resistance >= 20 ? L(arabic("_prevents_this_element_s_blight__bc80fbfd96"), " — prevents this element’s blight.") : L(arabic("_below_the_threshold_for_blight_immunity_2_b9af66534f"), " — below the threshold for blight immunity (20)."))) : ""}<details open><summary>${L(arabic("playstyle_and_items_eea90c1c79"), "Playstyle and items")}</summary>${p(action)}${p(extraTools)}</details><p>${L(arabic("weapon_and_armor_decorations_are_separate__5b77b23da7"), "Weapon and armor decorations are separate. If a decoration has not dropped yet, leave its slot empty for now.")}</p></section><div class="refs">${L(arabic("sources__dfb146a400"), "Sources:")} ${sources} ${ext("https://manual.capcom.com/mhwilds/" + (ar ? "ar" : "en") + "/ps5/page/3/8/", L(arabic("swapping_weapons_capcom_eb6ab553e5"), "Swapping weapons · Capcom"))} ${ext("https://wilds.mhdb.io/" + lang + "/decorations", L(arabic("decoration_data_and_colors_66006036c4"), "Decoration data and colors"))} ${ext("https://mhwilds.kiranico.com/data/items", L(arabic("item_artwork_53124bf6fa"), "Item artwork"))} ${ext("https://monsterhunterwilds.wiki.fextralife.com/Focus-Frost_Jewel_3", L(arabic("shared_weapon_jewel"), "Shared brown weapon jewel [3] icon"))} ${ext("https://monsterhunterwilds.wiki.fextralife.com/Decorations", L(arabic("decoration_icons_7d18a8f2f3"), "Decoration icons"))} ${ext(waistCompare.update, L(arabic("game_patch_notes_1_043_00_00_829215fd79"), "Game patch notes 1.043.00.00"))}${ar ? ` <a target="_blank" rel="noopener" href="https://mhwilds.kiranico.com/ar/data/skills">${arabic("label_b3a126add7")}</a>` : ""}</div>`;
   wirePrep(m);
   wireGearPhotos();
   wireBlades();
@@ -1753,14 +1767,6 @@ const camp = (() => {
   }
 
   function validate(a) {
-    if (a?.art && Array.isArray(a.images)) {
-      const art = { ...charmIcons, ...decorationIcons, ...carryIcons };
-      for (const [name, row] of Object.entries({ ...armor, ...weps }))
-        art[name] = row.art;
-      for (const m of monsters) art[m.title] = m.icon;
-      for (const [n, pic] of Object.entries(art))
-        if (pic && a.art[n] === undefined) a.art[n] = a.images.push(pic) - 1;
-    }
     if (
       a?.profile &&
       (!Number.isInteger(a.profile.slot) ||
@@ -1981,8 +1987,33 @@ const camp = (() => {
       }),
     );
   }
+  // Keep the public art library separate from the player's stored snapshot.
+  // Use the original guide art in preference to cached category badges.
+  async function withArtwork(a) {
+    let catalog;
+    try {
+      catalog = await inventoryArtwork();
+    } catch {
+      // An interrupted download must not invalidate the user's journal.
+      catalog = { art: {}, images: [] };
+    }
+    const positions = new Map(a.images.map((url, i) => [url, i]));
+    const assign = (name, url) => {
+      if (!positions.has(url)) positions.set(url, a.images.push(url) - 1);
+      a.art[name] = positions.get(url);
+    };
+    for (const [name, i] of Object.entries(catalog.art)) assign(name, catalog.images[i]);
+    for (const [name, url] of Object.entries({ ...carryIcons, ...decorationIcons })) assign(name, url);
+    for (const [name, row] of Object.entries({ ...armor, ...weps })) assign(name, row.art);
+    for (const m of monsters) assign(m.title, m.icon);
+    for (const name of Object.keys(a.info)) {
+      const family = name.split(" Charm ")[0];
+      if (family !== name && Object.hasOwn(charmIcons, family)) assign(name, charmIcons[family]);
+    }
+    return a;
+  }
   async function connect(raw, initial = false) {
-    let a = readCamp(raw);
+    let a = await withArtwork(readCamp(raw));
     if (data && Date.parse(a.time) < Date.parse(data.time))
       throw Error("older");
     temporary = false;
@@ -2020,7 +2051,7 @@ const camp = (() => {
       return;
     }
     try {
-      if (raw) activate(readCamp(raw), initial);
+      if (raw) activate(await withArtwork(readCamp(raw)), initial);
       else if (!initial) activate(null);
     } catch {
       notice = tr(
@@ -3973,7 +4004,11 @@ const camp = (() => {
       log: data.hunts.BOSS.length,
       slot: !!document.querySelector('#cBody [data-camp="sharekit"]'),
     };
-    if (!report.links || !report.slot) throw Error("Gear view");
+    const catalog = await inventoryArtwork();
+    report.art = Object.keys(catalog.art).length;
+    report.guideArt = [...Object.keys(weps), ...Object.keys(armor), ...Object.keys(decorationIcons)]
+      .every(name => data.images[data.art[name]] === (weps[name]?.art || armor[name]?.art || decorationIcons[name]));
+    if (!report.links || !report.slot || !report.guideArt || !report.art) throw Error("Gear view");
     return report;
   }
   function body(k, v) {
@@ -4522,7 +4557,14 @@ function checkArt(m, v) {
 if (testing)
   (async () => {
     try {
+      for (const m of monsters) {
+        const tile = tiles.querySelector(`[data-slug="${m.slug}"] img`);
+        if (!tile || tile.src !== m.icon) throw Error("Index icon " + m.slug);
+      }
+      const inventory = await inventoryArtwork();
       const imgs = new Set([
+        ...inventory.images,
+        mizutsuneExtra.img,
         ...Object.values(carryIcons),
         ...["camp", "cloth", "edge", "cell", "paper", "crest"].map((k) =>
           getComputedStyle(document.documentElement)
@@ -4589,16 +4631,16 @@ if (testing)
                 g = v.gs;
               checkArt(m, v);
               const image = card.querySelector('.model img');
-              if (!image || image.src !== m.art || !image.getClientRects().length || m.icon === m.art)
+              if (!image || image.src !== m.art || m.icon === m.art || (!plates[m.slug] && !image.getClientRects().length))
                 throw Error('Monster image ' + m.slug);
               if (plates[m.slug]) {
-                card.querySelector('[data-art="ink"]').click();
                 const drawing = card.querySelector('.plate .etch');
-                if (drawing.src === m.art || !drawing.getClientRects().length || image.getClientRects().length)
+                if (drawing.src !== plates[m.slug].art || drawing.src === m.art || !drawing.getClientRects().length || image.getClientRects().length)
                   throw Error('Parts diagram ' + m.slug);
                 card.querySelector('[data-art="model"]').click();
                 if (!image.getClientRects().length || drawing.getClientRects().length)
                   throw Error('Monster image toggle ' + m.slug);
+                card.querySelector('[data-art="ink"]').click();
               }
               if (
                 card.querySelectorAll("[data-part]").length !==

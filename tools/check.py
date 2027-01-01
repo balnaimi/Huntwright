@@ -1,5 +1,6 @@
 """Check the exact public Git file set, including the index before a commit."""
 import json
+from hashlib import sha256
 import re
 import subprocess
 import sys
@@ -40,3 +41,46 @@ if len(set(m['slug'] for m in monsters)) != len(monsters) or not all(any(m['full
 if [bump('1.2.3', mode) for mode in ('major', 'minor', 'patch')] != ['2.0.0','1.3.0','1.2.4']:
     sys.exit('Semantic version regression')
 print(f'Checked {len(files)} files, {len(keys)} translations, {len(monsters)} monsters')
+
+# Protect the original journal's exact art, not just the number of loaded images.
+# New entries are fine. A replacement or removal requires an explicit visual review.
+
+
+def artwork():
+    guide = json.loads(read('web/data/guide.json', ref))
+    library = json.loads(read('web/data/library.json', ref))
+    inventory = json.loads(read('web/data/inventory-art.json', ref))
+    for monster in guide['monsters']:
+        for kind in ('icon', 'art'):
+            yield f"{kind}/{monster['slug']}", monster[kind]
+    for table in ('weps', 'armor'):
+        for key, row in guide[table].items():
+            yield f'{table}/{key}', row['art']
+    for table in ('charmIcons', 'decorationIcons', 'icons', 'carryIcons'):
+        for key, url in guide[table].items():
+            yield f'{table}/{key}', url
+    for key, entry in library['plates'].items():
+        yield f'plate/{key}', entry['art']
+    for key, table in guide['battles'].items():
+        for idx, shot in enumerate(table):
+            yield f'battle/{key}/{idx}', shot['art']
+    for item in guide['guardianBag']:
+        yield 'pouch/' + item['slug'], item['icon']
+    for key, entry in library['sourcedNotes'].items():
+        if 'image' in entry:
+            yield f'note/{key}', entry['image']
+    yield 'chatFieldSketch', library['chatFieldSketch']
+    yield 'waistCompare', guide['waistCompare']['art']
+    yield 'mizutsuneExtra', guide['mizutsuneExtra']['img']
+    for key, url in re.findall(r'--([\w-]+):\s*url\((data:image/[^)]+)\)', read('web/guide.css', ref)):
+        yield f'book/{key}', url
+    for key, idx in inventory['art'].items():
+        yield f'inventory/{key}', inventory['images'][idx]
+
+
+fingerprints = {key: sha256(url.encode()).hexdigest() for key, url in artwork()}
+baseline = json.loads(read('tools/journal-art.json', ref))
+changed = [key for key, digest in baseline.items() if fingerprints.get(key) != digest]
+if changed:
+    sys.exit(f'Original journal artwork changed ({len(changed)}): {changed[:5]}')
+print(f'Preserved {len(baseline)} journal artwork assignments')

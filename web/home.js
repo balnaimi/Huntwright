@@ -11,7 +11,7 @@ function route(path, arabic = ar) {
 $("#language").href = route("./", !ar);
 $(".logo").href = route("./");
 $("#open").href = route("guide.html");
-const { guide, release, home } = await loadGuide();
+const { guide, library, release, home } = await loadGuide();
 if (ar) {
   document.documentElement.lang = "ar";
   document.documentElement.dir = "rtl";
@@ -35,7 +35,7 @@ function show(step) {
   const m = list[index];
   $("#number").textContent =
     `${String(index + 1).padStart(2, "0")} / ${list.length}`;
-  $("#ink").src = m.art;
+  $("#ink").src = library.plates[m.slug]?.art || m.art;
   $("#ink").alt = ar ? m.labelAR : m.title;
   $("#name").textContent = ar ? m.labelAR : m.title;
   $("#loadState").textContent = ar ? m.tipAR : m.tipEN;
