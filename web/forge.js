@@ -1,5 +1,6 @@
 // Deterministic, offline recommendations. A pair shares armor, never weapon skills.
 export const standard = "great-sword";
+export const styles = ["specialized", "focus", "balanced"];
 export const body = ["head", "chest", "arms", "waist", "legs"];
 const entries = Object.entries;
 const keys = Object.keys;
@@ -265,8 +266,8 @@ export function createPlanner(db, illustrated) {
       list.forEach((s, j) => add(out, s, value / (1 + j * 0.32)));
     }
     priority(m.skills, 7);
-    priority(profiles[pair[0]].armor, 8);
-    priority(profiles[pair[1]].armor, 5);
+    // The shared priority budget is constant. Identical classes receive it all.
+    for (const kind of pair) priority(profiles[kind].armor, 6.5);
     priority(["Stun Resistance", "Divine Blessing", "Evade Window"], 2);
     return out;
   }
@@ -278,7 +279,7 @@ export function createPlanner(db, illustrated) {
           (priority[s] || 0),
       ),
     );
-  function make(m, r, z, pair) {
+  function paired(m, r, z, pair, locked, single = false) {
     const { ref, elements, pool } = options(m, r, z);
     if (pair.every((k) => k === standard))
       return {
@@ -288,14 +289,30 @@ export function createPlanner(db, illustrated) {
       };
     const gear = [],
       fit = [],
+      armorSkills = locked
+        ? combine(
+            locked.gear
+              .slice(2)
+              .flatMap((piece, j) => [piece, ...locked.fit[j + 2]]),
+          )
+        : null,
       priority = weights(m, pair);
     for (const [j, k] of pair.entries()) {
+      if (single && j === 1) {
+        gear.push(null);
+        continue;
+      }
+      if (locked && j === 0) {
+        gear.push(locked.gear[0]);
+        continue;
+      }
       const wanted =
         j && elements.length > 1 ? [elements[1], elements[0]] : elements;
       const n = best(
         pool[k].filter((n) => !gear.includes(n)),
         (n) =>
           weaponValue(n, wanted, profiles[k]) +
+          (locked ? reserveFit(n, armorSkills) : 0) +
           (m.elements.includes(">") && elementsOf(n).includes(wanted[0])
             ? 90
             : 0) -
@@ -307,30 +324,32 @@ export function createPlanner(db, illustrated) {
         throw Error("No eligible " + k + " at " + m.slug + ":" + r + ":" + z);
       gear.push(n);
     }
-    for (const [j, k] of body.entries()) {
-      const levels = combine(gear.slice(2));
-      const resist = (n) =>
-        sum(
-          entries(info[n].res || {}).map(([e, v]) =>
-            m.skills.includes(e[0].toUpperCase() + e.slice(1) + " Resistance")
-              ? v
-              : 0,
-          ),
+    if (locked) gear.push(...locked.gear.slice(2));
+    else
+      for (const [j, k] of body.entries()) {
+        const levels = combine(gear.slice(2));
+        const resist = (n) =>
+          sum(
+            entries(info[n].res || {}).map(([e, v]) =>
+              m.skills.includes(e[0].toUpperCase() + e.slice(1) + " Resistance")
+                ? v
+                : 0,
+            ),
+          );
+        const n = best(
+          pool[k],
+          (n) =>
+            gain(n, levels, priority) +
+            info[n].defense * (z ? 0.52 : 0.95) +
+            resist(n) * 1.5 +
+            (z ? slotPower(n) * 1.4 : 0) +
+            (n === ref.gear[2 + j] ? 4 : 0),
         );
-      const n = best(
-        pool[k],
-        (n) =>
-          gain(n, levels, priority) +
-          info[n].defense * (z ? 0.52 : 0.95) +
-          resist(n) * 1.5 +
-          (z ? slotPower(n) * 1.4 : 0) +
-          (n === ref.gear[2 + j] ? 4 : 0),
-      );
-      if (!n)
-        throw Error("No eligible " + k + " at " + m.slug + ":" + r + ":" + z);
-      gear.push(n);
-    }
-    if (z && ref.gear[7]) {
+        if (!n)
+          throw Error("No eligible " + k + " at " + m.slug + ":" + r + ":" + z);
+        gear.push(n);
+      }
+    if (!locked && z && ref.gear[7]) {
       const levels = combine(gear.slice(2));
       const c = best(
         pool.charm.filter((n) => families[n]),
@@ -340,6 +359,14 @@ export function createPlanner(db, illustrated) {
     }
     const shared = combine(gear.slice(2));
     for (const [idx, n] of gear.entries()) {
+      if (!n) {
+        fit.push([]);
+        continue;
+      }
+      if (locked && idx !== 1) {
+        fit.push(locked.fit[idx].slice());
+        continue;
+      }
       const type = idx < 2 ? "weapon" : "armor";
       const levels = idx < 2 ? combine([n]) : shared;
       const scores =
@@ -368,6 +395,7 @@ export function createPlanner(db, illustrated) {
     return {
       gear,
       fit,
+      ...(locked?.sockets ? { sockets: locked.sockets } : {}),
       rounds: gear
         .slice(0, 2)
         .map((n, j) =>
@@ -378,12 +406,49 @@ export function createPlanner(db, illustrated) {
         ),
     };
   }
+  // Only a reserve candidate is scored here. Never change the locked set.
+  function reserveFit(n, s) {
+    const f = info[n],
+      w = weapons[n];
+    // Ranking weights, not displayed skill effects or simulated damage.
+    const affinity =
+      5 * (s["Weakness Exploit"] || 0) + 3 * (s["Maximum Might"] || 0);
+    const elemental = elementsOf(n).some((e) =>
+      Object.values(ammo).includes(e),
+    );
+    return (
+      (w.raw * Math.min(affinity, 100 - f.affinity)) / 400 +
+      (elemental ? (s.Burst || 0) * 2 : 0) +
+      ((f.skills["Critical Boost"] || 0) * affinity) / 10
+    );
+  }
+  function make(m, r, z, pair, style = styles[0]) {
+    if (!styles.includes(style)) throw Error("Unknown build style");
+    if (style === "balanced") return paired(m, r, z, pair);
+    // Index 1 stays vacant in a single-weapon plan so armor and charm indexes
+    // continue to match the imported journal. No reserve enters its shopping list.
+    const solo = paired(
+      m,
+      r,
+      z,
+      [pair[0], pair[0]],
+      null,
+      style === "specialized" || pair[0] !== pair[1],
+    );
+    if (style === "focus")
+      return pair[0] === pair[1] ? solo : paired(m, r, z, pair, solo);
+    solo.gear[1] = null;
+    solo.fit[1] = [];
+    if (solo.rounds) solo.rounds[1] = null;
+    return solo;
+  }
   // Reserve final equipment before evaluating paths. Two upgrades cannot consume the same base.
   function costFor(gear, fit, stock) {
     const spare = countOf((stock?.gear || []).map((x) => x.n));
     const missing = {},
       need = countOf(fit.flat());
     for (const n of gear) {
+      if (!n) continue;
       if (spare[n]) spare[n]--;
       else add(missing, n);
     }
@@ -445,8 +510,8 @@ export function createPlanner(db, illustrated) {
     if (!selected) throw Error("Incomplete upgrade path: " + keys(missing));
     return { ...selected, missing };
   }
-  function build(m, r, z, pair, stock) {
-    const x = make(m, r, z, pair);
+  function build(m, r, z, pair, stock, style = styles[0]) {
+    const x = make(m, r, z, pair, style);
     if (stock && x.gear[7]) {
       const held = new Set(stock.gear.map((t) => t.n));
       const upgrade = families[x.gear[7]]?.find(
@@ -456,6 +521,7 @@ export function createPlanner(db, illustrated) {
     }
     return {
       ...x,
+      style,
       slug: m.slug,
       rank: r,
       mode: z,
@@ -465,8 +531,9 @@ export function createPlanner(db, illustrated) {
       uncertain: !!x.sockets,
     };
   }
-  function journal(snapshot, monsters, pair) {
-    if (!snapshot || pair.every((k) => k === standard)) return snapshot;
+  function journal(snapshot, monsters, pair, style = styles[0]) {
+    if (!snapshot || (style !== styles[0] && pair.every((k) => k === standard)))
+      return snapshot;
     const peak = {},
       gemPeak = {},
       builds = [];
@@ -474,7 +541,7 @@ export function createPlanner(db, illustrated) {
       for (const r of [0, 1])
         if (m.full[r])
           for (const z of [0, 1]) {
-            const x = build(m, r, z, pair, snapshot);
+            const x = build(m, r, z, pair, snapshot, style);
             builds.push(x);
             for (const [n, q] of entries(countOf(x.fit.flat())))
               gemPeak[n] = Math.max(gemPeak[n] || 0, q);
@@ -546,6 +613,7 @@ export function createPlanner(db, illustrated) {
       });
     };
     x.gear.forEach((n, idx) => {
+      if (!n) return;
       const f = info[n],
         kind = f.kind;
       const preferred = keys(f.skills);
@@ -602,7 +670,17 @@ export function createPlanner(db, illustrated) {
       (a, b) => b.missing - a.missing || Number(b.held) - Number(a.held),
     );
   }
+  function metrics(x) {
+    const res = { fire: 0, water: 0, thunder: 0, ice: 0, dragon: 0 };
+    let defense = 0;
+    for (const n of x.gear.slice(2, 7)) {
+      defense += info[n].defense;
+      for (const k of keys(res)) res[k] += info[n].res[k];
+    }
+    return { defense, res };
+  }
   return {
+    metrics,
     build,
     make,
     options,

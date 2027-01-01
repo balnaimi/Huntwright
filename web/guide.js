@@ -764,7 +764,7 @@ function viewCards() {
   const common = [
     ".name",
     ".settings",
-    ".guideTabs", ".armory", ".forge-brief", ".alternatives",
+    ".guideTabs", ".strategy", ".forge-brief", ".alternatives",
     ".brief",
     ".guideStatus",
     ".guide-starter",
@@ -1626,7 +1626,7 @@ const camp = (() => {
     },
     isReady = (x) => ["ready", "alt"].includes(grade(x)),
     fit = (x) => count(x.fit.flat()),
-    currentMatch = (x, i) => data.current[pos[i]]?.n === x.gear[i],
+    currentMatch = (x, i) => !x.gear[i] || data.current[pos[i]]?.n === x.gear[i],
     same = (x) => x.gear.every((n, i) => currentMatch(x, i)),
     itemLabel = (x) =>
       x.gear.map((n, i) => [n, i]).filter(([n, i]) => !currentMatch(x, i));
@@ -2285,7 +2285,10 @@ const camp = (() => {
       bar();
     }
     const add = (el, t) => el?.insertAdjacentHTML("beforeend", t);
+    for(const el of card.querySelectorAll('.forge-gear [data-piece]'))
+      add(el.querySelector('h4'), inline(x,+el.dataset.piece));
     for (let z of [0, 1]) {
+      if(!x.gear[z])continue;
       add(card.querySelector("#sword" + z + " .gs-w-name>div"), inline(x, z));
       let wrap = card.querySelector(`[data-blade="${z}"] .bladeFace>span`);
       add(
@@ -2423,11 +2426,8 @@ const camp = (() => {
   const skillName = (k) => esc(gameAr ? data.skills[k]?.ar || N(k) : k);
   function skillDiff(x) {
     return fold(
-      tr(
-        arabic("skill_changes_per_sword_ffa2d50241"),
-        "Skill changes per sword",
-      ),
-      [0, 1]
+      tr(forgeLocale.activeDelta,"Skill changes by active weapon"),
+      [0, 1].filter(i=>x.gear[i])
         .map((i) => {
           let a = skillsOf([data.current[pos[i]], ...data.current.slice(1, 7)]),
             c = skillsOf(
@@ -2525,6 +2525,7 @@ const camp = (() => {
       );
     let differences = x.gear
       .map((n, i) => {
+        if (!n) return "";
         let a = data.current[pos[i]],
           same = a?.n === n,
           c = same ? a : data.gear.find((y) => y.n === n),
@@ -2565,10 +2566,7 @@ const camp = (() => {
       differences +
       skillDiff(x);
     h += section(
-      tr(
-        arabic("jewels_across_both_swords_and_armor_f1301458c9"),
-        "Jewels across both swords and armor",
-      ),
+      tr(forgeLocale.currentJewels,"Jewels in this loadout"),
       entries(fit(x))
         .sort(
           ([n], [m]) =>
@@ -3251,7 +3249,7 @@ const camp = (() => {
           heading(tr(arabic("this_hunt_502c408e25"), "This hunt")) +
           buildRow(plan()) +
           group(
-            [...plan().gear, pickup[selected.slug] || "Mega Potion"]
+            [...plan().gear.filter(Boolean), pickup[selected.slug] || "Mega Potion"]
               .map((n) => item(n, photo(n) + txt(n), "cChip"))
               .join(""),
           ) +
@@ -4031,11 +4029,19 @@ const camp = (() => {
     report.guideArt = [...Object.keys(weps), ...Object.keys(armor), ...Object.keys(decorationIcons)]
       .every(name => data.images[data.art[name]] === (weps[name]?.art || armor[name]?.art || decorationIcons[name]));
     if (!report.links || !report.slot || !report.guideArt || !report.art) throw Error("Gear view");
+    if(!data.builds.every(x=>!x.gear[1] && x.fit[1].length===0 && !Object.hasOwn(x.missing,"null"))) throw Error("Single-weapon inventory");
+    report.specialized=data.builds.length;
+    const single=plan();
+    if(!compare(single) || !card.querySelector('.forge-gear [data-piece="0"] .cTag'))throw Error('Single-weapon details');
+    card.querySelector('[data-style="focus"]').click();
     for (const [index, kind] of ["hammer", "bow"].entries()) {
       const hand = card.querySelector(`[data-hand="${index}"]`);
       hand.value = kind;
       hand.dispatchEvent(new Event("change"));
     }
+    report.focused = data.builds.filter(x=>x.style==="focus").length;
+    if(report.focused!==report.builds)throw Error("Focused inventory");
+    card.querySelector('[data-style="balanced"]').click();
     report.paired = data.builds.filter(x => info[x.gear[0]].kind === "hammer" && info[x.gear[1]].kind === "bow").length;
     if (report.paired !== report.builds || !card.querySelector(".forge-gear")) throw Error("Pair comparison");
     return report;

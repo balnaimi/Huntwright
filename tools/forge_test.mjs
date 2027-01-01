@@ -26,7 +26,9 @@ assert.equal(kinds.length, 14);
 const used = new Set(),
   gems = new Set(),
   armors = new Set();
-let count = 0,
+let singles = 0,
+  focuses = 0,
+  count = 0,
   checks = 0,
   copies = 0;
 for (const k of kinds) {
@@ -39,11 +41,75 @@ for (const m of guide.monsters)
     if (m.full[r])
       for (const z of [0, 1]) {
         const ref = base.loadouts[base.encounters[m.slug][r][z]];
+        const single = new Map();
+        for (const a of kinds) {
+          const plan = planner.build(m, r, z, [a, a]);
+          single.set(a, plan);
+          singles++;
+          assert.equal(plan.style, "specialized");
+          assert.equal(plan.gear[1], null);
+          assert.deepEqual(plan.fit[1], []);
+          assert.deepEqual(
+            plan.missing,
+            countOf([...plan.gear, ...plan.fit.flat()]),
+          );
+          assert(planner.alternatives(plan, m).every((q) => q.idx !== 1));
+          const metrics = planner.metrics(plan);
+          assert(
+            Number.isFinite(metrics.defense) &&
+              Object.values(metrics.res).every(Number.isFinite),
+          );
+          const owned = {
+            gear: plan.gear.filter(Boolean).map((n) => ({ n })),
+            free: countOf(plan.fit.flat()),
+            mounted: {},
+            box: {},
+          };
+          const ready = planner.build(m, r, z, [a, "bow"], owned);
+          assert.deepEqual(ready.missing, {});
+          assert.equal(ready.cost, 0);
+          assert.deepEqual(ready.materials, {});
+        }
         for (const a of kinds)
           for (const b of kinds) {
             const pair = [a, b],
               gs = a === standard && b === standard;
-            const x = planner.build(m, r, z, pair);
+            const x = planner.build(m, r, z, pair, null, "balanced");
+            const specialized = single.get(a);
+            const focused = planner.build(m, r, z, pair, null, "focus");
+            focuses++;
+            const other = planner.build(m, r, z, pair);
+            assert.deepEqual(other, specialized);
+            assert.equal(info[focused.gear[1]].kind, b);
+            assert.notEqual(focused.gear[0], focused.gear[1]);
+            assert(shown(focused.gear[1]));
+            assert.deepEqual(
+              focused.missing,
+              countOf([...focused.gear, ...focused.fit.flat()]),
+            );
+            assert.deepEqual(
+              planner.total(focused, 0),
+              planner.total(specialized, 0),
+            );
+            for (const [j, n] of focused.gear.entries()) {
+              if (j !== 1) {
+                assert.equal(n, specialized.gear[j]);
+                assert.deepEqual(focused.fit[j], specialized.fit[j]);
+              }
+              const slots = focused.sockets?.[n] || info[n].slots;
+              assert.equal(slots.length, focused.fit[j].length);
+              for (const [i, g] of focused.fit[j].entries())
+                if (g)
+                  assert(
+                    shown(g) &&
+                      info[g].size <= slots[i] &&
+                      info[g].forType === (j < 2 ? "weapon" : "armor"),
+                  );
+            }
+            if (b !== a) {
+              const reversed = planner.make(m, r, z, [b, a], "balanced");
+              assert.deepEqual(reversed.gear.slice(2), x.gear.slice(2));
+            }
             count++;
             const where = [m.slug, r, z, a, b].join("/");
             if (gs) {
@@ -146,7 +212,9 @@ const stock = {
   box: {},
   mounted: {},
   free: countOf(plan.fit.flat()),
-  gear: plan.gear.map((n, j) => ({ n: j === 2 ? spare : n })),
+  gear: plan.gear
+    .map((n, j) => ({ n: j === 2 ? spare : n }))
+    .filter((x) => x.n),
 };
 const pending = planner.build(m, 1, 1, pair, stock);
 assert.deepEqual(pending.missing, { [plan.gear[2]]: 1 });
@@ -158,7 +226,9 @@ assert.equal(
 );
 assert(armors.size > base.loadouts.length);
 console.log({
-  count,
+  singles,
+  focuses,
+  balanced: count,
   pairs: kinds.length ** 2,
   checks,
   weapons: used.size,

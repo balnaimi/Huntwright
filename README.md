@@ -6,11 +6,17 @@
 
 An unofficial, non-commercial field guide for Monster Hunter Wilds. Pick a monster and rank, compare first-hunt and unlocked builds, and see how each weapon, armor piece and jewel fits together. Choose primary and secondary weapons independently from all 14 weapon classes. The guide covers 34 monsters and 116 encounter, rank and gear-stage combinations per pair. The two Great Swords retain their hand-authored sets. Other pairings use deterministic recommendations rather than a claim of optimal damage.
 
-## Building a pair
+## Choose a build style
 
-Select both weapons above the guide tabs. Use **Gear** for the shared armor, weapon-specific tips and active skills, **Jewels** for individual sockets, and **Prep** for the combined requirements. Both weapons reserve their own jewels. **Missing a piece?** compares one replacement at a time, including lost skills, slots and displaced jewels. A local journal prioritizes spare equipment. A shared link carries the pair, monster, rank and mode, not the inventory.
+- **Specialized** (default): plan a single weapon. No reserve gear, jewels or materials are counted. The second class inside **Compare builds** is only a comparison target.
+- **Primary Focus**: keep the specialist's exact primary, armor, charm and slot layout, then add a compatible reserve with its own jewels.
+- **Balanced**: give both classes equal influence on shared gear. The ordered weapon roles still control elemental matchups and phase changes.
 
-The planner ranks illustrated, craftable weapons by raw attack, affinity, target elements (compatible ammo for bowguns), class skills and sockets. It weighs both classes against monster-specific armor skills, with the primary weighted more heavily. These are starting points, not simulated damage or a guarantee of story unlocks. First-hunt recommendations avoid relying on target-exclusive parts and do not require decorations. The generated pairs avoid seasonal catalogs and arch-tempered certificates. For bowguns, the suggested ammo controls Rapid Fire Up and Tetrad Shot jewel eligibility. The planner does not model random Artian rolls, consumable buffs or every event reward. A swap does not replace the target build or spend your materials.
+**Compare builds** shows the differences from the specialist baseline at the same monster, rank and progression stage. It compares base armor defense and resistances, active skills per hand, fitted jewel counts and smithy costs. The secondary skill baseline is its own single-weapon build. The guide remembers your explicit choice locally. Older links with two classes but no style open in Balanced mode.
+
+Select your weapon above the guide tabs. Use **Gear** for the shared armor, weapon-specific tips and active skills, **Jewels** for individual sockets, and **Prep** for the combined requirements. Both weapons reserve their own jewels. **Missing a piece?** compares one replacement at a time, including lost skills, slots and displaced jewels. A local journal prioritizes spare equipment. A shared link carries the pair, monster, rank and mode, not the inventory.
+
+The planner ranks illustrated, craftable weapons by raw attack, affinity, target elements (compatible ammo for bowguns), class skills and sockets. It combines class priorities with monster-specific armor skills according to the selected style. These are starting points, not simulated damage or a guarantee of story unlocks. First-hunt recommendations avoid relying on target-exclusive parts and do not require decorations. The generated pairs avoid seasonal catalogs and arch-tempered certificates. For bowguns, the suggested ammo controls Rapid Fire Up and Tetrad Shot jewel eligibility. The planner does not model random Artian rolls, consumable buffs or every event reward. A swap does not replace the target build or spend your materials.
 
 ## Start hunting
 
@@ -33,6 +39,7 @@ Use Python 3.11+ from a clean checkout. Serve only the built site, never the rep
 python3 tools/version.py check
 python3 tools/check.py
 python3 tools/build.py
+node tools/forge_test.mjs
 python3 -m http.server --bind 127.0.0.1 --directory dist 8000
 ```
 

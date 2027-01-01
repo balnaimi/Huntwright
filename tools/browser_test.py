@@ -67,6 +67,9 @@ with sync_playwright() as p:
         page.locator('[data-expand]').click()
         page.locator('#folioZoom .model img').wait_for()
         page.keyboard.press('Escape')
+        assert page.locator('[data-style="specialized"][aria-pressed="true"]').count() == 1
+        assert not page.locator('[data-piece="1"]').count()
+        page.locator('[data-style="focus"]').click()
         for selector in ('.gs-w-name > img', '.jewel-pic', '.kit-piece img', '.kit-charm img'):
             thumb = page.locator('#card ' + selector).first
             thumb.evaluate('img => img.click()')
@@ -108,7 +111,31 @@ with sync_playwright() as p:
               return images.length;
             }""")
             print('Decoded', decoded, 'paired weapon and jewel images')
+        assert not secondary.is_visible()
+        assert page.locator('[data-style="specialized"][aria-pressed="true"]').count() == 1
+        primary.select_option('hammer')
+        kit = page.locator('.forge-gear [data-piece] h4').all_text_contents()
+        solo_list = page.locator('[data-prep]').evaluate_all('els => els.map(x => x.dataset.save)')
+        page.locator('.style-compare > summary').click()
         secondary.select_option('bow')
+        page.locator('.style-results table').wait_for()
+        assert page.locator('.style-results th[scope="col"]').count() == 3
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+        assert not any(s in page.locator('.style-results').inner_text() for s in ['NaN','null','undefined'])
+        assert kit == page.locator('.forge-gear [data-piece] h4').all_text_contents()
+        assert solo_list == page.locator('[data-prep]').evaluate_all('els => els.map(x => x.dataset.save)')
+        page.locator('[data-specialize]').click()
+        assert primary.input_value() == 'bow' and not page.locator('[data-piece="1"]').count()
+        primary.select_option('hammer')
+        page.locator('[data-style="focus"]').click()
+        secondary.select_option('bow')
+        assert kit == page.locator('.forge-gear [data-piece]:not([data-piece="1"]) h4').all_text_contents()
+        assert page.locator('[data-piece="1"]').count() == 1
+        page.locator('[data-style="balanced"]').click()
+        assert 'style=balanced' in page.url
+        page.reload()
+        page.locator('[data-style="balanced"][aria-pressed="true"]').wait_for()
+        assert secondary.input_value() == 'bow'
         for weapon in choices:
             primary.select_option(weapon)
             assert page.locator('.forge-gear [data-piece]').count() >= 7, (lang, weapon, errors[:1])
@@ -144,6 +171,9 @@ with sync_playwright() as p:
         assert 'guest=1' in page.url and 'main=hammer' in page.url and 'reserve=bow' in page.url
         assert primary.input_value() == 'hammer' and secondary.input_value() == 'bow'
         assert page.locator('#campBar').count() == 0
+        assert 'style=balanced' in page.url
+        page.goto(base+'guide.html?guest=1&main=hammer&reserve=bow#ajarakan')
+        page.locator('[data-style="balanced"][aria-pressed="true"]').wait_for()
         page.goto(base + 'guide.html?verify&ui=' + lang)
         page.locator('body[data-test]').wait_for(state='attached', timeout=90000)
         result = page.evaluate('document.body.dataset.test')

@@ -5164,3 +5164,31 @@ body .cInvite .cGuideHelp {
   .forge-brief button {flex-direction:column; text-align:center;}
   .forge-item {gap:8px;}
 }
+/* Keep the strategy independent of the encounter's rank and progression. */
+.strategy {min-width:0; margin-block:12px 8px;}
+.strategies {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #775331;border-radius:5px;overflow:hidden;}
+.strategies button,.style-results button {font:inherit;font-size:.9rem;font-weight:750;color:#4d351f;line-height:1.2;min-height:40px;padding:6px 3px;border:0;cursor:pointer;background:#eedba26b;overflow-wrap:anywhere;}
+.strategies button+button {border-inline-start:1px solid #775331;}
+.strategies button:hover,.style-results button:hover {background:#dbbe83;}
+.strategies button[aria-pressed=true],.style-results button {background:#26463a;color:#fff2cc;}
+.strategies button:focus-visible {outline:2px solid #cb862d;outline-offset:-4px;}
+.strategy .strategy-hint,.style-compare p {font-size:.85rem;line-height:1.5;color:#594021;margin:6px 0;}
+.strategy .one-hand,.forge-brief.one-hand {grid-template-columns:minmax(0,1fr);}
+.style-compare {margin-block:5px;border-block:1px solid #8163426b;}
+.style-compare summary {font-weight:750;color:#713416;cursor:pointer;padding-block:7px;font-size:.9rem;}
+.style-results table {width:100%;table-layout:fixed;border-collapse:collapse;text-align:center;line-height:1.4;font-size:.85rem;overflow-wrap:anywhere;color:#352811;}
+.style-results th,.style-results td {border:1px solid #77543269;padding:6px 3px;}
+.style-results tbody th {text-align:start;}
+.style-results thead th,.style-results .difference-group {background:#684020;color:#fff0c6;}
+.style-results td.current {background:#2f73501c;font-weight:700;}
+.style-results th.current {background:#28483d;}
+.style-results small {display:inline-block;font-size:.82rem;}
+.style-results .gain {color:#225332;}
+.style-results .loss {color:#872d1e;}
+.style-results button {margin-block:9px;border-radius:4px;padding-inline:12px;}
+.style-results button:hover {color:#32200f;}
+@media (max-width:540px){
+  .strategies button {font-size:.8rem;min-height:46px;}
+  .style-results table,.style-results small {font-size:.77rem;}
+  .style-results td,.style-results th {padding:5px 2px;}
+}

@@ -2,6 +2,13 @@
 
 One entry per release. Versions follow major.minor.patch.
 
+## [0.7.0] - 2027-01-01
+
+- Default to Specialized: only one weapon contributes to the build, inventory check and shopping list.
+- Add Primary Focus to keep the specialist set intact while fitting a backup, and Balanced to give both weapon classes equal weight.
+- Compare base defense, resistances, active skill levels, jewel counts and smithy costs for the same hunt. Switch directly to the other weapon’s specialist set.
+- Remember the chosen style, include it in shared links, and preserve the original dual Great Sword guide in both paired modes.
+
 ## [0.6.0] - 2027-01-01
 
 - Plan primary and reserve weapons across all 14 classes, with rank-aware recommendations and temporary equipment alternatives.

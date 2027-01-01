@@ -1,4 +1,4 @@
-import { createPlanner, standard, countOf } from "./forge.js";
+import { createPlanner, standard, countOf, styles } from "./forge.js";
 
 export async function fittingRoom({
   guide,
@@ -62,7 +62,44 @@ export async function fittingRoom({
         if (valid(saved)) pair = saved;
       } catch {}
   }
-  const mixed = () => pair.some((k) => k !== standard);
+  const preference = storage + ":style";
+  let style = styles[0];
+  if (params.has("verify")) style = "balanced";
+  else if (styles.includes(params.get("style"))) style = params.get("style");
+  else if (
+    !params.has("style") &&
+    valid([params.get("main"), params.get("reserve")])
+  )
+    style = "balanced";
+  else if (!params.has("style") && !params.has("selftest")) {
+    try {
+      const saved = localStorage.getItem(preference);
+      if (styles.includes(saved)) style = saved;
+    } catch {}
+  }
+  if (planner.kinds.includes(params.get("main"))) pair[0] = params.get("main");
+  const solo = () => style === "specialized";
+  const hands = () => (solo() ? pair.slice(0, 1) : pair);
+  const mixed = () => solo() || pair.some((k) => k !== standard);
+  const styleNames = {
+    specialized: t("specialized", "Specialized"),
+    focus: t("focus", "Primary Focus"),
+    balanced: t("balanced", "Balanced"),
+  };
+  const styleHints = {
+    specialized: t(
+      "soloHint",
+      "One weapon. Its armor, jewels and shopping list ignore the reserve.",
+    ),
+    focus: t(
+      "focusHint",
+      "Keep the specialist build intact. Fit a backup to the same armor.",
+    ),
+    balanced: t(
+      "balancedHint",
+      "Both classes have equal influence on shared armor and its jewels.",
+    ),
+  };
   const role = (j) =>
     [
       t("primary", "Primary"),
@@ -83,8 +120,128 @@ export async function fittingRoom({
   const slots = (n, layout = info[n].slots) =>
     layout.map((size) => number("[" + size + "]")).join(" ") ||
     t("none", "None");
-  function picker() {
-    return `<div class="armory">${pair.map((kind, j) => `<label>${role(j)}<select data-hand="${j}">${planner.kinds.map((k) => `<option value="${k}" ${kind === k ? "selected" : ""}>${esc(type(k))}</option>`).join("")}</select></label>`).join("")}<button type="button" class="guideBtn" data-switch aria-label="${t("swap", "Swap weapons")}" ${pair[0] === pair[1] ? "disabled" : ""}>⇄</button></div>`;
+  function handSelect(kind, j, caption = role(j)) {
+    return `<label>${caption}<select data-hand="${j}">${planner.kinds.map((k) => `<option value="${k}" ${kind === k ? "selected" : ""}>${esc(type(k))}</option>`).join("")}</select></label>`;
+  }
+  function picker(m) {
+    const lead = solo() ? t("weaponOnly", "Weapon") : role(0);
+    return `<div class="strategy">
+      <div class="strategies" role="group" aria-label="${t("style", "Build style")}">${styles.map((k) => `<button type="button" data-style="${k}" aria-pressed="${style === k}">${styleNames[k]}</button>`).join("")}</div>
+      <p class="strategy-hint">${styleHints[style]}${solo() && m.elements.includes(">") ? " " + t("phase", "For a phase change, switch to Primary Focus to plan a backup.") : ""}</p>
+      <div class="armory ${solo() ? "one-hand" : ""}">${handSelect(pair[0], 0, lead)}${solo() ? "" : handSelect(pair[1], 1) + `<button type="button" class="guideBtn" data-switch aria-label="${t("swap", "Swap weapons")}" ${pair[0] === pair[1] ? "disabled" : ""}>⇄</button>`}</div>
+      <details class="style-compare"><summary>${t("compareStyles", "Compare builds")}</summary>
+        ${solo() ? `<div class="armory one-hand">${handSelect(pair[1], 1, t("otherWeapon", "Second class for comparison only"))}</div>` : ""}
+        <div class="style-results"></div>
+      </details>
+    </div>`;
+  }
+  function comparison(m, r, z) {
+    const plans = styles.map((k) => planner.build(m, r, z, pair, snapshot, k));
+    const other = planner.build(
+      m,
+      r,
+      z,
+      [pair[1], pair[0]],
+      snapshot,
+      "specialized",
+    );
+    const metrics = plans.map((x) => planner.metrics(x));
+    const primary = plans.map((x) => planner.total(x, 0));
+    const delta = (v, base) =>
+      number(v) +
+      (v === base
+        ? ""
+        : ` <small class="${v > base ? "gain" : "loss"}">${number("(" + sign(v - base) + ")")}</small>`);
+    const row = (key, values, relative = true) =>
+      `<tr><th scope="row">${key}</th>${values.map((v, i) => `<td ${style === styles[i] ? 'class="current"' : ""}>${relative ? delta(v, values[0]) : v}</td>`).join("")}</tr>`;
+    const header = (caption) =>
+      `<tr><th colspan="4" class="difference-group">${caption}</th></tr>`;
+    const keyset = [...new Set(primary.flatMap((x) => Object.keys(x)))];
+    const changed = keyset.filter((s) =>
+      primary.some((x) => x[s] !== primary[0][s]),
+    );
+    const rows = [
+      row(
+        t("mainClass", "Main"),
+        plans.map((x) => named(x.gear[0])),
+        false,
+      ),
+      row(
+        role(1),
+        plans.map((x) => (x.gear[1] ? named(x.gear[1]) : "—")),
+        false,
+      ),
+      row(
+        t("defBase", "Base defense"),
+        metrics.map((v) => v.defense),
+      ),
+      ...Object.keys(metrics[0].res).map((k) =>
+        row(
+          term(k),
+          metrics.map((v) => v.res[k]),
+        ),
+      ),
+      row(
+        t("jewelCopies", "Jewel copies"),
+        plans.map((x) => number(x.fit.flat().filter(Boolean).length)),
+        false,
+      ),
+      row(
+        snapshot ? t("costDue", "Remaining cost") : t("cost", "Smithy cost"),
+        plans.map((x) => number(x.cost.toLocaleString("en-US"))),
+        false,
+      ),
+      header(
+        t("skillChanges", "Active skill changes") + " · " + b(type(pair[0])),
+      ),
+      ...(changed.length
+        ? changed.map((s) =>
+            row(
+              b(label(s)),
+              primary.map((x) => x[s] || 0),
+            ),
+          )
+        : [header(t("unchanged", "No change to primary skills."))]),
+    ];
+    if (pair[0] !== pair[1]) {
+      const second = [
+        planner.total(other, 0),
+        ...plans.slice(1).map((x) => planner.total(x, 1)),
+      ];
+      const diffs = [...new Set(second.flatMap((x) => Object.keys(x)))].filter(
+        (s) => second.some((x) => x[s] !== second[0][s]),
+      );
+      rows.push(
+        header(
+          t("secondarySkills", "Secondary vs its own specialist build") +
+            " · " +
+            b(type(pair[1])),
+        ),
+      );
+      rows.push(
+        row(
+          t("weaponOnly", "Weapon"),
+          [
+            named(other.gear[0]),
+            ...plans.slice(1).map((x) => named(x.gear[1])),
+          ],
+          false,
+        ),
+      );
+      rows.push(
+        ...(diffs.length
+          ? diffs.map((s) =>
+              row(
+                b(label(s)),
+                second.map((x) => x[s] || 0),
+              ),
+            )
+          : [header(t("same", "No change"))]),
+      );
+    }
+    return `<p>${t("compareNote", "Changes are relative to Specialized. Base armor values exclude skills, upgrades and buffs. Costs are in zenny and include both weapons when equipped.")}</p>
+      <table><thead><tr><th>${b(type(pair[0]))}</th>${styles.map((k) => `<th scope="col" class="${style === k ? "current" : ""}">${styleNames[k]}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table>
+      ${pair[0] !== pair[1] ? `<button type="button" data-specialize>${t("specializeOther", "Specialize in")} · ${b(type(pair[1]))}</button>` : ""}`;
   }
   function picture(n, small = false) {
     const src = photo(n);
@@ -161,7 +318,7 @@ export async function fittingRoom({
             .map(([k, v]) => term(k) + " " + number(sign(v)))
             .join(" · ")}`
         : "";
-    return `<section class="forge-item" data-piece="${j}"><div>${picture(n)}${credit(n)}</div><div><small>${role(j)}${p ? " · " + esc(type(f.kind)) : ""}</small><h4>${name}</h4><div>${detail}</div><div>${list(f.skills)}</div><small>${t("slots", "Slots")}: ${slots(n)}</small>${p ? `<p>${esc(ar ? locale.tips[f.kind] : p.tip)} ${p.sources.map((url, i) => ext(url, "[" + (i + 1) + "]")).join(" ")}</p>` : ""}</div></section>`;
+    return `<section class="forge-item" data-piece="${j}"><div>${picture(n)}${credit(n)}</div><div><small>${role(j)}${p ? " · " + esc(type(f.kind)) : ""}</small><h4>${name}</h4><div>${detail}</div><div>${list(f.skills)}</div><small>${t("slots", "Slots")}: ${slots(n, x.sockets?.[n])}${x.sockets?.[n] ? " · " + t("upgradeSlots", "Requires upgraded slots") : ""}</small>${p ? `<p>${esc(ar ? locale.tips[f.kind] : p.tip)} ${p.sources.map((url, i) => ext(url, "[" + (i + 1) + "]")).join(" ")}</p>` : ""}</div></section>`;
   }
   function sockets(x) {
     return (
@@ -169,7 +326,7 @@ export async function fittingRoom({
         .map((n, j) => {
           const row = x.fit[j];
           if (!row.length) return "";
-          return `<h4>${role(j)} · ${named(n)}</h4>${row.map((g, k) => `<div class="forge-socket">${stat(t("slot", "Slot"), k + 1)} · ${stat(t("level", "Level"), info[n].slots[k])} ${g ? `${picture(g, true)} <div>${named(g)} · ${list(info[g].skills)} ${credit(g)}</div>` : t("empty", "Empty")}</div>`).join("")}`;
+          return `<h4>${role(j)} · ${named(n)}</h4>${row.map((g, k) => `<div class="forge-socket">${stat(t("slot", "Slot"), k + 1)} · ${stat(t("level", "Level"), (x.sockets?.[n] || info[n].slots)[k])} ${g ? `${picture(g, true)} <div>${named(g)} · ${list(info[g].skills)} ${credit(g)}</div>` : t("empty", "Empty")}</div>`).join("")}`;
         })
         .join("") ||
       `<p>${t("noSlots", "No decoration slots in this set.")}</p>`
@@ -178,7 +335,12 @@ export async function fittingRoom({
   function summary(x) {
     const chest = x.gear.slice(2, 7);
     const defense = chest.reduce((s, n) => s + info[n].defense, 0);
-    return `<h3>${stat(t("defTotal", "Armor defense before upgrades"), defense)}</h3>${pair.map((k, j) => `<h4>${role(j)} · ${b(type(k))}</h4><p>${list(planner.total(x, j)) || t("none", "None")}</p>`).join("")}`;
+    return `<h3>${stat(t("defTotal", "Armor defense before upgrades"), defense)}</h3>${hands()
+      .map(
+        (k, j) =>
+          `<h4>${role(j)} · ${b(type(k))}</h4><p>${list(planner.total(x, j)) || t("none", "None")}</p>`,
+      )
+      .join("")}`;
   }
   function materials(x) {
     if (snapshot) return "";
@@ -238,14 +400,36 @@ export async function fittingRoom({
   }
   function bind(m, r, z, x, zoom) {
     const nav = card.querySelector(".guideTabs");
-    nav.insertAdjacentHTML("beforebegin", picker());
-    function update(next, j) {
+    nav.insertAdjacentHTML("beforebegin", picker(m));
+    const compare = card.querySelector(".style-compare");
+    compare.ontoggle = () => {
+      const target = compare.querySelector(".style-results");
+      if (!compare.open || target.children.length) return;
+      target.innerHTML = comparison(m, r, z);
+      const button = target.querySelector("[data-specialize]");
+      if (button)
+        button.onclick = () => update([...pair].reverse(), 0, "specialized");
+    };
+    for (const button of card.querySelectorAll("[data-style]"))
+      button.onclick = () => {
+        if (style !== button.dataset.style)
+          update(pair, null, button.dataset.style);
+      };
+    function update(next, j, nextStyle = style) {
+      const keep = compare.open && nextStyle === style;
+      style = nextStyle;
       pair = next;
       try {
         localStorage.setItem(storage, JSON.stringify(pair));
+        localStorage.setItem(preference, style);
       } catch {}
       change();
-      card.querySelector(`[data-hand="${j}"]`).focus({ preventScroll: true });
+      if (keep) card.querySelector(".style-compare").open = true;
+      card
+        .querySelector(
+          j === null ? `[data-style="${style}"]` : `[data-hand="${j}"]`,
+        )
+        .focus({ preventScroll: true });
     }
     for (const sel of card.querySelectorAll("[data-hand]"))
       sel.onchange = () => {
@@ -253,8 +437,9 @@ export async function fittingRoom({
         next[+sel.dataset.hand] = sel.value;
         if (valid(next)) update(next, sel.dataset.hand);
       };
-    card.querySelector("[data-switch]").onclick = () =>
-      update([...pair].reverse(), 0);
+    if (!solo())
+      card.querySelector("[data-switch]").onclick = () =>
+        update([...pair].reverse(), 0);
     const target = card.querySelector(".loadlist");
     const details = document.createElement("details");
     details.className = "forge-section alternatives";
@@ -264,7 +449,7 @@ export async function fittingRoom({
       if (!details.open || details.children.length > 1) return;
       details.insertAdjacentHTML(
         "beforeend",
-        alternatives(x || planner.build(m, r, z, pair, snapshot), m),
+        alternatives(x || planner.build(m, r, z, pair, snapshot, style), m),
       );
       zoom();
     };
@@ -274,7 +459,7 @@ export async function fittingRoom({
       names: x.gear.slice(2, 7),
       gs: {
         weapon: x.gear
-          .slice(0, 2)
+          .slice(0, hands().length)
           .map((name, j) => ({ name, fit: x.fit[j].map((g) => [0, 0, 0, g]) })),
         armor: x.fit
           .slice(2)
@@ -283,16 +468,16 @@ export async function fittingRoom({
         recount: Object.keys(countOf(x.fit.flat())),
       },
     };
-    const eq = x.gear.map((n, j) => piece(x, j)).join("");
-    const leads = pair
+    const eq = x.gear.map((n, j) => (n ? piece(x, j) : "")).join("");
+    const leads = hands()
       .map(
         (k, j) =>
           `<button type="button" class="guideBtn" data-open-kit="${j}">${picture(x.gear[j])}<span>${role(j)} · ${b(type(k))}<strong>${named(x.gear[j])}</strong></span></button>`,
       )
       .join("");
-    const brief = `<div class="forge-brief">${leads}</div>`;
-    const gear = `<section class="forge-section forge-gear"><h3>${t("pair", "Shared armor · two independent weapons")}</h3><p>${t("basis", "Suggested from rank, elemental matchup, innate skills and slots. Not a maximum damage ranking. Check quest unlocks at the smithy.")}</p>${eq}${summary(x)}</section>`;
-    const jewels = `<section class="forge-section forge-sockets"><h3>${t("socketTitle", "Decoration placement")}</h3><p>${x.mode && x.rank ? t("count", "Reserve one copy per slot across both weapons.") : t("starter", "No jewels required. Empty slots are intentional.")}</p>${sockets(x)}</section>`;
+    const brief = `<div class="forge-brief ${solo() ? "one-hand" : ""}">${leads}</div>`;
+    const gear = `<section class="forge-section forge-gear"><h3>${solo() ? styleNames.specialized + " · " + b(type(pair[0])) : t("pair", "Shared armor · two independent weapons")}</h3><p>${t("basis", "Suggested from rank, elemental matchup, innate skills and slots. Not a maximum damage ranking. Check quest unlocks at the smithy.")}</p>${eq}${summary(x)}</section>`;
+    const jewels = `<section class="forge-section forge-sockets"><h3>${t("socketTitle", "Decoration placement")}</h3><p>${x.mode && x.rank ? (solo() ? t("soloCount", "Reserve one copy per fitted slot on this weapon and its armor.") : t("count", "Reserve one copy per slot across both weapons.")) : t("starter", "No jewels required. Empty slots are intentional.")}</p>${sockets(x)}</section>`;
     return { brief, gear, jewels, shopping, prep: materials(x) };
   }
   return {
@@ -303,24 +488,32 @@ export async function fittingRoom({
       for (const [name, i] of Object.entries(art.art))
         assign(name, art.images[i]);
     },
-    build: (m, r, z) => planner.build(m, r, z, pair, snapshot),
+    build: (m, r, z) => planner.build(m, r, z, pair, snapshot, style),
     snapshot(a) {
       snapshot = a;
-      return planner.journal(a, guide.monsters, pair);
+      return planner.journal(a, guide.monsters, pair, style);
     },
     current: () => snapshot,
-    suffix: () => (mixed() ? ":" + pair.join(":") : ""),
-    title: () => pair.map(type).join(" + "),
+    suffix: () => (mixed() ? ":" + style + ":" + hands().join(":") : ""),
+    title: () => hands().map(type).join(" + "),
     setParams(p) {
+      p.set("style", style);
       p.set("main", pair[0]);
       p.set("reserve", pair[1]);
     },
     label,
     role,
-    description: t(
-      "check",
-      "Counts include both weapons and each copy of a decoration. Ticks are manual, not inventory.",
-    ),
+    get description() {
+      return solo()
+        ? t(
+            "soloCheck",
+            "Only this weapon, its armor, charm and fitted jewels count. Checkmarks are manual.",
+          )
+        : t(
+            "check",
+            "Counts include both weapons and each copy of a decoration. Ticks are manual, not inventory.",
+          );
+    },
     first: t(
       "first",
       "No jewels or charm needed. Upgrade armor before difficult hunts.",
