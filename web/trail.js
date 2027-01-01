@@ -1,5 +1,47 @@
 // The short path and the full journal use the same equipment and illustrations.
 const english = {
+  benefits: {
+    "Focus": "Shortens charge time or helps fill your weapon gauge faster.",
+    "Guard": "You lose less stamina and get pushed back less when blocking.",
+    "Stamina Thief": "Some of your hits tire the monster faster.",
+    "Charge Up": "Charged hammer hits deal more damage and build up more stun.",
+    "Power Prolonger": "Your weapon stays powered up for longer.",
+    "Opening Shot": "Reload faster and hit harder with a full magazine."
+},
+  need: "What do you need today?",
+  findPath: "Help me choose a weapon",
+  shieldPath: "I take too much damage",
+  clockPath: "My hunts take too long",
+  beastPath: "I’m stuck on a monster",
+  forgePath: "What should I upgrade?",
+  nextMove: "Continue",
+  practicePath: "I know my weapon · Start training",
+  progressPath: "Review my last hunt",
+  now: "Try this first",
+  after: "On your next hunt",
+  holdOn: "Keep your gear if the story is going smoothly. If hunts drag, check the weapon below before replacing armor.",
+  keepFirst: "If you are progressing comfortably, keep your gear. Otherwise choose your weapon type to see one upgrade goal.",
+  oneGoal: "One weapon to work toward",
+  compareStart: "Compared with the starting weapon",
+  notDamage: "Compare the Attack value at the Smithy. This is not damage per hit. If yours is similar, try targeting a weak spot before spending materials.",
+  buildIt: "How do I craft it?",
+  atForge: "At the Smithy, follow this branch. Skip any steps you have already made.",
+  from: "Upgrade from",
+  forgeNow: "Forge",
+  zenny: "z",
+  haveIt: "Already in your imported equipment. Try equipping it before crafting another.",
+  locked: "Recipe locked? Keep playing with your current gear or check the temporary option.",
+  bones: "Windward Plains · Low Rank bonepiles",
+  ore: "Windward Plains · Low Rank mining outcrops",
+  drillGuide: "Follow the buttons",
+  drillNext: "Next move",
+  drillEnd: "End practice",
+  drillHint: "Try the highlighted move in the game, then advance here.",
+  seeMap: "Show the parts diagram",
+  backGear: "Back to the Smithy",
+  backHunt: "Back to the hunt",
+  backStep: "Back to my last step",
+  quick: "3 questions · No weapon names needed",
   simple: "Camp",
   full: "Hunter’s Journal",
   view: "Guide view",
@@ -399,6 +441,8 @@ export function startTrail({
   active,
   changeLanguage,
   supplies,
+  hasDiagram,
+  diagram,
 }) {
   const t = ar ? locale : english;
   const root = document.getElementById("trail");
@@ -458,7 +502,7 @@ export function startTrail({
     [params.get("stage"), saved("stage")].find((v) => /^[0-3]$/.test(v)) || 0,
   );
   let monster =
-    monsters.find((m) => m.slug === params.get("target")) || active();
+    monsters.find((m) => m.slug === (params.get("target") || (!deep && saved("target")))) || active();
   const direction = ar ? "←" : "→";
   nav.setAttribute("aria-label", t.view);
   nav.innerHTML = `<button type="button" data-level="simple">${t.simple}</button><button type="button" data-level="advanced">${t.full}</button>`;
@@ -527,6 +571,7 @@ export function startTrail({
     const next = saved("next:" + kind);
     return [...stops, "grow"].includes(next) ? next : "train";
   }
+  let practice = -1;
   function buttons() {
     const binding = {
       hit: ["Y", "△", t.ml],
@@ -545,9 +590,11 @@ export function startTrail({
             i === 1 &&
             keys[0] === action &&
             ["hammer", "great-sword"].includes(kind);
-          return `<li><div class="sequence">${action === "dodge" ? `<small>${pad === 2 ? t.stepOut : t.moveKey} +</small>` : ""}${release ? `<small>${t.release}</small>` : ""}<kbd data-form="${pad}" data-key="${action}">${b(key)}</kbd></div><div>${esc(t.drills[kind][i])}</div></li>`;
+          return `<li ${practice === i ? 'aria-current="step"' : ""}><div class="sequence">${action === "dodge" ? `<small>${pad === 2 ? t.stepOut : t.moveKey} +</small>` : ""}${release ? `<small>${t.release}</small>` : ""}<kbd data-form="${pad}" data-key="${action}">${b(key)}</kbd></div><div>${esc(t.drills[kind][i])}</div></li>`;
         })
-        .join("")}</ol>`;
+        .join("")}</ol>
+      <div class="practice-cue" aria-live="polite">${practice < 0 ? "" : `<small>${t.drillHint}</small>`}</div>
+      <button type="button" class="practice-run" data-rehearse>${practice < 0 ? t.drillGuide : practice === 2 ? t.drillEnd : t.drillNext} <bdi>${practice < 0 ? "▷" : `${practice + 1} / 3`}</bdi></button>`;
   }
   const profile = (
     k,
@@ -583,24 +630,32 @@ export function startTrail({
         })
         .join("")}</div>`;
   }
+  // Small engraved marks distinguish the five paths without a grid of gear.
+  const marks = {
+    finder: "M5 25 24 6l4-1-1 5L9 29M4 19l9 9M19 10l3 3M4 29l3-3",
+    hurt: "M16 3 27 7v8q-1 8-11 14Q6 23 5 15V7ZM16 9v12m-6-6h12",
+    slow: "M11 3h10m-5 0v4m8 2 3-3M16 7a11 11 0 1 0 .1 0M16 11v7l6 3",
+    monster: "M4 5l8 5 4-6 4 6 8-5-2 10-4 9-6 5-6-5-4-9ZM9 14l4 3m10-3-4 3m-6 4 3 2 3-2",
+    gear: "M3 11h26l-6 7h-4v4l5 4H8l5-4v-4H9ZM9 7h13m2-3 2-2",
+  };
+  function mission(id, label, primary = false) {
+    const seal = `<svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${marks[id]}"/></svg>`;
+    const note = id === "finder" && primary ? `<small>${t.quick}</small>` : "";
+    return go(id, `${seal}<b>${label}${note}</b>`, primary ? "mission trail-secondary camp-cta" : "mission");
+  }
   function welcome() {
-    if (!kind)
-      return `<h1>${t.welcome}</h1><p>${t.invite}</p>
-      ${go("finder", t.finder, "trail-secondary camp-cta")}${go("picker", t.known, "camp-known")}
-      <div class="camp-shortcuts">${go("monster", t.hunt)}${go("grow", t.grow)}</div>`;
-    const next = nextStop();
-    const options = {
-      train: t.homeYard,
-      gear: t.homeGear,
-      monster: t.hunt,
-      grow: t.report,
-    };
-    return `<div class="camp-current">${icon(kind)}<div><h1>${b(type(kind))}</h1>${go("picker", t.change, "trail-link")}</div></div>
-      <small>${t.next}</small>${go(next, options[next], "trail-secondary camp-cta")}
-      <div class="trail-choices">${Object.keys(options)
-        .filter((p) => p !== next)
-        .map((p) => go(p, options[p]))
-        .join("")}</div>${go("finder", t.finder, "trail-link")}`;
+    const next = kind && nextStop();
+    const paths = { finder: t.findPath, hurt: t.shieldPath, slow: t.clockPath, monster: t.beastPath, gear: t.forgePath };
+    const resume = { train: t.homeYard, gear: t.homeGear, monster: t.hunt, grow: t.report };
+    const top = kind
+      ? `<div class="camp-current">${icon(kind)}<b>${b(type(kind))}</b>${go("picker", t.change, "trail-link")}</div>
+         ${go(next, `${t.nextMove} · ${resume[next]}`, "trail-secondary camp-cta")}`
+      : mission("finder", t.findPath, true);
+    return `<h1>${t.need}</h1>${top}
+      <div class="mission-list">${Object.entries(paths)
+        .filter(([id]) => id !== (next || "finder"))
+        .map(([id, text]) => mission(id, text)).join("")}</div>
+      <div class="camp-shortcuts">${kind ? (next !== "train" ? go("train", t.homeYard) : "") : go("picker", t.practicePath)}${next !== "grow" ? go("grow", t.progressPath) : ""}</div>`;
   }
   function picker() {
     if (candidate) return profile(candidate);
@@ -612,29 +667,55 @@ export function startTrail({
       <p>${t.trainHere}</p><section id="bindings">${buttons()}</section>
       <div class="pass-mark"><strong>${t.check}</strong> ${esc(t.drills[kind][3])}</div>
       ${go("trained", t.practiceDone, "trail-secondary")}
-      ${learn(t.retry, t.keyHelp)}${learn(t.secondStep, esc(t[kind]) + " " + esc(t.lessons[kind][3]))}${learn(t.expert, esc(technique(kind)))}${video(kind)}`;
+      ${video(kind)}${learn(t.retry, t.keyHelp)}${learn(t.secondStep, esc(t[kind]) + " " + esc(t.lessons[kind][3]))}${learn(t.expert, esc(technique(kind)))}`;
   }
   function hunt() {
     const pack = supplies(monster);
     return `<h1>${t.pick}</h1><p>${t.nextHunt}</p><select aria-label="${t.pick}" id="trailMonster">${monsters.map((m) => `<option value="${m.slug}" ${m === monster ? "selected" : ""}>${esc(titleOf(m))}</option>`).join("")}</select>
-      <div class="camp-pack">${kind ? `${icon(kind)}${b(type(kind))}` : ""}<img alt="" src="${pack.icon}">${t.carry} · ${b(pack.name)}</div>
-      <h2>${t.part} · ${b(ar ? monster.target : monster.targetEN)}</h2><p>${esc(ar ? monster.tipAR : monster.tipEN)}</p>${learn(t.explain, t.help)}${go("map", t.map, "trail-secondary")}${go("debrief", t.report, "trail-link")}`;
+      <div class="camp-pack">${kind ? `<div>${icon(kind)}${b(type(kind))}</div>` : ""}<div><img alt="" src="${pack.icon}">${t.carry} · ${b(pack.name)}</div></div>
+      <h2>${t.part} · ${b(ar ? monster.target : monster.targetEN)}</h2><p>${esc(ar ? monster.tipAR : monster.tipEN)}</p>${hasDiagram(monster) ? go("diagram", t.seeMap, "trail-secondary") : ""}
+      ${learn(t.explain, t.help)}${go("debrief", t.report, "trail-link")}${go("map", t.map, "trail-link book-more")}`;
   }
 
   function art() {
-    return `<figure><img class="trail-monster" alt="${esc(titleOf(monster))}" src="${monster.art}"><figcaption><img alt="" src="${monster.icon}">${b(titleOf(monster))}</figcaption></figure>`;
+    return `<figure><div class="camp-target"><img class="trail-monster" alt="${esc(titleOf(monster))}" src="${monster.art}">${monster.pin ? `<i aria-hidden="true" style="left:${monster.pin[0]}%;top:${monster.pin[1]}%"></i>` : ""}</div><figcaption><img alt="" src="${monster.icon}">${b(titleOf(monster))}</figcaption></figure>`;
   }
   const item = (n, caption) =>
     `<div class="trail-item"><div><img src="${photo(n)}" alt="${esc(label(n))}">${credit(n)}</div><div><small>${caption}</small><strong>${b(label(n))}</strong></div></div>`;
+  const amount = (n) => `<bdi dir="ltr">${n}</bdi>`;
+  function source(n) {
+    if (["Mystery Bone", "Sturdy Bone"].includes(n)) return t.bones;
+    if (n === "Iron Ore") return t.ore;
+    return fitting.trail.materialSource(n);
+  }
+  function recipe({ route, held }) {
+    if (held) return `<p class="pass-mark">${t.haveIt}</p>`;
+    const steps = route.filter((s) => s.name !== samples[kind]);
+    if (!steps.length) return "";
+    return `<details class="camp-recipe"><summary>${t.buildIt}</summary><small>${t.atForge}</small>
+      <ol>${steps.map((s) => `<li><strong>${b(label(s.name))}</strong> · ${amount(s.cost)} ${t.zenny}
+        <small>${s.from ? `${t.from} ${b(label(s.from))}` : t.forgeNow}</small>
+        ${Object.entries(s.materials).map(([n, q]) => `<div>${b(label(n))} ${amount("×" + q)}<small>${source(n)}</small></div>`).join("")}</li>`).join("")}</ol>
+      <p>${t.locked}</p></details>`;
+  }
   function example() {
-    if (!kind) return `<p>${t.hint}</p>`;
-    const { gear, swap, attack, outfit } = goalFor(
-      monster,
-      kind,
-      stage,
-      page === "hurt",
-    );
-    return `${item(gear, (page === "hurt" ? t.defense : t.attack) + " · " + b(attack))}${page === "gear" ? `<details class="smith-outfit"><summary>${t.whyTarget}</summary><p>${t.gearNote} ${t.compare}</p>${outfit.map((n, i) => (n ? item(n, fitting.role(i + 2)) : "")).join("")}</details>` : `<p>${t.future}</p>`}${swap ? `<details><summary>${t.backup}</summary>${item(swap, t.backup)}</details>` : ""}${go("set", t.set, page === "gear" ? "trail-link" : "trail-secondary")}`;
+    if (!kind) return "";
+    const armor = page === "hurt";
+    const goal = goalFor(monster, kind, stage, armor);
+    const { gear, swap, attack, outfit, innate } = goal;
+    const starter = samples[kind];
+    const reason = innate.find((s) => t.benefits[s]);
+    const comparison = armor || starter === gear ? "" : `
+      <div class="attack-scale"><small>${t.compareStart} · ${b(label(starter))}</small>
+        <strong>${t.attack} ${amount(fitting.trail.baseAttack(starter))} ${direction} ${amount(attack)}</strong></div>
+      ${reason ? `<p><strong>${b(label(reason))}</strong> · ${t.benefits[reason]}</p>` : ""}
+      <small>${t.notDamage}</small>`;
+    const armorList = `<details class="smith-outfit"><summary>${t.whyTarget}</summary>
+      <p>${t.gearNote} ${t.compare}</p>${outfit.map((n, i) => n ? item(n, fitting.role(i + 2)) : "").join("")}</details>`;
+    return `${item(gear, armor ? `${t.defense} · ${amount(attack)}` : t.oneGoal)}${comparison}
+      ${recipe(goal)}${page === "gear" ? armorList : `<p>${t.future}</p>`}
+      ${swap ? `<details class="camp-spare"><summary>${t.backup}</summary>${item(swap, t.backup)}</details>` : ""}
+      ${go("set", t.set, "trail-link book-more")}`;
   }
   function lesson() {
     if (page === "home") return welcome();
@@ -645,18 +726,32 @@ export function startTrail({
     if (page === "grow")
       return `<h1>${t.ask}</h1><p>${t.sub}</p><div class="trail-choices">${["start", "slow", "hurt", "fine"].map((k) => go(k, t[k])).join("")}</div>`;
     if (page === "gear")
-      return `<h1>${t.gear}</h1>${kind ? `<div class="smith-class" data-equipped="${kind}">${icon(kind)}${b(type(kind))}${go("picker", t.change, "trail-link")}</div>` : weapon()}<p>${t.keep}</p>${plan()}${go("depart", t.headOut, "trail-secondary")}`;
-    return `<h1>${t[page + "Title"]}</h1><p class="trail-do">${t[page + "Do"]}</p>${page === "start" && !kind ? go("finder", t.finder, "trail-secondary") : ""}${learn(t.explain, t[page + "Why"])}
+      return `<h1>${t.gear}</h1>${kind ? `<div class="smith-class" data-equipped="${kind}">${icon(kind)}${b(type(kind))}${go("picker", t.change, "trail-link")}</div>` : `<p>${t.keepFirst}</p>${weapon()}`}${kind ? `<p>${t.holdOn}</p>${plan()}${go("depart", t.headOut, "trail-secondary")}` : go("finder", t.finder, "trail-link")}`;
+    return `<h1>${t[page + "Title"]}</h1><div class="field-action"><small>${t.now}</small>
+      ${page === "hurt" ? `<div class="camp-tool"><img alt="" src="${photo("Armor Sphere")}">${b(label("Armor Sphere"))}</div>` : page === "slow" && kind ? `<div class="camp-tool">${icon(kind)}${b(type(kind))}</div>` : ""}<p class="trail-do">${t[page + "Do"]}</p></div>
+      ${["slow", "hurt"].includes(page) ? `<div class="pass-mark"><strong>${t.after}</strong> ${t[page + "Test"]}</div>` : ""}${page === "start" && !kind ? go("finder", t.finder, "trail-secondary") : ""}${learn(t.explain, t[page + "Why"])}
       ${page === "start" || page === "slow" ? `<details id="trailPractice"><summary>${t.weapon}</summary>${weapon()}<p id="trailTip" aria-live="polite">${kind ? t[kind] : t.what}</p></details>` : ""}
       ${page === "hurt" || page === "slow" ? `<details id="trailGoal"><summary>${t.example}</summary>${weapon()}${plan()}</details>` : ""}
-      ${learn(t.again, t[page + "Test"])}
+      ${["slow", "hurt"].includes(page) ? "" : learn(t.again, t[page + "Test"])}
       ${page === "fine" ? go("gear", t.gear, "trail-link") : go("monster", t.monster, "trail-secondary")}`;
   }
   function plan() {
-    return `<label>${t.stage}<select id="trailStage">${[0, 1, 2, 3].map((i) => `<option value="${i}" ${i === stage ? "selected" : ""}>${[t.notYet, t.volcano, t.credits, t.finale][i]}</option>`).join("")}</select></label><small>${t.story}</small><div id="trailExample" aria-live="polite">${example()}</div>`;
+    return `<div class="stage-pick" ${kind ? "" : "hidden"}><label>${t.stage}<select id="trailStage">${[0, 1, 2, 3].map((i) => `<option value="${i}" ${i === stage ? "selected" : ""}>${[t.notYet, t.volcano, t.credits, t.finale][i]}</option>`).join("")}</select></label><small>${t.story}</small><div id="trailExample" aria-live="polite">${example()}</div></div>`;
+  }
+  // Commit only deliberate navigation. A redraw, journal refresh or select
+  // updates the active entry without polluting the browser Back stack.
+  let journalJump = false;
+  let bookURL = "";
+  function checkpoint() {
+    if (!simple) bookURL = location.href;
+    else if ([...root.querySelectorAll("details")].some((el, i) => el.open !== history.state?.opened?.[i])) sync();
+    history.pushState(null, "", location.href);
   }
   function sync() {
-    if (!simple) return;
+    if (!simple) {
+      bookURL = location.href;
+      return;
+    }
     const url = new URL(location.href);
     url.hash = "";
     url.search = "";
@@ -677,7 +772,9 @@ export function startTrail({
     if (page === "train") url.searchParams.set("pad", String(pad));
     if (page === "monster" || monster !== active())
       url.searchParams.set("target", monster.slug);
-    history.replaceState(null, "", url.href);
+    const opened = [...root.querySelectorAll("details")].map((el) => el.open);
+    history.replaceState({ camp: true, kind, page, answers, candidate, pad, stage,
+      target: monster.slug, section, opened, practice }, "", url.href);
     url.searchParams.set("ui", ar ? "en" : "ar");
     language.href = url.href;
   }
@@ -744,6 +841,9 @@ export function startTrail({
         "aria-pressed",
         String((el.dataset.level === "simple") === simple),
       );
+    nav.firstElementChild.textContent = !simple && journalJump
+      ? page === "gear" ? t.backGear : page === "monster" ? t.backHunt : t.backStep
+      : t.simple;
     if (explicit) save("display", simple ? "simple" : "advanced");
     if (simple) draw(remember);
     else if (remember) {
@@ -754,6 +854,10 @@ export function startTrail({
   nav.onclick = (e) => {
     const v = e.target.closest("[data-level]")?.dataset.level;
     if (!v || simple === (v === "simple")) return;
+    if (!simple && journalJump) {
+      history.back();
+      return;
+    }
     if (!simple) monster = active();
     const action =
       simple && page === "monster"
@@ -764,12 +868,26 @@ export function startTrail({
               root.querySelector("#trailGoal[open]"))
           ? "set"
           : undefined;
+    checkpoint();
+    journalJump = false;
     changeMode(!simple, true, action, true);
   };
   root.onclick = (e) => {
     const btn = e.target.closest("button");
     if (!btn) return;
     const { answer, sample, help: choice } = btn.dataset;
+    if (choice === "diagram") {
+      diagram(monster);
+      return;
+    }
+    if (btn.hasAttribute("data-rehearse")) {
+      practice = practice === 2 ? -1 : practice + 1;
+      const list = root.querySelector("#bindings");
+      list.innerHTML = buttons();
+      list.querySelector("[data-rehearse]").focus({ preventScroll: true });
+      sync();
+      return;
+    }
     if (btn.hasAttribute("data-pad")) {
       pad = Number(btn.dataset.pad);
       save("pad", String(pad));
@@ -778,6 +896,10 @@ export function startTrail({
       sync();
       return;
     }
+    if ((choice === page && page !== "finder") || !(choice || answer || sample)) return;
+    checkpoint();
+    practice = -1;
+    if (kind && stops.includes(choice)) save("next:" + kind, choice);
     if (answer && options().includes(answer)) {
       answers.push(answer);
       draw();
@@ -790,6 +912,7 @@ export function startTrail({
     }
     if (!choice) return;
     if (["map", "set"].includes(choice)) {
+      journalJump = true;
       changeMode(false, true, choice);
       return;
     }
@@ -804,6 +927,7 @@ export function startTrail({
       if (!kinds.includes(chosen)) return;
       kind = chosen;
       save("weapon", kind);
+      save("next:" + kind, "train");
       page = "train";
     } else if (["trained", "depart", "debrief"].includes(choice)) {
       page = {
@@ -823,6 +947,7 @@ export function startTrail({
           choice === "start" ? "train" : choice === "fine" ? "monster" : "gear",
         );
       if (choice === "finder") answers = [];
+      if (choice === "monster" && kind) save("target", monster.slug);
       if (choice === "picker") candidate = "";
       page = choice;
     }
@@ -832,6 +957,7 @@ export function startTrail({
     const { value, id } = e.target;
     if (id === "trailMonster") {
       monster = monsters.find((m) => m.slug === value) || monster;
+      save("target", monster.slug);
       draw(false);
       root.querySelector("#trailMonster").focus({ preventScroll: true });
       return;
@@ -840,6 +966,7 @@ export function startTrail({
       kind = kinds.includes(value) ? value : "";
       save("weapon", kind);
       if (page === "gear") {
+        if (kind) save("next:" + kind, "gear");
         draw();
         return;
       }
@@ -852,10 +979,30 @@ export function startTrail({
       stage = Number(value);
       save("stage", value);
     }
+    const stagePicker = root.querySelector(".stage-pick");
+    if (stagePicker) stagePicker.hidden = !kind;
     const target = root.querySelector("#trailExample");
     if (target) target.innerHTML = example();
     sync();
   };
+  window.addEventListener("popstate", (event) => {
+    const state = event.state;
+    if (!state?.camp) {
+      // The full journal owns its query, selected tab, rank and fragment.
+      if (simple && location.hash) {
+        if (bookURL !== location.href) return location.reload();
+        changeMode(false, false);
+      }
+      return;
+    }
+    ({ page, kind, stage, pad, answers, candidate, section, practice } = state);
+    monster = monsters.find((m) => m.slug === state.target) || active();
+    changeMode(true, true);
+    root.querySelectorAll("details").forEach((entry, i) => {
+      entry.open = !!state.opened[i];
+    });
+    sync();
+  });
   changeMode(simple, false);
   return { sync };
 }

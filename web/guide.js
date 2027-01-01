@@ -310,7 +310,7 @@ const shapes = {
 function glyph(k) {
   return `<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="${shapes[k]}"/></svg>`;
 }
-function plate(m) {
+function plate(m, showInk = illustration === "ink") {
   const x = plates[m.slug];
   if (!x) return "";
   const labels = [],
@@ -337,7 +337,7 @@ function plate(m) {
       );
     });
   }
-  return `<div class="plate" ${illustration === "model" ? "hidden" : ""}><img class="etch" src="${x.art}" alt="${esc(titleOf(m))}"><svg viewBox="0 0 1000 485" preserveAspectRatio="none" aria-hidden="true">${lines.join("")}</svg>${labels.join("")}</div>`;
+  return `<div class="plate" ${showInk ? "" : "hidden"}><img class="etch" src="${x.art}" alt="${esc(titleOf(m))}"><svg viewBox="0 0 1000 485" preserveAspectRatio="none" aria-hidden="true">${lines.join("")}</svg>${labels.join("")}</div>`;
 }
 function specimen(m) {
   const ink = !!plates[m.slug],
@@ -4513,6 +4513,13 @@ simpleGuide = startTrail({
   ar, locale: trailLocale, guest: guestView, params, hash: initialHash,
   monsters, fitting, titleOf, esc, b, active: () => selected,
   changeLanguage: langLink.textContent,
+  hasDiagram: (m) => !!plates[m.slug],
+  diagram(m) {
+    const dlg = $("#folioZoom");
+    dlg.querySelector("h2").textContent = titleOf(m);
+    dlg.querySelector(".zoomBody").innerHTML = `<div class="exhibit">${plate(m, true)}</div>`;
+    dlg.showModal();
+  },
   supplies(m) {
     const name = pickup[m.slug] || "Mega Potion";
     return { name: N(name), icon: guardianBag.find(x => x.en === name)?.icon || carryIcons[name] };

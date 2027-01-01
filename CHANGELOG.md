@@ -2,6 +2,10 @@
 
 One entry per release. Versions follow major.minor.patch.
 
+## [0.13.0] - 2027-01-01
+
+- Guide hunters from five everyday needs to one next step in Camp. Add guided practice, starter comparisons, smithy recipes and in-camp targeting. Restore your place with Back and Forward.
+
 ## [0.12.1] - 2027-01-01
 
 - Rewrite Arabic guidance and interface text in clear Modern Standard Arabic, including weapon controls and release prompts.

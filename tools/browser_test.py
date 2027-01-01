@@ -46,6 +46,24 @@ with sync_playwright() as p:
         assert not page.locator('#card').is_visible()
         assert page.locator('[data-help=finder]').is_visible()
         assert not page.locator('#trail img').count()
+        for path in ('finder', 'hurt', 'slow', 'monster', 'gear'):
+            assert page.locator(f'.mission[data-help={path}]').is_visible()
+        page.click('.mission[data-help=gear]')
+        page.select_option('[data-trail-weapon]', 'great-sword')
+        page.click('.camp-recipe summary')
+        assert '528' in page.locator('.attack-scale').inner_text()
+        assert '432' in page.locator('.attack-scale').inner_text()
+        assert '×2' in page.locator('.camp-recipe').inner_text()
+        page.click('[data-help=set]')
+        page.wait_for_selector('.forge-gear')
+        page.go_back()
+        page.wait_for_selector('.camp-recipe[open]')
+        assert page.locator('.smith-class').get_attribute('data-equipped') == 'great-sword'
+        page.go_forward()
+        page.wait_for_selector('.forge-gear')
+        page.click('[data-level=simple]')
+        page.wait_for_selector('.camp-recipe[open]')
+        page.click('.trail-back')
         page.click('[data-help=finder]')
         for step in ('close', 'power', 'hammer'):
             page.click('[data-answer=' + step + ']')
@@ -60,6 +78,11 @@ with sync_playwright() as p:
         for idx, key in enumerate(['RT', 'R2', 'R']):
             page.locator(f'[data-pad="{idx}"]').click()
             assert page.locator('#bindings kbd').first.inner_text() == key
+        for idx in range(3):
+            page.click('[data-rehearse]')
+            assert page.locator('.drill li').nth(idx).get_attribute('aria-current') == 'step'
+        page.click('[data-rehearse]')
+        assert not page.locator('.drill [aria-current]').count()
         page.click('[data-help=trained]')
         page.wait_for_selector('#trail[data-place=smithy] [data-equipped=hammer]')
         page.click('.smith-outfit summary')
@@ -70,7 +93,7 @@ with sync_playwright() as p:
         page.click('[data-help=debrief]')
         page.click('.trail-back')
         assert page.locator('#trail .camp-cta').get_attribute('data-help') == 'grow'
-        assert page.locator('#trail .trail-choices button').count() == 3
+        assert page.locator('#trail .mission-list button').count() == 5
         assert page.locator('[data-level=simple]').get_attribute('aria-pressed') == 'true'
         for issue in ['start', 'slow', 'hurt', 'fine']:
             page.click('[data-help=grow]')
@@ -100,6 +123,10 @@ with sync_playwright() as p:
         page.click('[data-help=monster]')
         page.select_option('#trailMonster', 'ajarakan')
         assert page.locator('#trail h2 bdi').inner_text()
+        page.click('[data-help=diagram]')
+        page.wait_for_selector('#folioZoom[open] .etch')
+        page.click('#folioZoom form button')
+        assert page.locator('#trailMonster').input_value() == 'ajarakan'
         page.click('[data-help=map]')
         page.wait_for_selector('#card .name')
         assert '#ajarakan' in page.url
@@ -107,6 +134,9 @@ with sync_playwright() as p:
         page.click('.trail-back')
         assert 'guide.html' in page.url and page.locator('html').get_attribute('lang') == lang
         page.go_back()
+        page.wait_for_selector('#trailMonster')
+        assert page.locator('#trailMonster').input_value() == 'ajarakan'
+        page.goto(base + ('?ui=ar' if lang == 'ar' else ''))
         page.locator('#ink[src]').wait_for()
         count = int(page.locator('#count').inner_text())
         builds = int(page.locator('#builds').inner_text())

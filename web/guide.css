@@ -5488,3 +5488,83 @@ body .cInvite .cGuideHelp {
  #trail:not([data-place=book]) .trail-book {animation:enter-stage .25s ease-out}
  @keyframes enter-stage {from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}
 }
+
+/* A single field menu. The open side of the scene stays clear. */
+#trail[data-page=home] h1 {font-size:clamp(2rem,3.55vw,3.4rem);line-height:1.23;margin:14px 0}
+#trail[data-page=home] .camp-current {gap:12px;margin:0;font-size:1.1rem}
+#trail[data-page=home] .camp-current img {width:48px;height:48px}
+#trail .camp-current button {margin-inline-start:auto}
+#trail .mission-list {margin-top:13px;border-top:1px solid var(--rule)}
+#trail:not([data-place=book]) .mission {width:100%;min-height:60px;padding:9px 15px;line-height:1.45;font-size:1.09rem}
+#trail .mission b {flex:1}
+#trail .mission svg {flex:none}
+#trail:not([data-place=book]) .mission small {color:inherit;font-weight:500;font-size:.88rem;line-height:1.5}
+#trail:not([data-place=book]) .mission-list .mission {border-radius:0;border-bottom:1px solid var(--rule);color:var(--light);background:linear-gradient(#071b1970,#071b1938)}
+#trail .mission-list svg {color:var(--metal)}
+#trail .mission-list span {color:var(--glint)}
+#trail:not([data-place=book]) .mission-list .mission:is(:hover,:focus-visible) {background:#214739;box-shadow:inset 0 -2px var(--metal)}
+#trail[data-page=home] .camp-shortcuts {border:0;margin:4px 0 0;padding:0}
+#trail .field-action {margin:17px 0}
+#trail .camp-pack>div,#trail .camp-tool {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#trail .camp-tool {font-weight:700;margin:8px 0}
+#trail .camp-tool img {width:48px;height:48px;object-fit:contain}
+#trail .mission-list .mission:hover svg {color:var(--glint)}
+#trail .field-action small {font-weight:bold;margin:0 0 6px}
+#trail .field-action+.pass-mark {margin-bottom:16px}
+#trail .practice-run {justify-content:center;min-height:44px;border:1px solid var(--rule);width:100%;margin:6px 0 12px}
+#trail .practice-run:hover {background:#133931}
+#trail .drill li[aria-current] {background:linear-gradient(90deg,#bdedcf0a,#85dab730,#bdedcf0a);outline:1px solid var(--glint);outline-offset:1px}
+#trail .drill li[aria-current] kbd {background:#97ffd8;box-shadow:0 3px #4c8975,0 0 16px #70ecbe61}
+#trail .gamepad button {min-height:44px}
+#trail .attack-scale {display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;border-block:1px solid var(--rule);padding:10px 0;margin:0 0 10px}
+#trail .attack-scale strong {color:var(--glint);white-space:nowrap;font-size:1.12rem}
+#trail .camp-recipe {margin-top:12px}
+#trail .camp-recipe ol {padding-inline-start:22px;margin-block:10px}
+#trail .camp-recipe li {padding:6px 0 10px}
+#trail .camp-recipe li::marker {color:var(--metal)}
+#trail .camp-recipe li>div {margin-top:7px;display:flex;flex-wrap:wrap;gap:2px 7px;align-items:baseline}
+#trail .camp-recipe li small {flex-basis:100%}
+#trail .camp-recipe li>div small {color:#dbd9ca}
+#trail .book-more {font-size:.9rem;font-weight:500}
+#trail .camp-target {width:100%;aspect-ratio:8/5;position:relative;flex:none}
+#trail .camp-target .trail-monster {position:absolute;left:2%;width:96%;height:100%;top:0}
+#trail .camp-target i {position:absolute;border:2px solid #ffe9ae;outline:2px solid #8c241a;box-shadow:0 1px 5px #160c0c;transform:translate(-50%,-50%);height:23px;width:23px;border-radius:50%;display:grid;place-items:center}
+#trail .camp-target i:before {content:"";background:#b52d10;box-shadow:0 0 0 1px #fff5d2;width:6px;height:6px;border-radius:100%}
+@media(max-width:720px){
+  #trail .camp-target {width:60%;max-width:245px}
+  #trail .waymark {display:none}
+  #trail[data-page=home] .waymark {display:flex;padding-top:clamp(65px,15svh,150px);font-size:.89rem}
+  #trail[data-page=home] h1 {font-size:clamp(1.62rem,7.2vw,2.15rem);margin:10px 0 12px}
+  #trail:not([data-place=book]) .mission {min-height:54px;padding-inline:9px;gap:10px;font-size:1rem}
+  #trail .mission svg {height:26px;width:26px}
+  #trail .mission-list {margin-top:8px}
+  #trail[data-page=home] .camp-cta {margin-top:10px;font-size:1rem}
+  #trail[data-page=home] .camp-shortcuts {gap:0 12px}
+  #trail[data-page=home] .camp-shortcuts button {padding-inline:0}
+  .simple-guide:not(:has(#trail[data-page=home])) #campScene {height:220px;background:linear-gradient(#051612b0,var(--ink) 98%),var(--vista) 12% 47% / cover no-repeat}
+  .simple-guide:has(#trail[data-page=home]) #campScene {height:clamp(230px,36svh,330px)}
+  #trail:not([data-place=book]) .camp-back {margin:0}
+  #trail .hunt-route {margin-bottom:10px}
+  #trail .drill-head img {width:46px;height:46px}
+  #trail .drill-head h1 {font-size:1.35rem}
+  #trail .drill {margin:4px 0 8px}
+  #trail .drill li {min-height:49px;padding-block:7px}
+  #trail .pass-mark {font-size:.94rem;padding:8px 10px}
+  #trail[data-page=monster] .trail-book {display:flex;flex-direction:column}
+  #trail .trail-illustration {width:100%;border:0;padding:12px 14px 0}
+  #trail .trail-illustration figure {display:flex;align-items:center;justify-content:center}
+  #trail[data-page=monster] .trail-notes {width:100%;padding:0 20px 18px}
+  #trail[data-page=monster] h1 {font-size:1.35rem}
+  #trail[data-page=monster] .camp-pack {margin:8px 0;font-size:.94rem}
+  #trail[data-page=monster] .camp-pack img {width:30px;height:30px}
+  #trail[data-page=monster] h2 {margin-top:12px;font-size:1.06rem;text-wrap:balance}
+  #trail .smith-class img {width:40px;height:40px}
+  #trail .camp-pack {gap:4px 12px}
+  #trail .camp-pack>div {gap:5px}
+  #trail .trail-item>div:first-child {flex-basis:66px}
+  #trail .trail-item img {width:64px;height:64px}
+  #trail .trail-item {margin:12px 0 8px}
+  #trail .smith-class {gap:8px;flex-wrap:wrap}
+  #trail:not([data-place=book]) .trail-secondary {margin-top:12px}
+  #viewMode button {line-height:1.35}
+}

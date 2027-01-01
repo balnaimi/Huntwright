@@ -674,6 +674,12 @@ export async function fittingRoom({
         style = "specialized";
         goal = "general";
       },
+      baseAttack: (n) => info[n].attack,
+      materialSource(n) {
+        const rows = db.routes[n] || [];
+        const route = rows.find((r) => r[2] === "target-reward") || rows[0];
+        return route ? named(route[0]) + " · " + term(route[1]) : "";
+      },
       goalFor(m, kind, stage, armor) {
         const rank = Math.floor(stage / 2);
         if (!m.full[rank])
@@ -697,6 +703,10 @@ export async function fittingRoom({
           swap,
           attack: armor ? info[gear].defense : info[gear].attack,
           outfit: x.gear.slice(2),
+          innate: Object.keys(info[gear].skills),
+          // Plan the highlighted item alone, never charge for the entire set here.
+          route: planner.costFor([gear], [[]], snapshot).steps,
+          held: !!snapshot?.gear.some((v) => v.n === gear),
         };
       },
     },

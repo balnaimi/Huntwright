@@ -1115,6 +1115,7 @@ export function createPlanner(db, illustrated) {
   }
   return {
     metrics,
+    costFor,
     build,
     make,
     options,
