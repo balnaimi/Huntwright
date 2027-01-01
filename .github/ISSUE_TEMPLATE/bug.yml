@@ -1,0 +1,20 @@
+name: Bug or incorrect game data
+description: Report a broken screen, an inaccurate build or a translation error.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Do not attach character exports, saves, account IDs or personal paths.
+  - type: input
+    id: version
+    attributes:
+      label: Huntwright version, system and language
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps and expected result
+      description: Include the monster, rank, mode and a public source if relevant.
+    validations:
+      required: true

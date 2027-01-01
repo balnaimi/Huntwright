@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+git diff --cached --check
+if git rev-parse --verify HEAD >/dev/null 2>&1; then set -- HEAD; else set --; fi
+python3 -B tools/version.py staged "$@"
+python3 -B tools/check.py --staged

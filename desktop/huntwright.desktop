@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Huntwright
+Comment=Plan equipment and builds for Monster Hunter Wilds
+Exec=huntwright
+Icon=huntwright
+Categories=Game;RolePlaying;
+Terminal=false
+StartupWMClass=huntwright

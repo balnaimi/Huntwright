@@ -1,0 +1,11 @@
+name: Suggest a feature
+description: Propose a weapon, build, workflow or accessibility improvement.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What would this help a hunter do?
+      description: Explain the use case with and without a journal. Do not upload private files.
+    validations:
+      required: true

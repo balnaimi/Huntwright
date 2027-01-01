@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Huntwright — Built by a Hunter, for Hunters.</title>
+    <meta
+      name="description"
+      content="A bilingual Monster Hunter Wilds field guide. Explore Great Sword builds, study targets and plan your next hunt."
+    />
+    <link rel="icon" href="icon.png" />
+    <link rel="stylesheet" href="home.css" />
+    <script type="module" src="home.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="logo"
+        ><img src="icon.png" width="46" height="46" alt="" />Huntwright</a
+      >
+      <nav>
+        <a id="language" hreflang="ar">AR</a
+        ><a href="https://github.com/balnaimi/Huntwright">GitHub ↗</a>
+      </nav>
+    </header>
+    <main>
+      <section>
+        <div class="kicker" data-text="category">
+          Monster Hunter Wilds · Field guide
+        </div>
+        <h1 data-text="motto">Built by a Hunter, for Hunters.</h1>
+        <p data-text="intro">
+          Choose a monster. See where to strike, which Great Swords to bring and
+          how to fit each jewel. Start without an account or save file.
+        </p>
+        <div class="actions">
+          <a class="primary" id="open" data-text="open">Open field guide</a
+          ><a
+            href="https://github.com/balnaimi/Huntwright/releases/latest"
+            data-text="get"
+            >Download for Windows &amp; Linux</a
+          >
+        </div>
+        <div class="stats">
+          <div>
+            <b id="count">—</b><span data-text="monsters">Monsters</span>
+          </div>
+          <div>
+            <b id="builds">—</b><span data-text="sets">Great Sword builds</span>
+          </div>
+          <div>
+            <b id="version">—</b
+            ><a
+              href="https://github.com/balnaimi/Huntwright/releases"
+              data-text="changes"
+              >Changelog ↗</a
+            >
+          </div>
+        </div>
+      </section>
+      <article>
+        <div class="label">
+          <span data-text="notes">Hunter’s notes</span
+          ><bdi id="number" dir="ltr"></bdi>
+        </div>
+        <div class="art">
+          <div></div>
+          <img id="ink" alt="" />
+        </div>
+        <div aria-live="polite">
+          <h2 id="name">Huntwright</h2>
+          <p id="loadState">Opening the field guide…</p>
+        </div>
+        <div class="foot">
+          <a id="focus" data-text="focus">View builds</a>
+          <div class="arrows">
+            <button id="prev" aria-label="Previous monster">‹</button
+            ><button id="next" aria-label="Next monster">›</button>
+          </div>
+        </div>
+      </article>
+    </main>
+    <footer>
+      <span data-text="credit"
+        >Unofficial fan guide · Monster Hunter Wilds © CAPCOM CO., LTD.</span
+      >
+      <nav>
+        <a
+          href="https://github.com/balnaimi/Huntwright/discussions"
+          data-text="community"
+          >Community ↗</a
+        ><a
+          href="https://github.com/balnaimi/Huntwright/issues/new/choose"
+          data-text="feedback"
+          >Report an issue ↗</a
+        >
+      </nav>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+"""Check the exact public Git file set, including the index before a commit."""
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+from version import ROOT, bump, read
+
+AR = 'web/locales/ar.json'
+ref = '' if '--staged' in sys.argv else None
+files = subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0')[:-1]
+for name in files:
+    if (ROOT / name).is_symlink() or re.search(
+        r'(^|/)(\.cache|\.env[^/]*|private|node_modules|build|dist|release|HunterJournal\.json|[^/]*Slot[^/]*\.json)(/|$)|\.(sav|key|token|pem|exe|AppImage|zip|bin)$', name, re.I
+    ):
+        sys.exit('Unexpected file: ' + name)
+    if name == 'web/icon.png':
+        continue
+    text = read(name, ref)
+    if re.search(r'github_pat_[a-zA-Z0-9_]{20,}|gh[pousr]_[a-zA-Z0-9]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|7656119[0-9]{10}|/(?:var/)?home/[^/\s]+/', text):
+        sys.exit('Potential private data: ' + name)
+    if name != AR and re.search(r'[\u0600-\u06ff\u0750-\u077f\u08a0-\u08ff\ufb50-\ufdff\ufe70-\ufeff]', text + name):
+        sys.exit('Use the Arabic language pack: ' + name)
+    if name.endswith('.json'):
+        json.loads(text)
+
+pack = json.loads(read(AR, ref))
+keys = set(pack['strings'])
+for name in ('web/data/guide.json', 'web/data/library.json', 'web/guide.js', 'desktop/main.cjs'):
+    used = set(re.findall(r'(?:@ar:|arabic\(")([\w-]+)', read(name, ref)))
+    if used - keys:
+        sys.exit(f'Missing keys in {name}: {used - keys}')
+for key in re.findall(r'data-text="(\w+)"', read('web/index.html', ref)):
+    if not pack['home'].get(key):
+        sys.exit('Missing homepage translation: ' + key)
+monsters = json.loads(read('web/data/guide.json', ref))['monsters']
+if len(set(m['slug'] for m in monsters)) != len(monsters) or not all(any(m['full']) for m in monsters):
+    sys.exit('Duplicate or empty monster entry')
+if [bump('1.2.3', mode) for mode in ('major', 'minor', 'patch')] != ['2.0.0','1.3.0','1.2.4']:
+    sys.exit('Semantic version regression')
+print(f'Checked {len(files)} files, {len(keys)} translations, {len(monsters)} monsters')

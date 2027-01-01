@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Discuss builds and tactics
+    url: https://github.com/balnaimi/Huntwright/discussions
+    about: Compare gear without sharing saves or personal exports.
+  - name: Report a security problem privately
+    url: https://github.com/balnaimi/Huntwright/security/advisories/new
+    about: Never post sensitive details in a public issue.

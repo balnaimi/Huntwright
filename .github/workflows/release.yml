@@ -1,0 +1,22 @@
+name: Draft release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Create a draft with the matching changelog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/check.py
+          tag="v$(python3 tools/version.py current)"
+          python3 tools/version.py notes > "$RUNNER_TEMP/notes.md"
+          gh release create "$tag" --draft --target "$GITHUB_SHA" --title "Huntwright $tag" --notes-file "$RUNNER_TEMP/notes.md"

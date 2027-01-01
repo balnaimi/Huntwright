@@ -1,0 +1,57 @@
+name: Field guide
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check version, translations and file boundaries
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          python3 tools/version.py check "$BASE"
+          python3 tools/check.py
+          python3 tools/build.py
+          python3 -B desktop/engine/test_engine.py
+          python3 -m compileall -q desktop/engine tools
+          node --check desktop/main.cjs
+          node --check desktop/preload.cjs
+      - name: Test English, Arabic and all builds in Chromium
+        run: |
+          python3 -m venv "$RUNNER_TEMP/tests"
+          source "$RUNNER_TEMP/tests/bin/activate"
+          python -m pip install playwright==1.66.1
+          python -m playwright install --with-deps chromium --only-shell
+          python tools/browser_test.py
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          path: dist
+  pages:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
