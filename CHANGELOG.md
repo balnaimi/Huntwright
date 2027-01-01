@@ -2,6 +2,10 @@
 
 One entry per release. Versions follow major.minor.patch.
 
+## [0.14.0] - 2027-01-01
+
+- Keep hunter imports in the desktop app only, load Camp on demand, compare weapon moves and upgrades visually, and resume the last coaching step.
+
 ## [0.13.0] - 2027-01-01
 
 - Guide hunters from five everyday needs to one next step in Camp. Add guided practice, starter comparisons, smithy recipes and in-camp targeting. Restore your place with Back and Forward.

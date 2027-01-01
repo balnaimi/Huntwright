@@ -1,8 +1,9 @@
 import { loadGuide } from "./resources.js";
 import { fittingRoom } from "./fitting.js";
 import { startTrail } from "./trail.js";
-const { guide, library, release, arabic, forgeLocale, engineLocale, trailLocale } = await loadGuide();
+const { guide, library, release, arabic, forgeLocale, engineLocale, trailLocale, equipment } = await loadGuide();
 const initialHash = location.hash;
+const campState = history.state;
 let simpleGuide;
 document.getElementById("loadState").remove();
 const {
@@ -199,21 +200,7 @@ function syncGuide() {
   updateLanguageLinks();
 }
 const plates = library.plates;
-let inventoryRequest;
-function inventoryArtwork() {
-  inventoryRequest ??= fetch("./data/inventory-art.json").then(async (response) => {
-    if (!response.ok) throw Error("Inventory artwork not available");
-    const {art, images} = await response.json();
-    if (!images.every((src) => /^data:image\/webp;base64,[A-Za-z0-9+/=]+$/.test(src)) ||
-        !Object.values(art).every((i) => Number.isInteger(i) && i >= 0 && i < images.length))
-      throw Error("Invalid inventory artwork");
-    return {art, images};
-  }).catch((error) => {
-    inventoryRequest = undefined;
-    throw error;
-  });
-  return inventoryRequest;
-}
+const inventoryArtwork = () => equipment.inventoryArt;
 // Localized transcriptions of the supplied Arabic journal plates. The numbers belong to parts, not damage.
 const anatomy = {
   tongue: [arabic("label_5c2f97d33d"), "Tongue"],
@@ -1424,8 +1411,10 @@ function show(m, k = prefer) {
     };
 }
 const rosterDelta = library.rosterDelta;
-// Camp: a single browser-local journal shared by both language editions.
-const camp = (() => {
+// Browsing never requires a profile. The public bundle omits the journal implementation.
+const camp =
+  // BEGIN DESKTOP JOURNAL
+  desktop ? (() => {
   const tr = L,
     entries = Object.entries,
     keys = Object.keys,
@@ -4385,7 +4374,9 @@ const camp = (() => {
     page(k, v);
   }
   return { init, personal, decorate, paint, permit, badge, probe, refresh: () => activate(fitting.current()) };
-})();
+})() :
+  // END DESKTOP JOURNAL
+  { init() {}, paint() {}, decorate() {}, badge() {}, permit: () => true, personal: () => "" };
 
 const norm = (s) =>
   s
@@ -4472,7 +4463,7 @@ $("#print").onclick = () => print();
 $("#closeGear").textContent = L(arabic("close_ca90c297b0"), "Close");
 q.oninput = catalog;
 const fitting = await fittingRoom({
-  guide, locale: forgeLocale, names: engineLocale, inventory: inventoryArtwork,
+  guide, locale: forgeLocale, names: engineLocale, equipment,
   card, esc, b, img, ext, number: tokenNumber, ar, gameAr: () => gameAr,
   params, guest: guestView, change() {
     if (fitting.current()) camp.refresh();
@@ -4510,7 +4501,7 @@ window.addEventListener("hashchange", () => {
 installFolio();
 languageControls();
 simpleGuide = startTrail({
-  ar, locale: trailLocale, guest: guestView, params, hash: initialHash,
+  ar, locale: trailLocale, guest: guestView, params, hash: initialHash, campState,
   monsters, fitting, titleOf, esc, b, active: () => selected,
   changeLanguage: langLink.textContent,
   hasDiagram: (m) => !!plates[m.slug],

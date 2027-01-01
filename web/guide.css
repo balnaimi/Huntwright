@@ -5568,3 +5568,40 @@ body .cInvite .cGuideHelp {
   #trail:not([data-place=book]) .trail-secondary {margin-top:12px}
   #viewMode button {line-height:1.35}
 }
+
+/* The same three frames connect a weapon choice to its practice controls. */
+#trail .moves {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;margin:10px 0;gap:10px}
+#trail .moves>div {position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 1px;text-align:center;color:var(--glint)}
+#trail .moves>div+div:before {content:"";width:7px;height:7px;position:absolute;inset-inline-start:-9px;top:24px;border-inline-end:1px solid var(--metal);border-block-start:1px solid var(--metal);transform:rotate(45deg)}
+[dir=rtl] #trail .moves>div+div:before {transform:rotate(-45deg)}
+#trail .moves>div[aria-current] {background:#47665369;box-shadow:inset 0 -2px var(--glint)}
+#trail .moves svg {width:68px;max-width:100%;height:44px}
+#trail .moves small {font-size:.88rem;line-height:1.4;text-wrap:balance}
+#trail .duel {border-block-end:1px solid var(--rule);margin-bottom:12px;background:#0616138a}
+#trail .duel .demo-film {margin:0 10px;padding:6px 0;min-height:44px;font-size:.88rem}
+#trail .duel .demo-film i {width:27px;height:27px;font-size:12px}
+#trail .duel .moves {margin:2px 8px 6px}
+#trail .duel button small {font-size:.88rem}
+#trail .attack-scale {display:grid;gap:8px;padding-block:12px}
+#trail .power-row {display:grid;grid-template-columns:62px minmax(0,1fr) auto;align-items:center;gap:10px}
+#trail .power-row img {width:60px;height:60px;object-fit:contain;background:#142521;border:1px solid var(--rule)}
+#trail .power-track {height:6px;margin-top:5px;background:#ffffff24}
+#trail .power-track i {display:block;height:100%;background:var(--metal)}
+#trail .power-row:first-of-type .power-track i {background:var(--glint)}
+#trail .power-row:last-child strong {color:var(--metal)}
+#trail .power-row>div:first-child {text-align:center;overflow-wrap:anywhere}
+#trail .power-row a {font-size:.76rem;color:var(--metal)}
+#trail .power-row:first-of-type>div:nth-child(2) {font-weight:700}
+.camp-loading {position:fixed;inset:auto 0 0;z-index:100;background:#102720;color:#fbe6b9;border-top:1px solid #b9a077;text-align:center;padding:18px}
+.camp-loading button {min-height:44px;color:inherit;background:none;border:1px solid currentColor;padding-inline:15px}
+@media(max-width:720px){
+  #trail:not([data-page=home]) .waymark {display:flex;padding-top:22px;max-width:none;font-size:.88rem;gap:7px}
+  #trail:not([data-page=home]) .waymark svg {width:28px;height:28px}
+  #trail:not([data-page=home]) .waymark div {padding-block:3px}
+  .simple-guide:not(:has(#trail[data-page=home])) #campScene {background:linear-gradient(#05161222,var(--ink) 95%),var(--vista) 12% 51% / cover no-repeat}
+  #trail .moves svg {height:36px;width:56px}
+  #trail .moves small {font-size:.81rem}
+  #trail .camp-quiz:has(.duel) {margin-top:10px}
+  #trail .duel .demo-film {gap:6px}
+  #trail .duel button {font-size:.96rem}
+}

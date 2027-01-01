@@ -46,6 +46,34 @@ with sync_playwright() as p:
         assert not page.locator('#card').is_visible()
         assert page.locator('[data-help=finder]').is_visible()
         assert not page.locator('#trail img').count()
+        assert not page.evaluate("performance.getEntriesByType('resource').some(r=>r.name.includes('/data/'))")
+        page.click('.mission[data-help=finder]')
+        for step in ('close', 'power'):
+            page.click('[data-answer=' + step + ']')
+        assert page.locator('.duel .moves svg').count() == 6
+        assert page.locator('.duel .demo-film').count() == 2
+        page.click('[data-answer=great-sword]')
+        page.click('[data-help=accept]')
+        page.click('[data-rehearse]')
+        assert page.locator('.moves > [aria-current=step]').count() == 1
+        assert not page.evaluate("performance.getEntriesByType('resource').some(r=>r.name.includes('/data/'))")
+        page.click('[data-help=trained]')
+        page.wait_for_selector('#trailStage')
+        assert page.locator('.attack-scale img').count() == 2
+        page.go_back()
+        page.wait_for_selector('.drill li[aria-current=step]')
+        page.click('.trail-back')
+        page.click('[data-help=slow]')
+        page.click('#trailGoal summary')
+        page.select_option('#trailGoal [data-trail-weapon]', 'hammer')
+        page.click('.trail-back')
+        page.reload()
+        page.click('.camp-cta[data-help=slow]')
+        page.wait_for_selector('#trailGoal[open]')
+        assert page.locator('#trailGoal select').first.input_value() == 'hammer'
+        page.evaluate('localStorage.clear()')
+        page.goto(base + 'guide.html?ui=' + lang)
+        page.wait_for_selector('#trail h1')
         for path in ('finder', 'hurt', 'slow', 'monster', 'gear'):
             assert page.locator(f'.mission[data-help={path}]').is_visible()
         page.click('.mission[data-help=gear]')
@@ -147,6 +175,7 @@ with sync_playwright() as p:
         page.locator('#focus').click()
         page.wait_for_selector('#card .name')
         assert '#ajarakan' in page.url and page.locator('html').get_attribute('dir') == direction
+        assert not page.locator('#campBar,#campDialog,input[type=file],[data-goal] [value=owned]').count()
         page.locator('#card .plate .etch').wait_for()
         assert page.locator('#card .plate [data-weak="true"]').count() > 0
         page.locator('#card .plate [data-weak="true"]').first.click()
@@ -216,7 +245,7 @@ with sync_playwright() as p:
         page.locator('[data-rank="1"]').click()
         page.locator('[data-mode="1"]').click()
         page.locator('.advanced > summary').click()
-        assert page.locator('[data-goal] [value="owned"]').is_disabled()
+        assert not page.locator('[data-goal] [value="owned"]').count()
         for goal in ['counter','survival','damage','budget']:
             page.locator('[data-goal]').select_option(goal)
             assert 'goal=' + goal in page.url

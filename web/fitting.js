@@ -4,7 +4,7 @@ export async function fittingRoom({
   guide,
   locale,
   names,
-  inventory,
+  equipment,
   card,
   esc,
   b,
@@ -17,16 +17,7 @@ export async function fittingRoom({
   guest,
   change,
 }) {
-  const load = async (path) => {
-    const response = await fetch("./data/" + path + ".json");
-    if (!response.ok) throw Error("Equipment data: " + path);
-    return response.json();
-  };
-  const [db, art, inventoryArt] = await Promise.all([
-    load("forge"),
-    load("forge-art"),
-    inventory(),
-  ]);
+  const { db, art, inventoryArt } = equipment;
   const { info, profiles, weapons, skills } = db;
   const t = (key, en) => (ar ? locale[key] : en);
   function label(n) {
@@ -188,7 +179,7 @@ export async function fittingRoom({
       <p class="strategy-hint" role="status">${caption}</p>
       <div class="armory ${solo() ? "one-hand" : ""}">${handSelect(pair[0], 0, lead)}${solo() ? "" : handSelect(pair[1], 1) + `<button type="button" class="guideBtn" data-switch aria-label="${t("swap", "Swap weapons")}" ${pair[0] === pair[1] ? "disabled" : ""}>⇄</button>`}</div>
       <details class="advanced"><summary>${t("advanced", "Advanced options")} <small>${simple ? "" : styleNames[style]}</small></summary>
-        <label class="goal-select">${t("objective", "Build goal")}<select data-goal>${goals.map((k) => `<option value="${k}" ${k === goal ? "selected" : ""} ${k === "owned" && !snapshot ? "disabled" : ""}>${goalNames[k]}${k === "owned" && !snapshot ? " · " + t("requiresBook", "Journal required") : ""}</option>`).join("")}</select></label>
+        <label class="goal-select">${t("objective", "Build goal")}<select data-goal>${goals.filter(k => k !== "owned" || window.journalHost).map((k) => `<option value="${k}" ${k === goal ? "selected" : ""} ${k === "owned" && !snapshot ? "disabled" : ""}>${goalNames[k]}${k === "owned" && !snapshot ? " · " + t("requiresBook", "Journal required") : ""}</option>`).join("")}</select></label>
         <div class="strategies" role="group" aria-label="${t("style", "Build style")}">${styles.map((k) => `<button type="button" data-style="${k}" aria-pressed="${style === k}">${styleNames[k]}</button>`).join("")}</div>
         <p class="strategy-hint">${styleHints[style]}${solo() && m.elements.includes(">") ? " " + t("phase", "For phase changes, use Primary Focus and Monster counter.") : ""}</p>
         ${goal === "owned" ? `<p>${t("ownedShare", "Inventory stays private. Shared links open All-round, not your owned set.")}</p>` : ""}

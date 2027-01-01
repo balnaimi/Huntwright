@@ -22,13 +22,13 @@ Switch to **Hunter’s Journal** for the full field guide. The view switch remem
 
 **All-round** is the default. Pick your rank and start with one weapon and five armor pieces. Keep the same kit and checklist across monsters at that rank and stage, whether you hunt solo or with a random party. All-round ranks combat skills, weapon compatibility and defense without charging a penalty for cost, upgrade steps or rare ingredients. Starting gear uses rarity 1 in Low Rank and rarity 5 in High Rank. Upgrade when ready to target later gear in the rank, including a charm. These are rank goals, not a claim that every recipe is unlocked on your first hunt. The planner uses illustrated, non-random equipment with complete supported recipes and retains its exclusions for limited and special rewards.
 
-Open **Temporary alternative and trade-offs** below a target piece. A spare from your journal has priority; otherwise look for an earlier upgrade or a substitute. Compare one swap at a time, including skill losses and jewels that no longer fit. Swaps do not change the target or the shopping list. Decorations are optional here: tick them separately without holding up the readiness counter. Upgrade your armor in game before tougher fights.
+Open **Temporary alternative and trade-offs** below a target piece. In the desktop app a spare from your journal has priority; otherwise look for an earlier upgrade or a substitute. Compare one swap at a time, including skill losses and jewels that no longer fit. Swaps do not change the target or the shopping list. Decorations are optional here: tick them separately without holding up the readiness counter. Upgrade your armor in game before tougher fights.
 
 ## Advanced options
 
 - **Damage** favors attack, affinity and offensive skills. **Survival** values armor defense, stun protection and recovery. These are priorities, not guaranteed outcomes.
 - **Monster counter** also weighs target weaknesses and useful resistances. **Easy craft** penalizes expensive upgrade paths and skips charms and jewels.
-- **Owned only** uses supported pieces and jewel counts from your local journal. If a full set is unavailable, the guide explicitly falls back to All-round. Shared links never include inventory and open All-round instead.
+- **Owned only** (desktop only) uses supported pieces and jewel counts from your local journal. If a full set is unavailable, the guide explicitly falls back to All-round. Shared links never include inventory and open All-round instead.
 - **Classic guide** keeps the previous builds, including the original dual Great Sword sets. Older pair links still open these recommendations.
 
 Compare a goal with All-round to see which armor carries over, skill changes, base defense and cost. The planner searches a shortlist of full sets, checking set thresholds, skill caps and compatible sockets. It is not an exhaustive search or a damage simulator.
@@ -54,7 +54,7 @@ The planner ranks illustrated, craftable weapons by raw attack, affinity, target
 
 ## Optional journal
 
-The desktop companion accepts supported **plain JSON exports** (including `data001Slot.json` and `HunterJournal.json`) and compatible legacy journal HTML. It does not read encrypted saves or edit game progress. Import only trusted files. The browser guide is usable by itself and does not convert slot JSON.
+The desktop companion accepts supported **plain JSON exports** (including `data001Slot.json` and `HunterJournal.json`) and compatible legacy journal HTML. It does not read encrypted saves or edit game progress. Import only trusted files. Player imports and saved inventory are desktop-only. The website never opens player files or restores browser journals.
 
 A profile enables inventory comparisons and crafting plans. Share a build link, **not** a journal or a character export. Preferences and journal data can persist locally. Use a separate operating-system profile on shared computers. An optional in-game exporter is separate from ordinary browsing and manual imports.
 
