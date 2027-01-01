@@ -55,10 +55,22 @@ with sync_playwright() as p:
         assert 'route=close.power.great-sword' in page.url
         page.click('[data-help=swap]')
         page.click('[data-help=accept]')
-        page.click('[data-help=train]')
-        assert page.locator('#trail details').count() == 2
+        assert page.locator('#trail[data-place=yard] .drill li').count() == 3
+        assert page.locator('.demo-film').get_attribute('href') == 'https://www.youtube.com/watch?v=1SVhAsgES1k'
+        for idx, key in enumerate(['RT', 'R2', 'R']):
+            page.locator(f'[data-pad="{idx}"]').click()
+            assert page.locator('#bindings kbd').first.inner_text() == key
+        page.click('[data-help=trained]')
+        page.wait_for_selector('#trail[data-place=smithy] [data-equipped=hammer]')
+        page.click('.smith-outfit summary')
+        assert page.locator('.smith-outfit img').count() >= 5
+        page.locator('.smith-outfit img').evaluate_all('els=>Promise.all(els.map(i=>i.decode()))')
+        page.click('[data-help=depart]')
+        page.wait_for_selector('#trail[data-place=book] #trailMonster')
+        page.click('[data-help=debrief]')
         page.click('.trail-back')
-        assert page.locator('#trail .trail-choices button').count() == 4
+        assert page.locator('#trail .camp-cta').get_attribute('data-help') == 'grow'
+        assert page.locator('#trail .trail-choices button').count() == 3
         assert page.locator('[data-level=simple]').get_attribute('aria-pressed') == 'true'
         for issue in ['start', 'slow', 'hurt', 'fine']:
             page.click('[data-help=grow]')
@@ -269,7 +281,7 @@ with sync_playwright() as p:
         page.click('[data-sample=bow]')
         page.click('[data-help=accept]')
         page.click('[data-help=gear]')
-        assert page.locator('[data-trail-weapon]').input_value() == 'bow'
+        assert page.locator('.smith-class').get_attribute('data-equipped') == 'bow'
         page.select_option('#trailStage', '3')
         page.click('#trailLanguage')
         page.wait_for_selector(f'html:not([lang={lang}]) #trailExample img')

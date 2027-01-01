@@ -387,6 +387,8 @@ async function start() {
       ["forge.js", "text/javascript"],
       ["fitting.js", "text/javascript"],
       ["camp.webp", "image/webp"],
+      ["yard.webp", "image/webp"],
+      ["smithy.webp", "image/webp"],
       ["trail.js", "text/javascript"],
       ["resources.js", "text/javascript"],
       ["guide.css", "text/css"],
@@ -441,9 +443,10 @@ async function start() {
         !u.password &&
         !u.port &&
         !test &&
+        ((u.hostname === "www.youtube.com" && u.pathname === "/watch" && /^\?v=[A-Za-z0-9_-]{11}$/.test(u.search)) ||
         /(^|\.)(github\.com|monsterhunterwiki\.org|kiranico\.(com|net)|capcom\.com|mhdb\.io|game8\.co|gamerguides\.com|monsterhunter\.com|fextralife\.com|gamesradar\.com|gamerant\.com|hunterscodex\.com|mhwildsbuilds\.wiki|static0\.fextralifeimages\.com)$/i.test(
           u.hostname,
-        )
+        ))
       )
         shell.openExternal(u.href);
     } catch {}

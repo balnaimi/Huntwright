@@ -696,6 +696,7 @@ export async function fittingRoom({
           gear,
           swap,
           attack: armor ? info[gear].defense : info[gear].attack,
+          outfit: x.gear.slice(2),
         };
       },
     },

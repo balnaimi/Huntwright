@@ -5391,3 +5391,100 @@ body .cInvite .cGuideHelp {
 }
 @keyframes unfold-note {from {opacity:.45;transform:translateY(6px) rotate(.35deg)}to {opacity:1;transform:none}}
 @keyframes fire-glow {from{opacity:.12}to{opacity:.91}}
+
+/* The locations frame one continuous route. Reserve paper for the field book. */
+.simple-guide {--vista:url('camp.webp');--metal:#efd198;--light:#fff6db;--ink:#081b19;--glint:#9fe6cc;--rule:#debb795e;--falloff:linear-gradient(90deg,#03141015 10%,transparent 30%,#06191477 48%,#061916ee 66%,#061715fa)}
+.simple-guide:has(#trail[data-place=yard]) {--vista:url('yard.webp');--glint:#a5e8ed}
+.simple-guide:has(#trail[data-place=smithy]) {--vista:url('smithy.webp');--glint:#ffd299;--ink:#20150e;--falloff:linear-gradient(90deg,transparent 30%,#24171177 48%,#1b110dee 66%,#16100dfc)}
+.simple-guide #campScene,.simple-guide:has(#trail[data-page=home]) #campScene {background:var(--falloff),linear-gradient(#03100f8c,transparent 24%,transparent 63%,#030d0ad9),var(--vista) 24% 50% / cover no-repeat,var(--ink);height:100%}
+.simple-guide:has(#trail[data-place=yard]) #campScene:after {display:none}
+#trail .waymark {position:fixed;bottom:6vh;inset-inline-start:5vw;display:flex;align-items:center;gap:16px;color:var(--metal);font:700 clamp(1rem,1.65vw,1.55rem)/1.25 Georgia,serif;max-width:39vw;filter:drop-shadow(0 2px 4px #000);text-shadow:0 1px 5px #000;pointer-events:none}
+#trail .waymark div {padding-block:7px;border-block:1px solid #e9c1788c}
+#trail .waymark svg {flex:none}
+#trail:not([data-place=book]) {max-width:min(1540px,98%);margin:0 auto;padding:6px 4% 26px;min-height:calc(100svh - 82px);color:var(--light);color-scheme:dark}
+#trail:not([data-place=book]) :is(.trail-book,.trail-footer) {width:min(555px,49%)}
+#trail:not([data-place=book]) .trail-book {background:none;box-shadow:none;border:none;outline:none}
+#trail:not([data-place=book]) .trail-notes {padding:12px 0;color:var(--light);text-shadow:0 1px 4px #05100c}
+#trail:not([data-place=book]) :is(h1,h2,.camp-current h1) {color:var(--light);text-wrap:balance}
+#trail:not([data-place=book]) p {color:#f1e9d7;line-height:1.55;margin-bottom:12px}
+#trail:not([data-place=book]) :is(small,.trail-badge,.camp-progress,.trail-item a,.camp-display a) {color:var(--metal)}
+#trail:not([data-place=book]) :is(button,summary,.trail-link) {color:var(--glint);text-shadow:0 1px 3px #000}
+#trail:not([data-place=book]) :is(button,a,summary,select):focus-visible {outline:3px solid #fff2ae;outline-offset:1px}
+#trail:not([data-place=book]) :is(.camp-progress i,.trail-badge:after) {background:var(--rule);border-color:var(--rule)}
+#trail:not([data-place=book]) .camp-progress i.lit {background:var(--metal);box-shadow:0 0 6px #f5ac345c}
+#trail:not([data-place=book]) :is(.camp-alt,.camp-rack button,.camp-shortcuts,.trail-choices,.trail-choices button,details,.caution,.camp-known) {border-color:var(--rule)}
+#trail:not([data-place=book]) :is(.camp-alt,.camp-known,.trail-choices button,.camp-rack button) {background:linear-gradient(90deg,#0b1919a8,#364b3a55);color:var(--light);padding-inline:14px}
+#trail:not([data-place=book]) .camp-rack button {padding-inline:6px}
+#trail:not([data-place=book]) :is(.camp-alt,.camp-known,.trail-choices button,.camp-rack button):is(:hover,:focus-visible,[aria-pressed=true]) {background:#395445;box-shadow:inset 0 -2px var(--metal)}
+#trail:not([data-place=book]) .trail-secondary {color:#17251f;text-shadow:none;background:linear-gradient(108deg,#ffe8a9,#dba95f);font-weight:750;box-shadow:inset 0 0 0 3px #e6b86c,inset 0 0 0 4px #35241187,0 3px 10px #0002;clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px)}
+#trail:not([data-place=book]) .trail-secondary:is(:hover,:focus-visible) {filter:brightness(1.14);box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 6px #193629}
+#trail:not([data-place=book]) :is(.camp-thumb,.trail-item img) {border-color:#c7a56e8c;border-radius:3px;box-shadow:0 2px 9px #0715136e}
+#trail:not([data-place=book]) select {color:var(--light);border-color:var(--rule);background:#171e19;min-height:45px;border-radius:0}
+#trail:not([data-place=book]) .trail-footer {margin-top:5px;justify-content:flex-start}
+#trail:not([data-place=book]) .trail-footer a {background:none;color:#ecdec3;font-size:.84rem;padding-inline:0}
+#trail:not([data-place=book]) .camp-back {margin-bottom:6px}
+#trail[data-page=home] h1 {font-size:clamp(2.35rem,4.7vw,4.45rem);line-height:1.17}
+#trail[data-page=home] .trail-badge {font-size:1.02rem}
+#trail[data-page=home] .camp-current h1 {font-size:clamp(1.5rem,2.7vw,2.6rem)}
+#trail[data-page=home] p {max-width:42ch;font-size:1.16rem;margin-block:20px 32px}
+#trail .demo-film {color:var(--light);border-block:1px solid var(--rule);display:flex;align-items:center;gap:12px;text-decoration:none;padding:10px 0;margin-top:16px}
+#trail .demo-film i {display:grid;place-items:center;width:35px;height:35px;flex:none;border-radius:50%;border:1px solid var(--metal);color:var(--metal);font:16px/1 system-ui}
+#trail .demo-film:hover i {background:var(--metal);color:var(--ink)}
+#trail .demo-film small {margin-inline-start:auto}
+#trail .demo-film+.caution {border-top:none;margin-top:4px}
+#trail .hunt-route {display:flex;align-items:stretch;margin-bottom:15px;gap:4px}
+#trail .hunt-route button {flex:1;justify-content:center;gap:7px;padding:6px 3px;font-size:.92rem;line-height:1.35;text-align:center;border-block:1px solid var(--rule,#99752f);border-radius:0}
+#trail .hunt-route i {border:1px solid;border-radius:50%;font:700 .81rem/1 Georgia,serif;width:21px;height:21px;display:grid;place-items:center;flex:none}
+#trail .hunt-route button[aria-current],#trail .hunt-route button:hover {box-shadow:inset 0 -2px;background:#bb995036}
+#trail:not([data-place=book]) .hunt-route button[aria-current] {color:var(--metal)}
+#trail .drill-head,#trail .smith-class {display:flex;align-items:center;gap:14px;margin:8px 0 12px;font-size:1.1rem;font-weight:bold}
+#trail .drill-head h1 {margin:0;font-size:clamp(1.55rem,2.35vw,2.2rem)}
+#trail .smith-class .trail-link {margin-inline-start:auto}
+#trail .smith-class img {width:48px;height:48px}
+#trail .gamepad {display:flex;gap:4px;border-block:1px solid var(--rule);margin:10px 0}
+#trail .gamepad button {flex:1;justify-content:center;min-height:42px;border-radius:0;font-size:.95rem}
+#trail[data-page=train] .gamepad button[aria-pressed=true] {background:var(--glint);color:var(--ink);text-shadow:none}
+#trail .drill {list-style:none;counter-reset:turn;padding:0;margin:8px 0 14px}
+#trail .drill li {counter-increment:turn;display:grid;grid-template-columns:18px minmax(94px,25%) 1fr;align-items:center;gap:9px;border-bottom:1px solid #d3bc833b;padding-block:10px;min-height:55px;line-height:1.4}
+#trail .drill li:before {content:counter(turn);font:italic 1.2rem Georgia,serif;color:var(--metal)}
+#trail .sequence {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;text-align:center}
+#trail .sequence small {font-size:.82rem}
+#trail kbd {display:grid;place-items:center;min-width:31px;min-height:30px;padding:4px 7px;background:#fff4d7;color:#092423;border-radius:5px;border:none;box-shadow:0 3px #938467;font:700 .93rem/1.2 system-ui;text-shadow:none}
+#trail kbd:not([data-form='2']):is([data-key=hit],[data-key=alt],[data-key=dodge]) {border-radius:50%;font-size:1.05rem;aspect-ratio:1;padding:2px}
+#trail .pass-mark {border-inline-start:3px solid var(--glint);background:#52836c40;padding:11px 14px;line-height:1.55}
+#trail .pass-mark strong {color:var(--glint)}
+#trail[data-page=monster] .hunt-route {--rule:#82572b65}
+#trail[data-page=monster] .trail-notes {padding-block:18px}
+#trail .camp-display a {font-size:.84rem}
+@media(max-width:960px){
+  #trail:not([data-place=book]) :is(.trail-book,.trail-footer) {width:55%}
+  .simple-guide #campScene {background-position:center,center,31% center}
+  #trail .waymark {inset-inline-start:3vw;max-width:35vw}
+}
+@media(max-width:720px){
+  .simple-guide #campScene,.simple-guide:has(#trail[data-page=home]) #campScene {position:absolute;height:clamp(270px,74vw,370px);background:linear-gradient(#0816129c,transparent 34%,transparent 47%,var(--ink) 99%),var(--vista) 10% 43% / auto 118% no-repeat,var(--ink)}
+  .simple-guide {background:var(--ink)}
+  #trail:not([data-place=book]),#trail[data-page=home]:not([data-place=book]) {margin:0 auto;padding:0 5% 24px;min-height:auto;display:block}
+  #trail:not([data-place=book]) :is(.trail-book,.trail-footer) {width:100%}
+  #trail .waymark {position:relative;bottom:auto;inset-inline-start:auto;max-width:100%;padding-top:clamp(83px,27vw,152px);font-size:1rem;gap:10px}
+  #trail .waymark svg {height:36px;width:36px}
+  #trail[data-page=home] .waymark {padding-top:clamp(134px,42vw,224px)}
+  #trail[data-page=home] .trail-badge {display:none}
+  #trail[data-page=home] h1 {font-size:clamp(1.95rem,8.4vw,2.8rem);margin-block:12px;line-height:1.22}
+  #trail[data-page=home] p {font-size:1.04rem;margin:10px 0 24px}
+  #trail:not([data-place=book]) .trail-notes {padding:0 0 10px;text-shadow:0 1px 3px #000}
+  #trail:not([data-place=book]) .camp-back {margin:4px 0}
+  #trail .drill li {grid-template-columns:14px 24% 1fr;gap:7px;font-size:.97rem}
+  #trail .hunt-route button {flex-direction:column;font-size:.83rem;gap:4px;min-height:54px}
+  #trail .demo-film {gap:7px}
+  #trail .demo-film small {font-size:.78rem}
+  #trail .drill-head img {width:56px;height:56px}
+  #trail .gamepad button {font-size:.86rem}
+  #trail:not([data-place=book]) .camp-rack button {padding-inline:3px}
+  #trail .sequence kbd {font-size:.83rem}
+  #trail .trail-back,#trail .camp-back button {font-size:.9rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ #trail:not([data-place=book]) .trail-book {animation:enter-stage .25s ease-out}
+ @keyframes enter-stage {from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}
+}

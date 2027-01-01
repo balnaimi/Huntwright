@@ -79,7 +79,7 @@ the following terms:
 
 # Review new public payload names here rather than copying an unchecked tree.
 FILES = set('''package.json guide.html icon.png main.cjs preload.cjs resources.js release.json
-    forge.js fitting.js trail.js camp.webp data/forge-art.json data/forge.json
+    forge.js fitting.js trail.js camp.webp yard.webp smithy.webp data/forge-art.json data/forge.json
     guide.js guide.css data/guide.json data/library.json data/inventory-art.json locales/ar.json HunterJournal.lua NOTICE.md
     engine/engine.py engine/importer.py engine/planner.py engine/plain_wilds.py engine/resources.py
     engine/data/builds.json engine/data/catalog.json engine/data/lookup.json engine/data/research.json'''.split())
@@ -107,9 +107,9 @@ def snapshot(dest):
         if name == 'icon.png':
             if not data.startswith(b'\x89PNG\r\n\x1a\n'):
                 raise ValueError('Invalid icon.png')
-        elif name == 'camp.webp':
+        elif name in {'camp.webp', 'yard.webp', 'smithy.webp'}:
             if not data.startswith(b'RIFF') or data[8:12] != b'WEBP':
-                raise ValueError('Invalid camp.webp')
+                raise ValueError(f'Invalid WebP: {name}')
         elif b'\0' in data or (name != 'locales/ar.json' and re.search(r'[\u0600-\u06ff]', data.decode('utf-8'))):
             raise ValueError(f'Unexpected payload text in {name}')
         target = dest / name

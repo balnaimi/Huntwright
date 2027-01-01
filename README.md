@@ -8,7 +8,13 @@ An unofficial, non-commercial field guide for Monster Hunter Wilds. Pick one of 
 
 ## Your first hunt
 
-Open [Camp](https://balnaimi.github.io/Huntwright/guide.html?display=simple). Answer three questions about how you like to fight, or pick a weapon you already enjoy. Compare two pictured weapons and try the practice move before you choose. Once you pick a class, Camp gives you a lesson, one All-round gear target for your stage, monster advice and help deciding when to upgrade. If hunts are going well, keep your gear.
+Open [Camp](https://balnaimi.github.io/Huntwright/guide.html?display=simple). Answer three questions or pick a weapon you already enjoy. Watch the official weapon overview on YouTube if you like. Video links open externally; no player is embedded and the desktop lessons work offline.
+
+1. **Training Area:** choose Xbox, PlayStation or mouse. Try three actions with your weapon drawn and check the visible result. Follow in-game prompts for remapped controls.
+2. **Smithy:** choose a story milestone rather than a rank. Keep your gear if hunts feel comfortable. The weapon and optional armor come from the same All-round set as the Journal. Milestones suggest targets, not guaranteed unlocks.
+3. **Hunt:** pick a monster for a supply and target, open the annotated Journal, or review how the hunt went. Camp remembers your next step per weapon on this device. No save is required.
+
+References: [Capcom weapon guide](https://www.monsterhunter.com/wilds/en-us/hunting/weapon/), [default inputs](https://primagames.com/tips/monster-hunter-wilds-complete-controls-pc-controller), [training](https://www.playstation.com/ar-sa/games/monster-hunter-wilds/monster-hunter-wilds-starters-guide/), [rank progression](https://www.polygon.com/monster-hunter-wilds-guide/528902/high-rank-how-to-unlock-hr-soft-caps/).
 
 Switch to **Hunter’s Journal** for the full field guide. The view switch remembers your choice on this device. A direct monster or build link opens the full journal without changing that preference. Guest preferences stay separate.
 

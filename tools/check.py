@@ -16,7 +16,7 @@ for name in files:
         r'(^|/)(\.cache|\.env[^/]*|private|node_modules|build|dist|release|HunterJournal\.json|[^/]*Slot[^/]*\.json)(/|$)|\.(sav|key|token|pem|exe|AppImage|zip|bin)$', name, re.I
     ):
         sys.exit('Unexpected file: ' + name)
-    if name in {'web/icon.png', 'web/camp.webp'}:
+    if name in {'web/icon.png', 'web/camp.webp', 'web/yard.webp', 'web/smithy.webp'}:
         continue
     text = read(name, ref)
     if re.search(r'github_pat_[a-zA-Z0-9_]{20,}|gh[pousr]_[a-zA-Z0-9]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|7656119[0-9]{10}|/(?:var/)?home/[^/\s]+/', text):
@@ -33,6 +33,8 @@ translations = pack['forge']
 trail = pack['trail']
 if set(trail['lessons']) != set(profiles) or any(len(v) != 4 or not all(v) for v in trail['lessons'].values()):
     sys.exit('Incomplete Camp lessons')
+if set(trail['drills']) != set(profiles) or any(len(v) != 4 or not all(v) for v in trail['drills'].values()):
+    sys.exit('Incomplete training controls')
 if not set(profiles) <= set(trail) or not all(trail.values()):
     sys.exit('Incomplete beginner guidance')
 for key in re.findall(r'\bt\.(\w+)', read('web/trail.js', ref)):

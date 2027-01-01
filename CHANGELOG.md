@@ -2,6 +2,13 @@
 
 One entry per release. Versions follow major.minor.patch.
 
+## [0.12.0] - 2027-01-01
+
+- Take a guided route through Camp, the Training Area, the Smithy and an illustrated hunt. Resume the next step separately for each weapon.
+- Preview all 14 weapons through official videos. Try a three-step drill with Xbox, PlayStation or mouse prompts and a visible success cue. Videos open externally; practice needs no connection on desktop.
+- Pick a familiar story milestone instead of a rank. See one weapon, expand its matching armor only if needed, and review what to change after the hunt.
+- Preserve existing Journal artwork, build scoring, guest isolation and direct links in English and Arabic.
+
 ## [0.11.0] - 2027-01-01
 
 - Start in Camp with three short questions or pick a familiar weapon directly. No account or import required.
