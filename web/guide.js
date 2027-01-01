@@ -272,7 +272,7 @@ const markText = (key) =>
     .join(" · ");
 const titleOf = (m) => G(m.labelAR, m.title);
 const mobile = () => matchMedia("(max-width:800px)").matches;
-let illustration = "ink";
+let illustration = "model";
 const shapes = {
   hunt: "M12 2v5M12 17v5M2 12h5M17 12h5M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M11 12h2",
   gear: "M8 3 2 6l2 6 3-1-1 9 6 2 6-2-1-9 3 1 2-6-6-3-1 3-3 2-3-2zM7 14l5 2 5-2",
@@ -321,7 +321,7 @@ function plate(m) {
 function specimen(m) {
   const ink = !!plates[m.slug],
     alt = titleOf(m);
-  return `<section class="specimen"><div class="exhibit">${plate(m)}<div class="model" ${ink && illustration === "ink" ? "hidden" : ""}><figure>${img(m.art, "", alt)}${m.pin ? `<span class="pin" style="left:${m.pin[0]}%;top:${m.pin[1]}%">1</span>` : ""}</figure></div></div><div class="plateTools">${ink ? `<button data-art="ink" aria-pressed="${illustration === "ink"}">${L(arabic("parts_diagram_192eb99a56"), "Parts diagram")}</button><button data-art="model" aria-pressed="${illustration === "model"}">${L(arabic("field_sketch_5297f0cfec"), "Field sketch")}</button>` : ""}<button class="expand" data-expand>${glyph("scale")}${L(arabic("enlarge_15f1283d36"), "Enlarge")}</button></div></section>`;
+  return `<section class="specimen"><div class="exhibit">${plate(m)}<div class="model" ${ink && illustration === "ink" ? "hidden" : ""}><figure>${img(m.art, "", alt)}${m.pin ? `<span class="pin" style="left:${m.pin[0]}%;top:${m.pin[1]}%">1</span>` : ""}</figure></div></div><div class="plateTools">${ink ? `<button data-art="ink" aria-pressed="${illustration === "ink"}">${L(arabic("parts_diagram_192eb99a56"), "Parts diagram")}</button><button data-art="model" aria-pressed="${illustration === "model"}">${L(arabic("monster_image"), "Monster image")}</button>` : ""}<button class="expand" data-expand>${glyph("scale")}${L(arabic("enlarge_15f1283d36"), "Enlarge")}</button></div></section>`;
 }
 function selectPart(el) {
   const group = el.closest(".plate"),
@@ -1255,7 +1255,7 @@ function arkWeaponGuide(m) {
 }
 
 function show(m, k = prefer) {
-  if (selected !== m) illustration = "ink";
+  if (selected !== m) illustration = "model";
   selected = m;
   rank = m.full[k] ? k : 1;
   const v = mode === 0 ? m.full[rank].starter : m.full[rank],
@@ -4588,6 +4588,18 @@ if (testing)
               const v = mode === 0 ? m.full[k].starter : m.full[k],
                 g = v.gs;
               checkArt(m, v);
+              const image = card.querySelector('.model img');
+              if (!image || image.src !== m.art || !image.getClientRects().length || m.icon === m.art)
+                throw Error('Monster image ' + m.slug);
+              if (plates[m.slug]) {
+                card.querySelector('[data-art="ink"]').click();
+                const drawing = card.querySelector('.plate .etch');
+                if (drawing.src === m.art || !drawing.getClientRects().length || image.getClientRects().length)
+                  throw Error('Parts diagram ' + m.slug);
+                card.querySelector('[data-art="model"]').click();
+                if (!image.getClientRects().length || drawing.getClientRects().length)
+                  throw Error('Monster image toggle ' + m.slug);
+              }
               if (
                 card.querySelectorAll("[data-part]").length !==
                 (plates[m.slug]?.points.length || 0)

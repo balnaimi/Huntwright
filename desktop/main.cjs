@@ -437,7 +437,7 @@ async function start() {
         !u.password &&
         !u.port &&
         !test &&
-        /(^|\.)(github\.com|monsterhunterwiki\.org|kiranico\.(com|net)|capcom\.com|mhdb\.io|game8\.co|gamerguides\.com|monsterhunter\.com|fextralife\.com|gamesradar\.com|hunterscodex\.com)$/i.test(
+        /(^|\.)(github\.com|monsterhunterwiki\.org|kiranico\.(com|net)|capcom\.com|mhdb\.io|game8\.co|gamerguides\.com|monsterhunter\.com|fextralife\.com|gamesradar\.com|gamerant\.com|hunterscodex\.com)$/i.test(
           u.hostname,
         )
       )
