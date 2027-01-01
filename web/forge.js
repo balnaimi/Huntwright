@@ -1,4 +1,13 @@
 // Deterministic, offline recommendations. A pair shares armor, never weapon skills.
+export const goals = [
+  "general",
+  "damage",
+  "survival",
+  "counter",
+  "budget",
+  "owned",
+  "classic",
+];
 export const standard = "great-sword";
 export const styles = ["specialized", "focus", "balanced"];
 export const body = ["head", "chest", "arms", "waist", "legs"];
@@ -510,9 +519,349 @@ export function createPlanner(db, illustrated) {
     if (!selected) throw Error("Incomplete upgrade path: " + keys(missing));
     return { ...selected, missing };
   }
-  function build(m, r, z, pair, stock, style = styles[0]) {
-    const x = make(m, r, z, pair, style);
-    if (stock && x.gear[7]) {
+  // Goal search is independent of the legacy field notes. Retain several
+  // partial sets, then evaluate their actual set thresholds and socket layouts.
+  const results = new Map(),
+    stockResults = new WeakMap(),
+    expenses = new Map();
+  const setSkills = new Set(
+    keys(skills).filter((s) => keys(skills[s].pieces || {}).length),
+  );
+  const elementalSkills = {
+    "Fire Attack": "fire",
+    "Water Attack": "water",
+    "Ice Attack": "ice",
+    "Thunder Attack": "thunder",
+    "Dragon Attack": "dragon",
+  };
+  function effort(n) {
+    if (!expenses.has(n)) {
+      const v = costFor([n], [[]], null);
+      expenses.set(
+        n,
+        v.cost / 1800 +
+          v.steps.length +
+          keys(v.materials).length * 1.5 +
+          sum(Object.values(v.materials)) * 0.35,
+      );
+    }
+    return expenses.get(n);
+  }
+  const top = (xs, n) => xs.sort((a, b) => b.value - a.value).slice(0, n);
+  function optimize(m, r, z, pair, style, goal, stock) {
+    const owner = goal === "owned",
+      flexible = goal === "general",
+      budget = goal === "budget",
+      defensive = goal === "survival",
+      offense = goal === "damage",
+      counter = goal === "counter";
+    if (owner && !stock) return null;
+    let memo = results;
+    if (owner) {
+      if (!stockResults.has(stock)) stockResults.set(stock, new Map());
+      memo = stockResults.get(stock);
+    }
+    const hands = style === "specialized" ? pair.slice(0, 1) : pair;
+    const key = [
+      goal,
+      style,
+      ...hands,
+      r,
+      z,
+      !owner && !flexible && !budget ? m.slug : "*",
+    ].join(":");
+    if (memo.has(key)) return memo.get(key);
+    const remember = (x) => {
+      if (memo.size >= 800) memo.clear();
+      memo.set(key, x);
+      return x;
+    };
+    const targets = counter ? options(m, r, z).elements : [];
+    const owned = countOf((stock?.gear || []).map((t) => t.n));
+    const simple = flexible || budget;
+    const allowed = (n) => {
+      const item = info[n],
+        v = item.rarity,
+        weapon = weapons[n];
+      if (owner) return !!owned[n] && (r || v <= 4);
+      if (!simple) return options(m, r, z).valid(n) && (!z || r || v <= 4);
+      if (weapon) {
+        if (!early.has(weapon.tree)) return false;
+        if (!z || budget)
+          return r
+            ? v === 5 || (v === 4 && weapon.tree === "Ore Tree")
+            : v === 1;
+        return r ? v <= 6 && v >= 5 : v <= 3;
+      }
+      if (item.kind === "charm") return false;
+      if (!z || budget)
+        return /^(Hope|Alloy|Bone) /.test(n) && (r ? v === 5 : v === 1);
+      if (
+        [...materialsFor(n)].some((t) =>
+          /Gem$|Jewel$|Plate$|Orb$|Certificate|Symbol|Voucher|Medulla|Mantle$/.test(
+            t,
+          ),
+        )
+      )
+        return false;
+      return (
+        /^(Hope|Alloy|Bone|Ingot|Chatacabra|Quematrice|Balahara|Barina|Conga|Doshaguma|Hirabami|Nerscylla|Rompopolo|Kut-Ku|Battle|Rathian|Rathalos|Ajarakan|Udra|Duna|Rey|Gravios|Blango) /.test(
+          n,
+        ) && (r ? v >= 5 && v <= 6 : v <= 3)
+      );
+    };
+    const pool = (k) => pools[k].filter(allowed);
+    const useJewels = !!(r && z && !budget);
+    const canUse = (g, used) =>
+      !owner || (stock.free[g] || 0) + (stock.mounted[g] || 0) > (used[g] || 0);
+    const jewels = pools.gem.filter(
+      (n) =>
+        useJewels &&
+        canUse(n, {}) &&
+        (!flexible || (keys(info[n].skills).length === 1 && info[n].size <= 2)),
+    );
+    function fitSlots(ns, prio, used, valid = () => true) {
+      const category = weapons[ns[0]] ? "weapon" : "armor";
+      const candidates = jewels.filter(
+        (g) =>
+          info[g].forType === category &&
+          keys(info[g].skills).every((s) => valid(s) && prio[s] > 0),
+      );
+      const layout = ns.map((n) => info[n].slots.map(() => null));
+      const active = combine(ns);
+      const positions = ns
+        .flatMap((n, i) => info[n].slots.map((size, j) => ({ size, i, j })))
+        .sort((a, b) => a.size - b.size);
+      for (const { size, i, j } of positions) {
+        const g = best(candidates, (g) =>
+          info[g].size <= size && canUse(g, used)
+            ? gain(g, active, prio)
+            : -Infinity,
+        );
+        if (!g || !gain(g, active, prio)) continue;
+        add(used, g);
+        layout[i][j] = g;
+        for (const [s, q] of entries(info[g].skills)) add(active, s, q);
+      }
+      return layout;
+    }
+    const priorities = {};
+    const favor = (list, amount) =>
+      list.forEach((s, j) => add(priorities, s, amount / (1 + j * 0.35)));
+    for (const k of hands)
+      favor(profiles[k].armor, (defensive ? 5 : 12) / hands.length);
+    favor(
+      [
+        "Stun Resistance",
+        "Divine Blessing",
+        "Evade Window",
+        "Recovery Up",
+        "Speed Eating",
+      ],
+      defensive ? 22 : offense ? 1 : 9,
+    );
+    favor(
+      ["Weakness Exploit", "Agitator", "Burst"],
+      offense ? 20 : defensive ? 2 : 5,
+    );
+    if (counter) favor(m.skills, 20);
+    const armorValue = (ns) => {
+      const levels = combine(ns);
+      let value = sum(
+        entries(levels).map(
+          ([s, v]) => v * (priorities[s] || (setSkills.has(s) ? 5 : 0)),
+        ),
+      );
+      for (const n of ns) {
+        const f = info[n];
+        value += (f.defense || 0) * (defensive ? 1.55 : offense ? 0.16 : 0.76);
+        if (counter && f.res)
+          for (const [e, q] of entries(f.res))
+            if (
+              m.skills.includes(e[0].toUpperCase() + e.slice(1) + " Resistance")
+            )
+              value += q * 2.5;
+        if (budget || flexible) value -= effort(n) * (budget ? 4 : 1.05);
+      }
+      return value;
+    };
+    const price = (n) =>
+      budget ? effort(n) * 6 : flexible ? effort(n) * 1.1 : 0;
+    function candidates(k, j, excluded, locked) {
+      const elements = j ? [...targets].reverse() : targets;
+      const poolHere = pool(k).filter((n) => n !== excluded);
+      const scored = poolHere.map((n) => {
+        const w = weapons[n],
+          f = info[n];
+        const matching = elementsOf(n).includes(elements[0]);
+        const score =
+          w.raw * (1 + f.affinity / 400) +
+          slotPower(n) * (useJewels ? 1 : 0) +
+          (matching
+            ? m.elements.includes(">")
+              ? 150
+              : 43
+            : targets.some((e) => elementsOf(n).includes(e))
+              ? 20
+              : 0) +
+          (defensive ? w.defense || 0 : 0) +
+          (locked
+            ? reserveFit(
+                n,
+                combine(
+                  locked.gear
+                    .slice(2)
+                    .flatMap((item, i) => [item, ...locked.fit[i + 2]]),
+                ),
+              )
+            : 0) -
+          price(n);
+        return { n, value: score };
+      });
+      return top(scored, 5).map(({ n, value }) => {
+        const pr = {
+          "Attack Boost": offense ? 12 : 3,
+          "Critical Eye": offense ? 9 : 3,
+        };
+        profiles[k].weapon.forEach((s, i) => add(pr, s, 10 / (1 + i * 0.35)));
+        for (const [s, e] of entries(elementalSkills))
+          if (elementsOf(n).includes(e)) pr[s] = counter ? 6 : 2;
+        const valid = (s) => compatibleSkill(n, s, elements);
+        for (const s of keys(pr)) if (!valid(s)) delete pr[s];
+        const layout = fitSlots([n], pr, {}, valid)[0];
+        const levels = combine([n, ...layout]);
+        return {
+          n,
+          value: value + sum(entries(levels).map(([s, v]) => v * (pr[s] || 0))),
+          pr,
+          valid,
+          layout,
+          round: mainAmmo(n, elements),
+        };
+      });
+    }
+    const lock =
+      style === "focus"
+        ? optimize(m, r, z, pair, "specialized", goal, stock)
+        : null;
+    if (style === "focus" && !lock) return remember(null);
+    const first = lock
+      ? [
+          {
+            n: lock.gear[0],
+            layout: lock.fit[0],
+            round: lock.rounds[0],
+            value: 0,
+          },
+        ]
+      : candidates(pair[0], 0);
+    if (!first.length) return remember(null);
+    const second =
+      hands.length === 2 ? candidates(pair[1], 1, lock?.gear[0], lock) : [null];
+    if (!second.length) return remember(null);
+    let beam = [{ ns: [], value: 0 }];
+    if (!lock) {
+      for (const part of [...body, ...(z && !simple ? ["charm"] : [])]) {
+        const names = pool(part).filter(
+          (n) => part !== "charm" || owner || families[n],
+        );
+        if (!names.length) {
+          if (part === "charm") continue;
+          return remember(null);
+        }
+        const ranked = top(
+          names.map((n) => ({
+            n,
+            value: armorValue([n]) + (useJewels ? slotPower(n) * 1.8 : 0),
+          })),
+          8,
+        );
+        const next = [];
+        for (const q of beam)
+          for (const { n } of ranked) {
+            const ns = q.ns.concat(n);
+            next.push({
+              ns,
+              value:
+                armorValue(ns) + (useJewels ? sum(ns.map(slotPower)) * 1.8 : 0),
+            });
+          }
+        beam = top(next, 10);
+      }
+    }
+    const sets = lock
+      ? [{ ns: lock.gear.slice(2), layout: lock.fit.slice(2), value: 0 }]
+      : beam.map(({ ns }) => {
+          const layout = fitSlots(ns, priorities, {});
+          const total = combine([...ns, ...layout.flat()]);
+          const initial = combine(ns);
+          const value =
+            armorValue(ns) +
+            sum(
+              entries(total).map(
+                ([s, v]) => (v - (initial[s] || 0)) * (priorities[s] || 0),
+              ),
+            );
+          return { ns, layout, value };
+        });
+    let winner,
+      score = -Infinity;
+    for (const set of sets) {
+      const shared = combine([...set.ns, ...set.layout.flat()]);
+      const scores = new Map();
+      for (const a of first)
+        for (const b of second) {
+          if (a.n === b?.n) continue;
+          const grade = (q) => {
+            if (scores.has(q)) return scores.get(q);
+            const result =
+              q.value +
+              sum(
+                entries(combine([q.n, ...q.layout])).map(
+                  ([s, v]) =>
+                    -Math.max(0, (shared[s] || 0) + v - (caps[s] || v)) *
+                    (q.pr?.[s] || 0),
+                ),
+              ) +
+              (q.pr ? reserveFit(q.n, shared) : 0);
+            scores.set(q, result);
+            return result;
+          };
+          const value = set.value + grade(a) + (b ? grade(b) : 0);
+          if (value <= score) continue;
+          const reserve =
+            b && owner
+              ? fitSlots([b.n], b.pr, countOf(a.layout), b.valid)[0]
+              : b?.layout || [];
+          score = value;
+          winner = {
+            gear: [a.n, b?.n || null, ...set.ns],
+            fit: [a.layout, reserve, ...set.layout],
+            rounds: [a.round, b?.round || null],
+          };
+        }
+    }
+    return remember(winner || null);
+  }
+  function build(m, r, z, pair, stock, style = styles[0], goal = "classic") {
+    if (!goals.includes(goal)) throw Error("Unknown goal");
+    const chosen =
+      goal === "classic"
+        ? make(m, r, z, pair, style)
+        : optimize(m, r, z, pair, style, goal, stock);
+    const raw = chosen || optimize(m, r, z, pair, style, "general", null);
+    if (!raw)
+      throw Error(
+        `No eligible loadout: ${pair} ${goal} ${style} ${m.slug} ${r} ${z}`,
+      );
+    const x = {
+      ...raw,
+      gear: raw.gear.slice(),
+      fit: raw.fit.map((row) => row.slice()),
+      goal: chosen ? goal : "general",
+      unavailable: !chosen,
+    };
+    if (stock && goal === "classic" && x.gear[7]) {
       const held = new Set(stock.gear.map((t) => t.n));
       const upgrade = families[x.gear[7]]?.find(
         (n) => held.has(n) && illustrated(n),
@@ -531,8 +880,19 @@ export function createPlanner(db, illustrated) {
       uncertain: !!x.sockets,
     };
   }
-  function journal(snapshot, monsters, pair, style = styles[0]) {
-    if (!snapshot || (style !== styles[0] && pair.every((k) => k === standard)))
+  function journal(
+    snapshot,
+    monsters,
+    pair,
+    style = styles[0],
+    goal = "classic",
+  ) {
+    if (
+      !snapshot ||
+      (goal === "classic" &&
+        style !== styles[0] &&
+        pair.every((k) => k === standard))
+    )
       return snapshot;
     const peak = {},
       gemPeak = {},
@@ -541,7 +901,7 @@ export function createPlanner(db, illustrated) {
       for (const r of [0, 1])
         if (m.full[r])
           for (const z of [0, 1]) {
-            const x = build(m, r, z, pair, snapshot, style);
+            const x = build(m, r, z, pair, snapshot, style, goal);
             builds.push(x);
             for (const [n, q] of entries(countOf(x.fit.flat())))
               gemPeak[n] = Math.max(gemPeak[n] || 0, q);
@@ -554,6 +914,7 @@ export function createPlanner(db, illustrated) {
   // Each alternative is a single independent change, not a second shopping list.
   function alternatives(x, m, stock) {
     const { pool, elements } = options(m, x.rank, x.mode);
+    if (x.goal === "owned") return [];
     const held = countOf((stock?.gear || []).map((t) => t.n));
     const required = countOf([...x.gear, ...x.fit.flat()]);
     const spare = (n) =>

@@ -4,9 +4,22 @@
 
 [About Huntwright](https://balnaimi.github.io/Huntwright/) · [Use in browser](https://balnaimi.github.io/Huntwright/guide.html) · [Downloads](https://github.com/balnaimi/Huntwright/releases/latest) · [Changelog](CHANGELOG.md) · [Discuss builds](https://github.com/balnaimi/Huntwright/discussions)
 
-An unofficial, non-commercial field guide for Monster Hunter Wilds. Pick a monster and rank, compare first-hunt and unlocked builds, and see how each weapon, armor piece and jewel fits together. Choose primary and secondary weapons independently from all 14 weapon classes. The guide covers 34 monsters and 116 encounter, rank and gear-stage combinations per pair. The two Great Swords retain their hand-authored sets. Other pairings use deterministic recommendations rather than a claim of optimal damage.
+An unofficial, non-commercial field guide for Monster Hunter Wilds. Pick one of 14 weapon classes. No account or journal is needed. Scout 34 monsters across 116 encounter, rank and gear-stage combinations.
 
-## Choose a build style
+## Start with one set
+
+**All-round** is the default. Pick your rank and start with one weapon and five armor pieces. Keep the same kit and checklist across monsters at that rank and stage, whether you hunt solo or with a random party. Switch to upgraded gear when you have access to its recipes. Decorations are optional here: tick them separately without holding up the readiness counter. Upgrade your armor in game before tougher fights.
+
+## Advanced options
+
+- **Damage** favors attack, affinity and offensive skills. **Survival** values armor defense, stun protection and recovery. These are priorities, not guaranteed outcomes.
+- **Monster counter** also weighs target weaknesses and useful resistances. **Easy craft** penalizes expensive upgrade paths and skips charms and jewels.
+- **Owned only** uses supported pieces and jewel counts from your local journal. If a full set is unavailable, the guide explicitly falls back to All-round. Shared links never include inventory and open All-round instead.
+- **Classic guide** keeps the previous builds, including the original dual Great Sword sets. Older pair links still open these recommendations.
+
+Compare a goal with All-round to see which armor carries over, skill changes, base defense and cost. The planner searches a shortlist of full sets, checking set thresholds, skill caps and compatible sockets. It is not an exhaustive search or a damage simulator.
+
+### Weapon setup
 
 - **Specialized** (default): plan a single weapon. No reserve gear, jewels or materials are counted. The second class inside **Compare builds** is only a comparison target.
 - **Primary Focus**: keep the specialist's exact primary, armor, charm and slot layout, then add a compatible reserve with its own jewels.
@@ -16,7 +29,7 @@ An unofficial, non-commercial field guide for Monster Hunter Wilds. Pick a monst
 
 Select your weapon above the guide tabs. Use **Gear** for the shared armor, weapon-specific tips and active skills, **Jewels** for individual sockets, and **Prep** for the combined requirements. Both weapons reserve their own jewels. **Missing a piece?** compares one replacement at a time, including lost skills, slots and displaced jewels. A local journal prioritizes spare equipment. A shared link carries the pair, monster, rank and mode, not the inventory.
 
-The planner ranks illustrated, craftable weapons by raw attack, affinity, target elements (compatible ammo for bowguns), class skills and sockets. It combines class priorities with monster-specific armor skills according to the selected style. These are starting points, not simulated damage or a guarantee of story unlocks. First-hunt recommendations avoid relying on target-exclusive parts and do not require decorations. The generated pairs avoid seasonal catalogs and arch-tempered certificates. For bowguns, the suggested ammo controls Rapid Fire Up and Tetrad Shot jewel eligibility. The planner does not model random Artian rolls, consumable buffs or every event reward. A swap does not replace the target build or spend your materials.
+The planner ranks illustrated, craftable weapons by raw attack, affinity, target elements (compatible ammo for bowguns), class skills and sockets. Monster counter combines class priorities with monster-specific armor skills. These are starting points, not simulated damage or a guarantee of story unlocks. First-hunt recommendations avoid relying on target-exclusive parts and do not require decorations. The generated pairs avoid seasonal catalogs and arch-tempered certificates. For bowguns, the suggested ammo controls Rapid Fire Up and Tetrad Shot jewel eligibility. The planner does not model random Artian rolls, consumable buffs or every event reward. A swap does not replace the target build or spend your materials.
 
 ## Start hunting
 

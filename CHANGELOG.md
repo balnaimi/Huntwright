@@ -2,6 +2,14 @@
 
 One entry per release. Versions follow major.minor.patch.
 
+## [0.8.0] - 2027-01-01
+
+- Start with one All-round build for each of the 14 weapon classes. Keep the same equipment and checklist across monsters at the same rank and stage. Optional jewels do not block readiness.
+- Open Advanced options for Damage, Survival, Monster counter, Easy craft, Owned only or the Classic guide. Return to a single All-round weapon in one click.
+- Evaluate shortlisted gear sets with skill limits, set bonuses, weapon-specific socket rules and crafting effort. Compare armor reuse, defense, skills and costs against All-round. Scores are recommendations, not simulated damage.
+- Preserve original two-Great-Sword builds and older links. Owned-only comparisons stay local and visibly fall back if the journal lacks a complete supported set.
+- Add bilingual browser checks and coverage for stable recommendations, owned inventory, ammo compatibility and equipment illustrations.
+
 ## [0.7.0] - 2027-01-01
 
 - Default to Specialized: only one weapon contributes to the build, inventory check and shopping list.

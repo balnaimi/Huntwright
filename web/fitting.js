@@ -1,4 +1,4 @@
-import { createPlanner, standard, countOf, styles } from "./forge.js";
+import { createPlanner, standard, countOf, styles, goals } from "./forge.js";
 
 export async function fittingRoom({
   guide,
@@ -78,9 +78,60 @@ export async function fittingRoom({
     } catch {}
   }
   if (planner.kinds.includes(params.get("main"))) pair[0] = params.get("main");
+  const oldLink =
+    !params.has("goal") && (params.has("style") || params.has("reserve"));
+  let goal = "general";
+  if (params.has("verify") || oldLink) goal = "classic";
+  else if (goals.includes(params.get("goal")) && params.get("goal") !== "owned")
+    goal = params.get("goal");
+  else if (!params.has("selftest") && !params.has("goal"))
+    try {
+      const saved = localStorage.getItem(storage + ":goal");
+      if (goals.includes(saved) && saved !== "owned") goal = saved;
+    } catch {}
+  const goalNames = {
+    general: t("general", "All-round"),
+    damage: t("damageGoal", "Damage"),
+    survival: t("survivalGoal", "Survival"),
+    counter: t("counterGoal", "Monster counter"),
+    budget: t("budgetGoal", "Easy craft"),
+    owned: t("ownedGoal", "Owned only"),
+    classic: t("classicGoal", "Classic guide"),
+  };
+  const reasons = {
+    general: t(
+      "generalTip",
+      "One set for solo hunts or random groups. Keep it across monsters at the same rank and stage.",
+    ),
+    damage: t(
+      "damageTip",
+      "Favors raw attack, affinity and offensive skills. This is not a damage simulation.",
+    ),
+    survival: t(
+      "survivalTip",
+      "Favors armor defense, stun protection and recovery. You still need to dodge.",
+    ),
+    counter: t(
+      "counterTip",
+      "Matches the target’s elements, resistances and useful skills. Gear may change with each hunt.",
+    ),
+    budget: t(
+      "budgetTip",
+      "Short upgrade paths, fewer ingredients and no mandatory jewels or charm.",
+    ),
+    owned: t(
+      "ownedTip",
+      "Only supported items in your journal. Mounted jewels may need moving. Check your current defense in game.",
+    ),
+    classic: t(
+      "classicTip",
+      "Previous recommendations, including the original two Great Sword sets.",
+    ),
+  };
   const solo = () => style === "specialized";
   const hands = () => (solo() ? pair.slice(0, 1) : pair);
-  const mixed = () => solo() || pair.some((k) => k !== standard);
+  const mixed = () =>
+    goal !== "classic" || solo() || pair.some((k) => k !== standard);
   const styleNames = {
     specialized: t("specialized", "Specialized"),
     focus: t("focus", "Primary Focus"),
@@ -123,20 +174,34 @@ export async function fittingRoom({
   function handSelect(kind, j, caption = role(j)) {
     return `<label>${caption}<select data-hand="${j}">${planner.kinds.map((k) => `<option value="${k}" ${kind === k ? "selected" : ""}>${esc(type(k))}</option>`).join("")}</select></label>`;
   }
-  function picker(m) {
+  function picker(m, x) {
     const lead = solo() ? t("weaponOnly", "Weapon") : role(0);
+    const simple = goal === "general" && solo();
+    const caption = x?.unavailable
+      ? t(
+          "notOwned",
+          "No complete owned set for this choice. Showing All-round instead.",
+        )
+      : reasons[goal];
     return `<div class="strategy">
-      <div class="strategies" role="group" aria-label="${t("style", "Build style")}">${styles.map((k) => `<button type="button" data-style="${k}" aria-pressed="${style === k}">${styleNames[k]}</button>`).join("")}</div>
-      <p class="strategy-hint">${styleHints[style]}${solo() && m.elements.includes(">") ? " " + t("phase", "For a phase change, switch to Primary Focus to plan a backup.") : ""}</p>
+      <div class="goal-head"><strong>${goalNames[x?.goal || goal]}</strong>${!simple ? `<button type="button" data-easy>${t("quickReset", "Back to All-round")}</button>` : ""}</div>
+      <p class="strategy-hint" role="status">${caption}</p>
       <div class="armory ${solo() ? "one-hand" : ""}">${handSelect(pair[0], 0, lead)}${solo() ? "" : handSelect(pair[1], 1) + `<button type="button" class="guideBtn" data-switch aria-label="${t("swap", "Swap weapons")}" ${pair[0] === pair[1] ? "disabled" : ""}>⇄</button>`}</div>
-      <details class="style-compare"><summary>${t("compareStyles", "Compare builds")}</summary>
-        ${solo() ? `<div class="armory one-hand">${handSelect(pair[1], 1, t("otherWeapon", "Second class for comparison only"))}</div>` : ""}
-        <div class="style-results"></div>
-      </details>
-    </div>`;
+      <details class="advanced"><summary>${t("advanced", "Advanced options")} <small>${simple ? "" : styleNames[style]}</small></summary>
+        <label class="goal-select">${t("objective", "Build goal")}<select data-goal>${goals.map((k) => `<option value="${k}" ${k === goal ? "selected" : ""} ${k === "owned" && !snapshot ? "disabled" : ""}>${goalNames[k]}${k === "owned" && !snapshot ? " · " + t("requiresBook", "Journal required") : ""}</option>`).join("")}</select></label>
+        <div class="strategies" role="group" aria-label="${t("style", "Build style")}">${styles.map((k) => `<button type="button" data-style="${k}" aria-pressed="${style === k}">${styleNames[k]}</button>`).join("")}</div>
+        <p class="strategy-hint">${styleHints[style]}${solo() && m.elements.includes(">") ? " " + t("phase", "For phase changes, use Primary Focus and Monster counter.") : ""}</p>
+        ${goal === "owned" ? `<p>${t("ownedShare", "Inventory stays private. Shared links open All-round, not your owned set.")}</p>` : ""}
+        <details class="style-compare"><summary>${t("compareStyles", "Compare builds")}</summary>
+          ${solo() ? `<div class="armory one-hand">${handSelect(pair[1], 1, t("otherWeapon", "Second class for comparison only"))}</div>` : ""}
+          <div class="style-results"></div>
+        </details>
+      </details></div>`;
   }
   function comparison(m, r, z) {
-    const plans = styles.map((k) => planner.build(m, r, z, pair, snapshot, k));
+    const plans = styles.map((k) =>
+      planner.build(m, r, z, pair, snapshot, k, goal),
+    );
     const other = planner.build(
       m,
       r,
@@ -144,7 +209,10 @@ export async function fittingRoom({
       [pair[1], pair[0]],
       snapshot,
       "specialized",
+      goal,
     );
+    if (plans.some((p) => p.unavailable) || other.unavailable)
+      return `<p>${t("compareOwned", "A complete inventory set is required for every column. Choose another goal to compare.")}</p>`;
     const metrics = plans.map((x) => planner.metrics(x));
     const primary = plans.map((x) => planner.total(x, 0));
     const delta = (v, base) =>
@@ -400,7 +468,20 @@ export async function fittingRoom({
   }
   function bind(m, r, z, x, zoom) {
     const nav = card.querySelector(".guideTabs");
-    nav.insertAdjacentHTML("beforebegin", picker(m));
+    nav.insertAdjacentHTML("beforebegin", picker(m, x));
+    const advanced = card.querySelector(".advanced");
+    const easy = card.querySelector("[data-easy]");
+    if (easy)
+      easy.onclick = () => {
+        advanced.open = false;
+        goal = "general";
+        update(pair, 0, "specialized");
+      };
+    card.querySelector("[data-goal]").onchange = (e) => {
+      goal = e.target.value;
+      update(pair, 0);
+      card.querySelector("[data-goal]").focus({ preventScroll: true });
+    };
     const compare = card.querySelector(".style-compare");
     compare.ontoggle = () => {
       const target = compare.querySelector(".style-results");
@@ -422,8 +503,13 @@ export async function fittingRoom({
       try {
         localStorage.setItem(storage, JSON.stringify(pair));
         localStorage.setItem(preference, style);
+        localStorage.setItem(
+          storage + ":goal",
+          goal === "owned" ? "general" : goal,
+        );
       } catch {}
       change();
+      card.querySelector(".advanced").open = advanced.open;
       if (keep) card.querySelector(".style-compare").open = true;
       card
         .querySelector(
@@ -440,6 +526,7 @@ export async function fittingRoom({
     if (!solo())
       card.querySelector("[data-switch]").onclick = () =>
         update([...pair].reverse(), 0);
+    if (x?.goal === "owned") return;
     const target = card.querySelector(".loadlist");
     const details = document.createElement("details");
     details.className = "forge-section alternatives";
@@ -449,13 +536,76 @@ export async function fittingRoom({
       if (!details.open || details.children.length > 1) return;
       details.insertAdjacentHTML(
         "beforeend",
-        alternatives(x || planner.build(m, r, z, pair, snapshot, style), m),
+        alternatives(
+          x || planner.build(m, r, z, pair, snapshot, style, goal),
+          m,
+        ),
       );
       zoom();
     };
   }
+  function rationale(x, m) {
+    const optional = x.goal === "general" && x.fit.flat().some(Boolean);
+    const levels = planner.total(
+      optional ? { ...x, fit: x.fit.map(() => []) } : x,
+      0,
+    );
+    const activated = Object.keys(levels).filter(
+      (s) => Object.keys(skills[s]?.pieces || {}).length,
+    );
+    const useful = [
+      ...new Set([
+        ...profiles[pair[0]].weapon,
+        ...profiles[pair[0]].armor,
+        ...(x.goal === "counter" ? m.skills : []),
+        "Stun Resistance",
+        "Divine Blessing",
+        "Evade Window",
+      ]),
+    ]
+      .filter((s) => levels[s])
+      .slice(0, 4);
+    const stats = planner.metrics(x);
+    const intro =
+      x.goal !== "general"
+        ? ""
+        : !x.fit.flat().some(Boolean)
+          ? t(
+              "baseRoute",
+              "Start with the weapon and five armor pieces. No jewels or charm required.",
+            )
+          : t(
+              "route",
+              "Start with the weapon and five armor pieces. Add the suggested jewels as you find them; do not wait to complete every slot.",
+            );
+    const fromBase = () => {
+      if (x.goal === "general") return "";
+      const base = planner.build(
+        m,
+        x.rank,
+        x.mode,
+        pair,
+        snapshot,
+        style,
+        "general",
+      );
+      const compare = planner.total(base, 0),
+        before = planner.metrics(base);
+      const changes = Object.fromEntries(
+        [...new Set([...Object.keys(levels), ...Object.keys(compare)])]
+          .map((s) => [s, (levels[s] || 0) - (compare[s] || 0)])
+          .filter(([, delta]) => delta),
+      );
+      const reused = x.gear
+        .slice(2, 7)
+        .filter((n) => base.gear.includes(n)).length;
+      return `<details class="why-gear"><summary>${t("vsGeneral", "Compared with All-round")}</summary><p>${stat(t("kept", "Armor pieces kept"), reused)} · ${stat(t("defBase", "Base defense"), sign(stats.defense - before.defense))} · ${stat(t("cost", "Smithy cost"), sign(x.cost - base.cost))}</p><p>${t("mainDiff", "Primary skill changes")}: ${list(changes, true) || t("same", "No change")}</p></details>`;
+    };
+    return `<div class="why-gear">${intro ? `<p>${intro}</p>` : ""}${useful.length ? `<p>${optional ? t("baseSkills", "Key skills before jewels") : t("benefits", "Key active skills")}: ${useful.map((s) => stat(label(s), levels[s])).join(" · ")}</p>` : ""}${activated.length ? `<p>${t("setsActive", "Active set bonuses")}: ${activated.map((s) => stat(label(s), levels[s])).join(" · ")}</p>` : ""}${fromBase()}<small>${t("limitGoal", "Suggestions from the supported catalog. Check unlocks and upgrade armor before tougher hunts.")}</small></div>`;
+  }
   function render(x, m) {
     const shopping = {
+      optional: x.goal === "general",
       names: x.gear.slice(2, 7),
       gs: {
         weapon: x.gear
@@ -476,8 +626,8 @@ export async function fittingRoom({
       )
       .join("");
     const brief = `<div class="forge-brief ${solo() ? "one-hand" : ""}">${leads}</div>`;
-    const gear = `<section class="forge-section forge-gear"><h3>${solo() ? styleNames.specialized + " · " + b(type(pair[0])) : t("pair", "Shared armor · two independent weapons")}</h3><p>${t("basis", "Suggested from rank, elemental matchup, innate skills and slots. Not a maximum damage ranking. Check quest unlocks at the smithy.")}</p>${eq}${summary(x)}</section>`;
-    const jewels = `<section class="forge-section forge-sockets"><h3>${t("socketTitle", "Decoration placement")}</h3><p>${x.mode && x.rank ? (solo() ? t("soloCount", "Reserve one copy per fitted slot on this weapon and its armor.") : t("count", "Reserve one copy per slot across both weapons.")) : t("starter", "No jewels required. Empty slots are intentional.")}</p>${sockets(x)}</section>`;
+    const gear = `<section class="forge-section forge-gear"><h3>${solo() ? goalNames[x.goal] + " · " + b(type(pair[0])) : t("pair", "Shared armor · two independent weapons")}</h3>${rationale(x, m)}${eq}${summary(x)}</section>`;
+    const jewels = `<section class="forge-section forge-sockets"><h3>${t("socketTitle", "Decoration placement")}</h3><p>${x.goal === "general" && x.fit.flat().some(Boolean) ? t("addLater", "Optional upgrades. You can hunt without them. Each slot takes a separate copy.") : x.goal === "budget" ? t("budgetJewels", "No decorations needed.") : x.mode && x.rank ? (solo() ? t("soloCount", "Reserve one copy per fitted slot on this weapon and its armor.") : t("count", "Reserve one copy per slot across both weapons.")) : t("starter", "No jewels required. Empty slots are intentional.")}</p>${sockets(x)}</section>`;
     return { brief, gear, jewels, shopping, prep: materials(x) };
   }
   return {
@@ -488,15 +638,21 @@ export async function fittingRoom({
       for (const [name, i] of Object.entries(art.art))
         assign(name, art.images[i]);
     },
-    build: (m, r, z) => planner.build(m, r, z, pair, snapshot, style),
+    build: (m, r, z) => planner.build(m, r, z, pair, snapshot, style, goal),
+    reusable: () => goal === "general" || goal === "budget",
+    general: () => ["general", "budget", "owned"].includes(goal),
+    owned: () => goal === "owned",
     snapshot(a) {
       snapshot = a;
-      return planner.journal(a, guide.monsters, pair, style);
+      if (!a && goal === "owned") goal = "general";
+      return planner.journal(a, guide.monsters, pair, style, goal);
     },
     current: () => snapshot,
-    suffix: () => (mixed() ? ":" + style + ":" + hands().join(":") : ""),
+    suffix: () =>
+      mixed() ? ":" + goal + ":" + style + ":" + hands().join(":") : "",
     title: () => hands().map(type).join(" + "),
     setParams(p) {
+      p.set("goal", goal === "owned" ? "general" : goal);
       p.set("style", style);
       p.set("main", pair[0]);
       p.set("reserve", pair[1]);
@@ -504,6 +660,11 @@ export async function fittingRoom({
     label,
     role,
     get description() {
+      if (goal === "general")
+        return t(
+          "checkBase",
+          "Tick the gear once for every hunt at this rank and stage. Optional jewels do not count toward readiness.",
+        );
       return solo()
         ? t(
             "soloCheck",

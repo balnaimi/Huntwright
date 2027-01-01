@@ -236,3 +236,146 @@ console.log({
   gems: gems.size,
   copies,
 });
+
+// Every class has one monster-independent starter and upgrade per rank.
+const fixed = new Map();
+let generalChecks = 0,
+  goalChecks = 0;
+function verifyKit(x, pair, goal, m) {
+  const where = [pair, goal, x.style, m.slug, x.rank, x.mode].join("/");
+  assert.equal(x.goal, goal, where);
+  assert(!x.unavailable, where);
+  assert.equal(x.gear.length, x.fit.length);
+  assert(x.gear.slice(2, 7).filter(Boolean).length === 5, where);
+  assert(
+    x.gear[0] &&
+      (x.style === "specialized"
+        ? x.gear[1] === null
+        : x.gear[1] && x.gear[1] !== x.gear[0]),
+    where,
+  );
+  for (const [j, n] of x.gear.entries()) {
+    if (!n) {
+      assert.deepEqual(x.fit[j], []);
+      continue;
+    }
+    assert(shown(n), where + " " + n);
+    assert.equal(info[n].kind, [...pair, ...body, "charm"][j], where);
+    assert.equal(info[n].slots.length, x.fit[j].length, where);
+    if (!x.mode && ["counter", "survival", "damage"].includes(goal))
+      assert(!planner.targetDrop(m, n), where + " " + n);
+    const ammo = db.weapons[n]?.ammo;
+    if (ammo) assert(ammo[x.rounds[j]]?.[1] > 0, where);
+    for (const [i, g] of x.fit[j].entries())
+      if (g) {
+        assert(
+          shown(g) &&
+            info[g].size <= info[n].slots[i] &&
+            info[g].forType === (j < 2 ? "weapon" : "armor"),
+          where + " " + g,
+        );
+        if (goal === "general")
+          assert(Object.keys(info[g].skills).length === 1 && info[g].size <= 2);
+        if (info[g].skills["Rapid Fire Up"])
+          assert(ammo[x.rounds[j]][2], where);
+        if (info[g].skills["Tetrad Shot"])
+          assert(
+            ammo
+              ? ammo[x.rounds[j]][1] >= 4
+              : info[n].kind === "bow" && db.weapons[n].coatings.length,
+            where,
+          );
+        if (db.weapons[n]?.phial === "element")
+          assert(!info[g].skills.Artillery, where);
+      }
+  }
+  if (!x.rank || !x.mode || goal === "budget")
+    assert(!x.fit.flat().some(Boolean), where);
+  if (["general", "budget"].includes(goal)) assert(!x.gear[7], where);
+  if (goal !== "owned")
+    assert.deepEqual(x.missing, countOf([...x.gear, ...x.fit.flat()]));
+}
+for (const m of guide.monsters)
+  for (const r of [0, 1])
+    if (m.full[r])
+      for (const z of [0, 1])
+        for (const k of kinds) {
+          const x = planner.build(
+            m,
+            r,
+            z,
+            [k, k],
+            null,
+            "specialized",
+            "general",
+          );
+          verifyKit(x, [k, k], "general", m);
+          const id = [k, r, z].join("/"),
+            signature = [x.gear, x.fit, x.cost, x.rounds];
+          if (!fixed.has(id)) fixed.set(id, signature);
+          assert.deepEqual(fixed.get(id), signature, id);
+          generalChecks++;
+        }
+const mark = guide.monsters.find((m) => m.slug === "ajarakan");
+for (const [index, k] of kinds.entries())
+  for (const pair of [
+    [k, k],
+    [k, kinds[(index + 1) % kinds.length]],
+  ]) {
+    for (const [r, z] of [
+      [0, 0],
+      [1, 1],
+    ])
+      for (const goal of [
+        "general",
+        "damage",
+        "survival",
+        "counter",
+        "budget",
+      ]) {
+        const solo = planner.build(mark, r, z, pair, null, "specialized", goal);
+        for (const style of ["specialized", "focus", "balanced"]) {
+          const x = planner.build(mark, r, z, pair, null, style, goal);
+          verifyKit(x, pair, goal, mark);
+          goalChecks++;
+          if (style === "focus")
+            for (const [j, n] of x.gear.entries())
+              if (j !== 1) {
+                assert.equal(n, solo.gear[j]);
+                assert.deepEqual(x.fit[j], solo.fit[j]);
+              }
+          if (goal === "general") {
+            const stock = {
+              gear: x.gear.filter(Boolean).map((n) => ({ n })),
+              free: {},
+              mounted: countOf(x.fit.flat()),
+              box: {},
+            };
+            const ready = planner.build(
+              mark,
+              r,
+              z,
+              pair,
+              stock,
+              style,
+              "owned",
+            );
+            verifyKit(ready, pair, "owned", mark);
+            goalChecks++;
+            assert.deepEqual(ready.missing, {});
+            assert.equal(ready.cost, 0);
+            const incomplete = planner.build(
+              mark,
+              r,
+              z,
+              pair,
+              { ...stock, gear: stock.gear.slice(0, 1) },
+              style,
+              "owned",
+            );
+            assert(incomplete.unavailable && incomplete.goal === "general");
+          }
+        }
+      }
+  }
+console.log({ generalChecks, goalChecks, stableKits: fixed.size });

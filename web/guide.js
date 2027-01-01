@@ -186,9 +186,9 @@ const localized = (asGuest = guestView) => {
   if (asGuest) p.set("guest", "1");
   fitting.setParams(p);
   if (activeView !== "hunt") p.set("view", activeView);
-  if (mode === 0) p.set("mode", "first");
+  p.set("mode", mode===0?"first":"unlocked");
   if (prefer === 0) p.set("rank", "low");
-  else if (mode === 0) p.set("rank", "high");
+  else p.set("rank", "high");
   return (p.size ? "?" + p : "") + "#" + selected.slug;
 };
 function syncGuide() {
@@ -1049,10 +1049,12 @@ function shopping(m, v) {
   if (v.charm) cnt(v.charm + " Charm I", 1);
   g.armor.forEach((s) => cnt(s[3], 1));
   g.weapon.forEach((x) => x.fit.forEach((s) => cnt(s[3], 1)));
+  const optional = n => v.optional && g.recount?.includes(n);
+  const required = [...lines.keys()].filter(n=>!optional(n));
   const id = (n) => (g.recount?.includes(n) ? n + "@" + lines.get(n) : n);
   let label = L(arabic("smithy_checklist_37c6b2f351"), "Smithy checklist");
   const key =
-    (guestView ? "guest:" : "") + `wilds-prep:${m.slug}:${rank}:${mode}${fitting.suffix()}`;
+    (guestView ? "guest:" : "") + `wilds-prep:${fitting.reusable()?"shared":m.slug}:${rank}:${mode}${fitting.suffix()}`;
   let s = checks.get(key);
   if (!s) {
     try {
@@ -1062,11 +1064,11 @@ function shopping(m, v) {
     }
     checks.set(key, s);
   }
-  return `<details class="loadlist" id="shopping"><summary>${label} <span class="search-total" dir="ltr" data-prep-count>${[...lines.keys()].filter((x) => s.has(id(x))).length}/${lines.size}</span></summary><p class="quiet">${fitting.mixed() ? fitting.description : L(arabic("counts_are_pieces_and_decorations_not_forg_a94fe4254a"), "Counts are pieces and decorations, not forging materials. Both swords are included. A jewel fitted to both requires two copies.")}</p><ul>${[...lines].map(([n, c]) => `<li><label><input type="checkbox" data-prep="${esc(n)}" data-save="${esc(id(n))}" ${s.has(id(n)) ? "checked" : ""}>${g.weapon.some((x) => x.name === n) ? `<strong>${(fitting.mixed() ? fitting.role : swordRole)(g.weapon.findIndex((x) => x.name === n))}:</strong>` : ""}${b(fitting.mixed() ? fitting.label(n) : N(n))}<span class="quantity" dir="ltr">×${c}</span></label></li>`).join("")}</ul></details>`;
+  return `<details class="loadlist" id="shopping"><summary>${label} <span class="search-total" dir="ltr" data-prep-count>${required.filter((x) => s.has(id(x))).length}/${required.length}</span></summary><p class="quiet">${fitting.mixed() ? fitting.description : L(arabic("counts_are_pieces_and_decorations_not_forg_a94fe4254a"), "Counts are pieces and decorations, not forging materials. Both swords are included. A jewel fitted to both requires two copies.")}</p><ul>${[...lines].map(([n, c]) => `<li><label><input type="checkbox" data-prep="${esc(n)}" ${optional(n)?"data-optional":""} data-save="${esc(id(n))}" ${s.has(id(n)) ? "checked" : ""}>${g.weapon.some((x) => x.name === n) ? `<strong>${(fitting.mixed() ? fitting.role : swordRole)(g.weapon.findIndex((x) => x.name === n))}:</strong>` : ""}${b(fitting.mixed() ? fitting.label(n) : N(n))}${optional(n)?` <small>${L(forgeLocale.optionalGem,"Optional")}</small>`:""}<span class="quantity" dir="ltr">×${c}</span></label></li>`).join("")}</ul></details>`;
 }
 function wirePrep(m) {
   const key =
-      (guestView ? "guest:" : "") + `wilds-prep:${m.slug}:${rank}:${mode}${fitting.suffix()}`,
+      (guestView ? "guest:" : "") + `wilds-prep:${fitting.reusable()?"shared":m.slug}:${rank}:${mode}${fitting.suffix()}`,
     s = checks.get(key),
     qs = [...card.querySelectorAll("[data-prep]")];
   for (const x of qs)
@@ -1074,13 +1076,14 @@ function wirePrep(m) {
       if (x.checked) s.add(x.dataset.save);
       else s.delete(x.dataset.save);
       card.querySelector("[data-prep-count]").textContent =
-        `${qs.filter((y) => y.checked).length}/${qs.length}`;
+        `${qs.filter((y) => y.checked && !y.hasAttribute("data-optional")).length}/${qs.filter(y=>!y.hasAttribute("data-optional")).length}`;
       try {
         localStorage.setItem(key, JSON.stringify([...s]));
       } catch {}
     };
 }
 function modebar() {
+  if(fitting.general())return `<div class="modebar" aria-label="${L(forgeLocale.progress,"Progress")}"><button type="button" data-mode="0" aria-pressed="${mode===0}">${L(forgeLocale.begin,"Starting gear")}</button><button type="button" data-mode="1" aria-pressed="${mode===1}">${L(forgeLocale.upgrade,"Upgraded gear")}</button></div>`;
   return `<div class="modebar" aria-label="${L(arabic("loadout_mode_968a57e9fb"), "Loadout mode")}"><button type="button" data-mode="0" aria-pressed="${mode === 0}">${L(arabic("first_hunt_dcd7c63fc7"), "First hunt")}</button><button type="button" data-mode="1" aria-pressed="${mode === 1}">${L(arabic("after_gear_unlocks_4113f62dd1"), "After gear unlocks")}</button></div>${mode === 0 ? `<p class="quiet guide-starter">${fitting.mixed() ? fitting.first : L(arabic("starter_setup_hope_armor_no_required_charm_85f559e121"), "Starter setup: Hope armor, no required charm or decorations. Upgrade its defense before harder quests and switch to stronger gear as you unlock it.")}</p>` : ""}`;
 }
 
@@ -1381,7 +1384,8 @@ function show(m, k = prefer) {
     (t) =>
       (t.onclick = () => {
         mode = +t.dataset.mode;
-        prefer = mode === 0 ? 0 : 1;
+        prefer = rank;
+        saveStage();
         show(m, prefer);
         card
           .querySelector("[data-mode][aria-pressed=true]")
@@ -1392,6 +1396,7 @@ function show(m, k = prefer) {
     (t) =>
       (t.onclick = () => {
         prefer = +t.dataset.rank;
+        saveStage();
         show(m, prefer);
         card
           .querySelector("[data-rank][aria-pressed=true]")
@@ -4042,6 +4047,11 @@ const camp = (() => {
     report.focused = data.builds.filter(x=>x.style==="focus").length;
     if(report.focused!==report.builds)throw Error("Focused inventory");
     card.querySelector('[data-style="balanced"]').click();
+    const objective=card.querySelector('[data-goal]');
+    objective.value='owned';objective.dispatchEvent(new Event('change'));
+    report.owned=data.builds.filter(x=>x.goal==='owned' && !Object.keys(x.missing).length && x.cost===0).length;
+    if(data.builds.some(x=>x.goal==='owned' && (x.cost || Object.keys(x.missing).length)))throw Error('Owned plan requires missing gear');
+    const reset=card.querySelector('[data-goal]');reset.value='general';reset.dispatchEvent(new Event('change'));
     report.paired = data.builds.filter(x => info[x.gear[0]].kind === "hammer" && info[x.gear[1]].kind === "bow").length;
     if (report.paired !== report.builds || !card.querySelector(".forge-gear")) throw Error("Pair comparison");
     return report;
@@ -4464,6 +4474,13 @@ const fitting = await fittingRoom({
     else show(selected, rank);
   },
 });
+const stageKey=(guestView?'guest:':'')+'huntwright-progress';
+function saveStage(){try{localStorage.setItem(stageKey,`${prefer}:${mode}`);}catch{}}
+if(!testing&&!bootParams.has('selftest')&&!['rank','mode','main','style','goal'].some(k=>params.has(k))){
+  let stage='0:0';
+  try{const saved=localStorage.getItem(stageKey);if(/^[01]:[01]$/.test(saved))stage=saved;}catch{}
+  [prefer,mode]=stage.split(':').map(Number);
+}
 $("#guide-intro").textContent = fitting.intro;
 const filter = $("#only-favs");
 filter.textContent = L(

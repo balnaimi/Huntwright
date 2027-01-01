@@ -5192,3 +5192,16 @@ body .cInvite .cGuideHelp {
   .style-results table,.style-results small {font-size:.77rem;}
   .style-results td,.style-results th {padding:5px 2px;}
 }
+.goal-head {display:flex;align-items:center;justify-content:space-between;gap:10px;color:#30503c;}
+.goal-head strong {font-size:1.14rem;letter-spacing:.015em;}
+.goal-head strong::before {content:"◆";margin-inline-end:.45em;font-size:.8em;color:#99632f;}
+.goal-head button {font:inherit;font-size:.84rem;border:1px solid #825e38;background:#ffedc466;color:#59311f;border-radius:5px;cursor:pointer;padding:4px 9px;}
+.advanced {border-block:1px solid #96643970;margin-block:6px;}
+.advanced>summary,.why-gear summary {padding:7px 0;color:#73351c;cursor:pointer;font-size:.91rem;font-weight:bold;}
+.advanced>summary small {float:inline-end;color:#395540;}
+.goal-select {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-block:6px 12px;flex-wrap:wrap;}
+.goal-select select {font:inherit;font-weight:bold;color:#fdf1c8;background:#243e33;padding:7px 10px;border-radius:4px;border:1px solid #674723;min-width:0;max-width:100%;}
+.why-gear {padding:8px 12px;border-inline-start:3px solid #896239;background:#d4b46b33;margin:8px 0;color:#402d1a;}
+.why-gear p {margin:4px 0;line-height:1.5;}
+.why-gear .why-gear {border:none;background:none;padding:0;}
+@media(max-width:520px){.goal-select select {width:100%;}.advanced>summary small {float:none;}}
