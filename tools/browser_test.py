@@ -81,6 +81,13 @@ with sync_playwright() as p:
         page.click('.camp-recipe summary')
         assert '528' in page.locator('.attack-scale').inner_text()
         assert '432' in page.locator('.attack-scale').inner_text()
+        assert page.locator('.attack-verdict bdi').inner_text() == '96'
+        assert page.locator('.attack-meaning').is_visible()
+        assert page.locator('.power-row strong small').count() == 2
+        page.click('.attack-guide summary')
+        assert page.locator('.attack-guide bdi[dir=ltr]').all_inner_texts() == ['110 × 4.8 = 528', '90 × 4.8 = 432']
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.click('.attack-guide summary')
         assert '×2' in page.locator('.camp-recipe').inner_text()
         page.click('[data-help=set]')
         page.wait_for_selector('.forge-gear')

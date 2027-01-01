@@ -665,7 +665,8 @@ export async function fittingRoom({
         style = "specialized";
         goal = "general";
       },
-      baseAttack: (n) => info[n].attack,
+      displayedAttack: (n) => info[n].attack,
+      rawAttack: (n) => weapons[n].raw,
       materialSource(n) {
         const rows = db.routes[n] || [];
         const route = rows.find((r) => r[2] === "target-reward") || rows[0];

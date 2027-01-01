@@ -5587,11 +5587,19 @@ body .cInvite .cGuideHelp {
 #trail .power-row img {width:60px;height:60px;object-fit:contain;background:#142521;border:1px solid var(--rule)}
 #trail .power-track {height:6px;margin-top:5px;background:#ffffff24}
 #trail .power-track i {display:block;height:100%;background:var(--metal)}
-#trail .power-row:first-of-type .power-track i {background:var(--glint)}
-#trail .power-row:last-child strong {color:var(--metal)}
+#trail .power-row strong {text-align:center}
+#trail .power-row strong small {font-size:.78rem;font-weight:500;color:inherit}
+#trail .power-row+.power-row strong {color:var(--metal)}
+#trail .attack-scale .power-row:has(+.power-row) .power-track i {background:var(--glint)}
+#trail .attack-scale .power-row:has(+.power-row)>div:nth-child(2) {font-weight:700}
+#trail .attack-meaning {font-size:.95rem;line-height:1.55;color:var(--light)}
+#trail .attack-verdict {font-weight:700;color:var(--glint);line-height:1.55}
+#trail details.attack-guide {border-top:0;margin-top:-8px}
+#trail .attack-guide>div {display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid var(--rule)}
+#trail .attack-guide [dir=ltr] {font-variant-numeric:tabular-nums;color:var(--glint);white-space:nowrap}
+#trail .attack-guide a {display:inline-block;color:var(--metal);padding:10px 0;min-height:44px}
 #trail .power-row>div:first-child {text-align:center;overflow-wrap:anywhere}
 #trail .power-row a {font-size:.76rem;color:var(--metal)}
-#trail .power-row:first-of-type>div:nth-child(2) {font-weight:700}
 .camp-loading {position:fixed;inset:auto 0 0;z-index:100;background:#102720;color:#fbe6b9;border-top:1px solid #b9a077;text-align:center;padding:18px}
 .camp-loading button {min-height:44px;color:inherit;background:none;border:1px solid currentColor;padding-inline:15px}
 @media(max-width:720px){

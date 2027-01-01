@@ -2,6 +2,10 @@
 
 One entry per release. Versions follow major.minor.patch.
 
+## [0.14.1] - 2027-01-01
+
+- Explain Smithy Attack beside each comparison, show the difference from the starter, and match both in-game display settings without implying damage per hit.
+
 ## [0.14.0] - 2027-01-01
 
 - Keep hunter imports in the desktop app only, load Camp on demand, compare weapon moves and upgrades visually, and resume the last coaching step.

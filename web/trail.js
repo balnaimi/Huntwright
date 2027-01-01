@@ -26,8 +26,15 @@ const english = {
   holdOn: "Keep your gear if the story is going smoothly. If hunts drag, check the weapon below before replacing armor.",
   keepFirst: "If you are progressing comfortably, keep your gear. Otherwise choose your weapon type to see one upgrade goal.",
   oneGoal: "One weapon to work toward",
-  compareStart: "Compared with the starting weapon",
-  notDamage: "Compare the Attack value at the Smithy. This is not damage per hit. If yours is similar, try targeting a weak spot before spending materials.",
+  compareStart: "Weapon attack at the Smithy",
+  notDamage: "This number rates the weapon, not a single hit. Damage depends on the move and where it lands.",
+  gain: "The suggested weapon has {n} more Attack than the starter.",
+  loss: "The suggested weapon has {n} less Attack than the starter.",
+  equalPower: "Both weapons have the same Attack.",
+  whyAttack: "Why are the numbers so high?",
+  coefficient: "The game multiplies base Attack by a number specific to each weapon type for display. Compare weapons of the same type.",
+  displayPath: "Seeing the smaller number? Check Options › Game Settings › Weapon Attack Power Display. Display Without Coefficient shows base Attack. Neither setting changes damage.",
+  attackHelp: "Capcom: Attack display",
   buildIt: "How do I craft it?",
   atForge: "At the Smithy, follow this branch. Skip any steps you have already made.",
   from: "Upgrade from",
@@ -764,16 +771,31 @@ export function startTrail({
     const { gear, swap, attack, outfit, innate } = goal;
     const starter = samples[kind];
     const reason = innate.find((s) => t.benefits[s]);
-    const base = armor ? 0 : fitting.trail.baseAttack(starter);
+    const { displayedAttack, rawAttack } = fitting.trail;
+    const base = displayedAttack(starter);
+    const difference = attack - base;
+    const verdict = (difference > 0 ? t.gain : difference < 0 ? t.loss : t.equalPower)
+      .replace("{n}", amount(Math.abs(difference)));
+    // Starter values are exact; some later weapons round their displayed Attack.
+    const factor = base / rawAttack(starter);
+    function explain(name) {
+      const raw = rawAttack(name), shown = displayedAttack(name);
+      const op = Math.abs(raw * factor - shown) < 0.001 ? "=" : "≈";
+      return `<div>${b(label(name))} ${amount(`${raw} × ${factor} ${op} ${shown}`)}</div>`;
+    }
     const row = (name, title, power) => `<div class="power-row">
       <div><img src="${photo(name)}" alt="">${credit(name)}</div><div><small>${title}</small>${b(label(name))}
       <div class="power-track" aria-hidden="true"><i style="width:${100 * power / Math.max(base, attack, 1)}%"></i></div></div>
-      <strong>${amount(power)}</strong></div>`;
+      <strong><small>${t.attack}</small>${amount(power)}</strong></div>`;
     const comparison = armor || starter === gear ? "" : `
-      <div class="attack-scale"><b>${t.attack} · ${t.compareStart}</b>
-        ${row(gear, t.sampleAttack, attack)}${row(starter, t.startGear, base)}</div>
-      ${reason ? `<p><strong>${b(label(reason))}</strong> · ${t.benefits[reason]}</p>` : ""}
-      <small>${t.notDamage}</small>`;
+      <div class="attack-scale"><b>${t.compareStart}</b>
+        <div class="attack-meaning">${t.notDamage}</div>
+        ${row(gear, t.sampleAttack, attack)}${row(starter, t.startGear, base)}
+        <div class="attack-verdict">${verdict}</div></div>
+      <details class="attack-guide"><summary>${t.whyAttack}</summary>
+        <p>${t.coefficient}</p>${explain(gear)}${explain(starter)}<p>${t.displayPath}</p>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.monsterhunter.com/support/wilds/en/faq/detail/075">${t.attackHelp} ↗</a></details>
+      ${reason ? `<p><strong>${b(label(reason))}</strong> · ${t.benefits[reason]}</p>` : ""}`;
     const armorList = `<details class="smith-outfit"><summary>${t.whyTarget}</summary>
       <p>${t.gearNote} ${t.compare}</p>${outfit.map((n, i) => n ? item(n, fitting.role(i + 2)) : "").join("")}</details>`;
     return `${comparison || item(gear, armor ? `${t.defense} · ${amount(attack)}` : t.oneGoal)}
