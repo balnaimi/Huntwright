@@ -659,6 +659,12 @@ export async function fittingRoom({
   return {
     trail: {
       kinds: planner.kinds,
+      samples: Object.fromEntries(
+        Object.entries(weapons)
+          .filter(([, spec]) => spec.start)
+          .map(([name]) => [info[name].kind, name]),
+      ),
+      technique: (k) => (ar ? locale.tips[k] : profiles[k].tip),
       type,
       photo,
       credit,

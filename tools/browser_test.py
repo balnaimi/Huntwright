@@ -44,9 +44,24 @@ with sync_playwright() as p:
         page.locator('#open').click()
         page.wait_for_selector('#trail h1')
         assert not page.locator('#card').is_visible()
+        assert page.locator('[data-help=finder]').is_visible()
+        assert not page.locator('#trail img').count()
+        page.click('[data-help=finder]')
+        for step in ('close', 'power', 'hammer'):
+            page.click('[data-answer=' + step + ']')
+        assert 'route=close.power.hammer' in page.url
+        page.locator('.camp-recommendation img').first.evaluate('i=>i.decode()')
+        page.click('[data-help=swap]')
+        assert 'route=close.power.great-sword' in page.url
+        page.click('[data-help=swap]')
+        page.click('[data-help=accept]')
+        page.click('[data-help=train]')
+        assert page.locator('#trail details').count() == 2
+        page.click('.trail-back')
         assert page.locator('#trail .trail-choices button').count() == 4
         assert page.locator('[data-level=simple]').get_attribute('aria-pressed') == 'true'
         for issue in ['start', 'slow', 'hurt', 'fine']:
+            page.click('[data-help=grow]')
             page.locator('[data-help=' + issue + ']').click()
             assert page.locator('#trail .trail-do').inner_text()
             assert not page.locator('#trail select:visible').count()
@@ -247,9 +262,14 @@ with sync_playwright() as p:
         page.locator('[data-style="balanced"][aria-pressed="true"]').wait_for(state='attached')
         page.goto(base + 'guide.html?guest=1&ui=' + lang)
         page.wait_for_selector('#trail h1')
+        assert not page.locator('.camp-current').count()
+        page.click('[data-help=picker]')
+        assert page.locator('[data-sample]').count() == 14
+        page.locator('[data-sample] img').evaluate_all('els=>Promise.all(els.map(i=>i.decode()))')
+        page.click('[data-sample=bow]')
+        page.click('[data-help=accept]')
         page.click('[data-help=gear]')
-        assert page.locator('[data-trail-weapon]').input_value() == ''
-        page.select_option('[data-trail-weapon]', 'bow')
+        assert page.locator('[data-trail-weapon]').input_value() == 'bow'
         page.select_option('#trailStage', '3')
         page.click('#trailLanguage')
         page.wait_for_selector(f'html:not([lang={lang}]) #trailExample img')

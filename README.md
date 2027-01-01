@@ -8,9 +8,9 @@ An unofficial, non-commercial field guide for Monster Hunter Wilds. Pick one of 
 
 ## Your first hunt
 
-Open the [Simple guide](https://balnaimi.github.io/Huntwright/guide.html?display=simple) and pick the sentence that sounds like your last hunt. Read one action, then expand the reason or a practice move if you want it. When hunts are going well, keep your equipment. A gear example is a target, not an instruction to craft it.
+Open [Camp](https://balnaimi.github.io/Huntwright/guide.html?display=simple). Answer three questions about how you like to fight, or pick a weapon you already enjoy. Compare two pictured weapons and try the practice move before you choose. Once you pick a class, Camp gives you a lesson, one All-round gear target for your stage, monster advice and help deciding when to upgrade. If hunts are going well, keep your gear.
 
-Switch to **Advanced** for the full field guide. The view switch remembers your choice on this device. A direct monster or build link opens the full journal without changing that preference. Guest preferences stay separate.
+Switch to **Hunter’s Journal** for the full field guide. The view switch remembers your choice on this device. A direct monster or build link opens the full journal without changing that preference. Guest preferences stay separate.
 
 ## Start with one set
 

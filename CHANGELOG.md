@@ -2,6 +2,13 @@
 
 One entry per release. Versions follow major.minor.patch.
 
+## [0.11.0] - 2027-01-01
+
+- Start in Camp with three short questions or pick a familiar weapon directly. No account or import required.
+- Compare a pictured recommendation with an alternative, including trade-offs and a practice move for each of the 14 classes. Trying a weapon does not replace your choice until you confirm it.
+- Learn your weapon, see one All-round set for your stage, prepare for a monster or decide when to upgrade. The planner still ranks the main set on performance, not cost.
+- Keep the illustrated Hunter’s Journal one click away, with new English and Arabic navigation on the web and desktop.
+
 ## [0.10.0] - 2027-01-01
 
 - Start in Simple with a question about your last hunt. Get one action for starting out, long hunts, frequent faints or a smooth story run. Expand the reason and follow-up only when needed.

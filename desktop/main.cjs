@@ -386,6 +386,7 @@ async function start() {
       ["guide.js", "text/javascript"],
       ["forge.js", "text/javascript"],
       ["fitting.js", "text/javascript"],
+      ["camp.webp", "image/webp"],
       ["trail.js", "text/javascript"],
       ["resources.js", "text/javascript"],
       ["guide.css", "text/css"],

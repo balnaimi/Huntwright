@@ -5277,3 +5277,117 @@ body .cInvite .cGuideHelp {
   #trail p {margin-bottom:12px}
   #trail .trail-footer {margin-top:10px}
 }
+/* A field sheet at the edge of camp, leaving the trail and fire visible. */
+#campScene {display:none}
+.simple-guide::before,.simple-guide::after {display:none}
+.simple-guide .air {z-index:1;opacity:.6}
+.simple-guide #trail {z-index:1}
+.simple-guide .air i {pointer-events:none}
+.simple-guide #campScene {display:block;position:fixed;inset:0;pointer-events:none;background:linear-gradient(#081812ac,transparent 20%,transparent 79%,#08151070),url("camp.webp") 25% center / cover no-repeat,#14221e}
+[dir=rtl] .simple-guide #campScene {transform:scaleX(-1)}
+.simple-guide .hw-tools {position:relative;z-index:2;max-width:100%;padding:14px 4%;background:linear-gradient(#0b1a19e8,#0c1a1780,transparent);gap:16px}
+.simple-guide #hw-home {font:bold 1.35rem Georgia,serif;letter-spacing:.02em;color:#ffedbf;text-shadow:0 2px 5px #000}
+.simple-guide #hw-home:before {content:'';vertical-align:middle;display:inline-block;width:40px;height:40px;margin-inline-end:9px;background:url('icon.png') center/contain no-repeat}
+#viewMode {border-radius:3px;box-shadow:0 2px 5px #0004}
+#viewMode button {font-size:.97rem;padding-inline:20px}
+#trailLanguage,#hw-version {text-shadow:0 1px 3px #000}
+#trail {max-width:min(1350px,94%);margin:clamp(12px,5vh,58px) auto 0;min-height:calc(90svh - 80px);display:flex;justify-content:center;flex-direction:column;align-items:flex-end;padding:0 2% 36px}
+#trail .trail-book,#trail .trail-footer {width:min(552px,55%)}
+#trail:not([data-page=monster]) .trail-book {display:block}
+#trail .trail-book {border:3px solid #695033;outline-offset:-10px;border-radius:4px;box-shadow:0 16px 40px #070c0b80,0 0 0 1px #ccac79,inset 0 0 35px #7b48204d}
+#trail .trail-notes {padding:clamp(24px,3.1vw,44px)}
+#trail[data-page=home] .trail-notes {padding-block:clamp(32px,5.2vh,60px)}
+#trail[data-page=home] h1 {font-size:clamp(1.9rem,3vw,2.65rem);text-wrap:balance;margin:18px 0 12px;line-height:1.32}
+#trail[data-page=home] p {font-size:1.1rem;margin-bottom:24px}
+#trail .trail-badge {display:flex;gap:8px;align-items:center;color:#674624;font-size:.9rem}
+#trail .trail-badge:after {content:'';flex:1;min-width:18px;border-top:1px solid #996b39aa}
+#trail .trail-badge:before {margin:0;font-size:.7rem}
+#trail .trail-secondary,#trail .camp-known {width:100%;min-height:52px;padding-inline:18px;border-radius:2px;font-size:1.05rem}
+#trail .camp-cta {font-size:1.22rem;min-height:62px;box-shadow:inset 0 0 0 3px #154234,inset 0 0 0 4px #d8ba756b,0 3px 7px #3929122e;color:#ffe7ad}
+#trail .camp-known {border:1px solid #8057317a;margin-top:12px}
+#trail .camp-shortcuts {display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin-top:20px;border-top:1px solid #8354226b;padding-top:10px}
+#trail .camp-shortcuts button,#trail .camp-back button {font-size:.94rem;gap:5px}
+#trail .camp-back {display:flex;gap:5px 15px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin-bottom:12px}
+#trail .camp-back span,#trail .camp-shortcuts span {display:none}
+#trail .camp-shortcuts button {text-decoration:underline;text-underline-offset:5px}
+#trail .camp-back button {padding:0;text-decoration:none}
+#trail .camp-back button:hover,#trail .camp-shortcuts button:hover {text-decoration:underline}
+#trail .camp-progress {display:flex;gap:6px;align-items:center;font-size:.9rem;font-weight:bold;color:#5e411e;margin-bottom:18px}
+#trail .camp-progress i {flex:1;height:4px;background:#94622d4d}
+#trail .camp-progress i.lit {background:#1a513f}
+#trail .camp-progress span {margin-inline-end:12px}
+#trail .camp-quiz button,#trail .camp-alt {padding:10px 6px}
+#trail .camp-quiz b,#trail .camp-alt b {flex:1}
+#trail .camp-known:hover,#trail .camp-alt:hover,#trail .camp-rack button:hover {background:#e4c28a;color:#10291e}
+#trail .camp-thumb {display:block;box-shadow:0 2px 4px #2f1e0b33;width:72px;height:72px;object-fit:contain;background:#101b18;border:1px solid #624526;border-radius:3px;flex:none;filter:brightness(1.45)}
+#trail .camp-alt {width:100%;border-block:1px solid #9066356b;margin:12px 0}
+#trail .camp-alt img {width:48px;height:48px}
+#trail .camp-current,#trail .camp-recommendation {display:flex;align-items:center;gap:20px}
+#trail .camp-current .camp-thumb {width:98px;height:98px}
+#trail .camp-current h1,#trail[data-page=home] .camp-current h1 {margin:0;font-size:1.8rem}
+#trail .camp-current {margin:15px 0 22px}
+#trail .camp-recommendation h1 {margin-top:0;font-size:1.8rem}
+#trail .camp-recommendation p {margin:0}
+#trail .camp-display {text-align:center;flex:0 0 30%;font-size:.84rem}
+#trail .camp-display img {width:100%;height:auto;aspect-ratio:1;margin:0 auto 6px}
+#trail .camp-display a {font-size:.8rem;color:#164331}
+#trail p.caution {margin:18px 0;padding:10px 0;border-block:1px solid #91643f6b}
+#trail .camp-hint {font-size:.94rem;margin:12px 0 0}
+#trail .camp-rack {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-block:10px}
+#trail .camp-rack button {justify-content:start;padding:4px;gap:10px;border:1px solid #976c3a6b;min-width:0;font-size:.96rem}
+#trail .camp-rack button[aria-pressed=true] {border-color:#153b29;background:#e6c492}
+#trail .camp-rack img {width:56px;height:56px}
+#trail[data-page=picker] :is(.trail-book,.trail-footer) {width:min(670px,68%)}
+#trail[data-page=monster] :is(.trail-book,.trail-footer) {width:min(100%,970px);margin-inline:auto}
+#trail .camp-pack {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0;color:#273b25;font-weight:bold}
+#trail .camp-pack img {height:40px;width:40px;object-fit:contain}
+#trail .camp-pack bdi+img {margin-inline-start:10px}
+#trail .trail-footer {margin-top:8px}
+@media(min-width:961px){
+  .simple-guide #campScene {background-position:12% 50%}
+  #trail:not([data-page=home]) {margin-top:8px}
+}
+@media(max-width:960px){
+  #trail .trail-book,#trail .trail-footer,#trail[data-page=picker] :is(.trail-book,.trail-footer) {width:min(540px,71%)}
+  .simple-guide .hw-tools {gap:10px}
+  #viewMode button {padding-inline:11px}
+}
+@media(max-width:720px){
+  .simple-guide #campScene {background-size:100% 100%,cover;background-position:center,18% center}
+  .simple-guide:has(#trail[data-page=home]) #campScene {background-image:linear-gradient(#061616ab,transparent 24%,#13231f00 59%,#0a211b 97%),url('camp.webp');background-size:100% 100%,cover;height:clamp(314px,85vw,450px);background-position:center,left top}
+  .simple-guide {background:#0a211b}
+  .simple-guide #campScene {background-color:#0a211b}
+  .simple-guide:has(#trail[data-page=home]) #campScene {background-size:100% 100%, auto 100%}
+  .simple-guide .hw-tools {padding:8px 10px;gap:5px;flex-wrap:nowrap}
+  .simple-guide #hw-home {font-size:0}
+  .simple-guide #hw-home:before {width:36px;height:44px;margin:0}
+  #viewMode button {padding-inline:8px;font-size:.88rem}
+  #trail {max-width:100%;padding:0 10px 24px;min-height:auto;margin-top:6px}
+  #trail[data-page=home] {margin-top:clamp(128px,46vw,248px)}
+  #trail .trail-book,#trail .trail-footer,#trail[data-page=picker] :is(.trail-book,.trail-footer) {width:100%}
+  #trail .trail-notes,#trail[data-page=home] .trail-notes {padding:16px 21px 24px}
+  #trail[data-page=home] .trail-notes {padding-top:24px}
+  #trail[data-page=home] h1 {margin:12px 0 8px;font-size:1.86rem}
+  #trail[data-page=home] p {font-size:1rem;margin-bottom:16px}
+  #trail .camp-back {margin-bottom:5px;gap:3px 9px}
+  #trail .camp-back button,#trail .camp-shortcuts button {font-size:.87rem}
+  #trail .camp-rack img {width:40px;height:40px}
+  #trail .camp-rack button bdi {min-width:0}
+  body:not(.simple-guide) .hw-tools #viewMode {order:1;flex-basis:100%;justify-content:center}
+  body:not(.simple-guide) #viewMode button {flex:1}
+  .simple-guide .hw-tools #viewMode {order:0}
+  .hw-tools:not(:has(#trailLanguage[hidden])) #viewMode button {padding-inline:7px}
+  #trail .camp-rack button {font-size:.82rem;gap:6px}
+  #trail .camp-recommendation {gap:12px}
+  #trail .camp-recommendation h1,#trail[data-page=home] .camp-current h1 {font-size:1.46rem}
+  #trail .camp-shortcuts {margin-top:14px;padding-top:5px}
+  #trail .camp-quiz button {gap:10px}
+  #trail .camp-quiz img {width:58px;height:58px}
+  #trail .camp-current img.camp-thumb {width:76px;height:76px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #trail .trail-book {animation:unfold-note .23s ease-out}
+  .simple-guide #campScene:after {content:'';position:absolute;inset:0;background:radial-gradient(ellipse 18% 19% at 25% 79%,#ff991233,transparent);animation:fire-glow 3s ease-in-out infinite alternate}
+}
+@keyframes unfold-note {from {opacity:.45;transform:translateY(6px) rotate(.35deg)}to {opacity:1;transform:none}}
+@keyframes fire-glow {from{opacity:.12}to{opacity:.91}}

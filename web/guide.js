@@ -4513,15 +4513,19 @@ simpleGuide = startTrail({
   ar, locale: trailLocale, guest: guestView, params, hash: initialHash,
   monsters, fitting, titleOf, esc, b, active: () => selected,
   changeLanguage: langLink.textContent,
+  supplies(m) {
+    const name = pickup[m.slug] || "Mega Potion";
+    return { name: N(name), icon: guardianBag.find(x => x.en === name)?.icon || carryIcons[name] };
+  },
   openBook(action, m, kind, stage) {
     if (!action) return syncGuide();
     activeView = action === "map" ? "hunt" : "gear";
-    if (action === "set") {
+    if (kind) {
       prefer = Math.floor(stage / 2);
       mode = stage % 2;
-      if (!m.full[prefer]) m = monsters.find(x => x.slug === "chatacabra");
+      if (action === "set" && !m.full[prefer]) m = monsters.find(x => x.slug === "chatacabra");
       fitting.trail.select(kind);
-      saveStage();
+      if (action === "set") saveStage();
     }
     if (selected !== m) illustration = "ink";
     selected = m;
