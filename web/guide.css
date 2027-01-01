@@ -5639,6 +5639,32 @@ body .cInvite .cGuideHelp {
   .settings .journal-scale>span {width:100%}
 }
 
+/* Item recipes stay with their equipment row. The image is still a zoom control. */
+#card button.craft-name,#trail .camp-part button.craft-name {
+  display:inline;min-height:0;min-width:0;width:auto;max-width:100%;text-align:start;cursor:pointer;
+  border:0;background:none;color:inherit;box-shadow:none;font:inherit;padding:3px 0;margin:0;
+  text-decoration:underline dotted;text-underline-offset:4px;overflow-wrap:anywhere
+}
+#card .craft-name:is(:hover,:focus-visible),#trail .camp-part .craft-name:hover {text-decoration-style:solid}
+#card .kit-piece,#card .kit-charm {flex-wrap:wrap}
+#card .kit-piece>div:first-of-type,#card .kit-charm>span {flex:1;min-width:0}
+#card .piece-craft {grid-column:1/-1;flex:0 0 100%;min-width:0;max-width:100%;box-sizing:border-box;
+  color:#352d20;background:#335d4010;border:1px solid #345a4138;border-inline-start:3px solid #416d4a;
+  font-size:.94rem;line-height:1.55;overflow-wrap:anywhere;padding:0 12px;text-align:start}
+#card .piece-craft>summary,#trail .camp-part .piece-craft>summary {
+  color:#214c38;font-size:.95rem;line-height:1.6;font-weight:750;cursor:pointer;padding:10px 0;min-height:44px;box-sizing:border-box}
+#card .piece-craft>summary:hover {text-decoration:underline;text-underline-offset:4px}
+#card .piece-craft[open] {background:#f4ecd9;padding-bottom:8px}
+#card .piece-craft .craft-price,#trail .camp-part .craft-price {display:inline-block;color:#784514;white-space:nowrap;margin-inline-start:6px}
+#card .craft-body ol,#trail .camp-part .craft-body ol {display:block;padding-inline-start:1.25em;margin:4px 0}
+#card .craft-body ol>li {display:list-item;margin:0 0 14px;padding:0}
+#card .piece-craft .mat-notes,#trail .camp-part .mat-notes {border:0;margin:0;padding:0;background:none}
+#card .piece-craft .mat-notes>summary {cursor:pointer;padding:8px 0;color:#70351f;font-size:.9rem;font-weight:700}
+#card .piece-craft .mat-rule {font-size:.85rem;color:#53422b}
+#trail .camp-part .piece-craft {padding:0 10px;margin:0 0 8px;border-inline-start:2px solid var(--glint)}
+#trail .camp-part .piece-craft>summary {color:var(--glint)}
+#trail .camp-part .piece-craft .craft-price {color:var(--metal)}
+
 /* Keep the action and its rate together in either reading direction. */
 .mat-list {--accent:#22573f;--stroke:#885a3044;--wash:#7347240d;line-height:1.6;overflow-wrap:anywhere;margin-top:8px;text-align:start}
 #trail .mat-list {--accent:var(--glint);--stroke:var(--rule);--wash:#0b201dbf;font-size:.96rem}

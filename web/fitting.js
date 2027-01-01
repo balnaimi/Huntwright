@@ -337,7 +337,7 @@ export async function fittingRoom({
         ? t("tree", "Shared tree illustration")
         : t("shared", "Shared jewel icon")
       : t("image", "Image");
-    return `<small>${ext(meta.url, title)}</small>`;
+    return `<small>${ext(meta.url, title + " ↗")}</small>`;
   }
   function feature(n, round) {
     const w = weapons[n],
@@ -379,19 +379,56 @@ export async function fittingRoom({
     }
     return data.join(" · ");
   }
+  // Cache standalone routes only. An assembled kit may share pieces or use stored gear.
+  const singleRoutes = new Map();
+  function singleRoute(n) {
+    if (!singleRoutes.has(n)) singleRoutes.set(n, planner.costFor([n], [[]], null));
+    return singleRoutes.get(n);
+  }
+  const money = (amount) => number(amount.toLocaleString("en-US")) + " " + t("money", "z");
+  function craftName(n, text = label(n)) {
+    return `<button type="button" class="craft-name" aria-expanded="false">${b(text)}</button>`;
+  }
+  function craftSheet(n, rank, url = "") {
+    const plan = singleRoute(n);
+    return `<details class="piece-craft" data-craft="${esc(n)}" data-tier="${rank ? 1 : 0}">
+      <summary>${supply.craft} <span class="craft-price">${money(plan.cost)}</span></summary>
+      <div class="craft-body"></div>${url ? `<small>${ext(url, supply.refGear + " ↗")}</small>` : ""}</details>`;
+  }
+  function showRecipe(sheet) {
+    const body = sheet.querySelector(".craft-body");
+    if (!sheet.open || body.hasChildNodes()) return;
+    const plan = singleRoute(sheet.dataset.craft);
+    const rank = Number(sheet.dataset.tier);
+    const parts = (items) => materialList(items, rank) || `<p>${supply.zennyOnly}</p>`;
+    if (plan.steps.length === 1) {
+      body.innerHTML = parts(plan.materials);
+      return;
+    }
+    body.innerHTML = `<p>${supply.startPath}</p><ol>${plan.steps.map((step) =>
+      `<li><strong>${named(step.name)}</strong> · ${money(step.cost)}
+        ${step.from ? `<div>${t("uses", "Uses")} ${named(step.from)}</div>` : ""}
+        ${parts(step.materials)}</li>`).join("")}</ol>`;
+  }
+  const rowSelector = ".forge-item,.kit-piece,.kit-charm,.gs-weapon,.camp-part";
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest(".craft-name");
+    if (!button) return;
+    const sheet = button.closest(rowSelector).querySelector(".piece-craft");
+    sheet.open = !sheet.open;
+    showRecipe(sheet);
+  });
+  document.addEventListener("toggle", (event) => {
+    const sheet = event.target;
+    if (!sheet.matches?.("details.piece-craft")) return;
+    sheet.closest(rowSelector).querySelector(".craft-name").setAttribute("aria-expanded", String(sheet.open));
+    showRecipe(sheet);
+  }, true);
   function piece(x, j) {
     const n = x.gear[j],
       f = info[n],
       p = profiles[f.kind];
-    const name = weapons[n]
-      ? ext(
-          "https://wilds.mhdb.io/" +
-            (gameAr() ? "ar" : "en") +
-            "/weapons/" +
-            weapons[n].id,
-          label(n),
-        )
-      : named(n);
+    const name = craftName(n);
     const detail = p
       ? feature(n, x.rounds?.[j])
       : f.res
@@ -403,7 +440,7 @@ export async function fittingRoom({
       x.goal === "general"
         ? `<details class="swap-inline" data-swap="${j}"><summary>${t("swapHere", "Temporary alternative and trade-offs")}</summary></details>`
         : "";
-    return `<section class="forge-item" data-piece="${j}"><div>${picture(n)}${credit(n)}</div><div><small>${role(j)}${p ? " · " + esc(type(f.kind)) : ""}</small><h4>${name}</h4><div>${detail}</div><div>${list(f.skills)}</div><small>${t("slots", "Slots")}: ${slots(n, x.sockets?.[n])}${x.sockets?.[n] ? " · " + t("upgradeSlots", "Requires upgraded slots") : ""}</small>${p ? `<p>${esc(ar ? locale.tips[f.kind] : p.tip)} ${p.sources.map((url, i) => ext(url, "[" + (i + 1) + "]")).join(" ")}</p>` : ""}</div>${swap}</section>`;
+    return `<section class="forge-item" data-piece="${j}"><div>${picture(n)}${credit(n)}</div><div><small>${role(j)}${p ? " · " + esc(type(f.kind)) : ""}</small><h4>${name}</h4><div>${detail}</div><div>${list(f.skills)}</div><small>${t("slots", "Slots")}: ${slots(n, x.sockets?.[n])}${x.sockets?.[n] ? " · " + t("upgradeSlots", "Requires upgraded slots") : ""}</small>${p ? `<p>${esc(ar ? locale.tips[f.kind] : p.tip)} ${p.sources.map((url, i) => ext(url, "[" + (i + 1) + "]")).join(" ")}</p>` : ""}</div>${craftSheet(n, x.rank)}${swap}</section>`;
   }
   function sockets(x) {
     return (
@@ -432,6 +469,16 @@ export async function fittingRoom({
     "bone": "Search bonepiles. Mark one with the map filter and follow the route.",
     "mine": "Mine an outcrop. Mark one with the map filter and follow the route.",
     "small": "Slay this small monster and carve its body if intact.",
+    "craft": "Materials and where to find them",
+    "zennyOnly": "No materials required. Pay the smithy fee only.",
+    "startPath": "From scratch. Skip steps you have already completed.",
+    "refGear": "Equipment reference",
+    "bulaCarve": "Use the map icon filter to track Bulaqchi in areas 1 or 3. Slay one and carve its intact body before it decays. Each carve gives one.",
+    "tunaCatch": "Catch a Speartuna in the northeast of area 17. Try mornings during the Fallow.",
+    "pickEvent": "When available, complete the event quest Hungry for Ore? (two Tempered Gravios).",
+    "catEvent": "When available, complete the event quest Lalas and Toads and Bears, Oh My! (Doshaguma and Lala Barina).",
+    "mealEvent": "When available, complete the event quest Meat at the Heart of Wyveria (Quematrice and Rathalos).",
+    "gajauCatch": "Catch a Gajau in northern area 12 or northeastern area 17.",
     "symbolI": "Check the rewards for a 5\u2605 Tempered monster quest.",
     "symbolII": "Check the rewards for a 6\u2605 Tempered monster quest.",
     "symbolIII": "Check the rewards for a 7\u2605 or 8\u2605 Tempered monster quest.",
@@ -511,7 +558,7 @@ export async function fittingRoom({
     const first = list[0].routes[0];
     const shared = list.length > 1 && first && list.every(({ gather, routes }) =>
       !gather && routes[0]?.m === first.m && routes[0].rank === first.rank);
-    const rates = list.some(({ gather, routes }) => gather?.rate || routes.length);
+    const rates = list.some(({ gather, routes }) => (gather?.rate && gather.rate < 100) || routes.length);
     const wounds = list.some(({ routes }) => routes[0]?.method === "wound-destroyed");
     const header = shared ? `<div class="mat-common"><small>${supply.one}</small>${fieldHeader(first, diagram)}
       ${wounds ? `<div class="mat-tip">${supply.aim}</div>` : ""}</div>` : "";
@@ -600,7 +647,7 @@ export async function fittingRoom({
             const state = snapshot
               ? `${missing ? t("short", "Short") + " " + number(missing) + " · " : ""}${held ? t("available", "Spare owned") : t("target", "Not spare · craft or obtain")}`
               : "";
-            return `<section class="forge-item" data-alternative="${idx}"><div>${picture(n, slot >= 0)}${credit(n)}</div><div><small>${role(idx)} ${slot >= 0 ? " · " + stat(t("slot", "Slot"), slot + 1) : ""} ${state ? " · " + state : ""}</small><h4>${named(original)} ${ar ? "←" : "→"} ${named(n)}</h4><div>${stats.join(" · ")}</div>${weapon ? `<div>${feature(n, backupRound)}</div>` : ""}<div>${t("delta", "Skill change")}: ${list(delta, true) || t("same", "No change")}</div>${lost.length ? `<strong>${t("lost", "No longer fit")}: ${lost.map(named).join(" · ")}</strong>` : ""}${slot < 0 && row.length ? `<small>${t("refit", "Refit in slot order")}: ${row.map((g) => (g ? named(g) : t("empty", "Empty"))).join(" · ")}</small>` : ""}</div></section>`;
+            return `<section class="forge-item" data-alternative="${idx}"><div>${picture(n, slot >= 0)}${credit(n)}</div><div><small>${role(idx)} ${slot >= 0 ? " · " + stat(t("slot", "Slot"), slot + 1) : ""} ${state ? " · " + state : ""}</small><h4>${named(original)} ${ar ? "←" : "→"} ${slot < 0 ? craftName(n) : named(n)}</h4><div>${stats.join(" · ")}</div>${weapon ? `<div>${feature(n, backupRound)}</div>` : ""}<div>${t("delta", "Skill change")}: ${list(delta, true) || t("same", "No change")}</div>${lost.length ? `<strong>${t("lost", "No longer fit")}: ${lost.map(named).join(" · ")}</strong>` : ""}${slot < 0 && row.length ? `<small>${t("refit", "Refit in slot order")}: ${row.map((g) => (g ? named(g) : t("empty", "Empty"))).join(" · ")}</small>` : ""}</div>${slot < 0 ? craftSheet(n, x.rank) : ""}</section>`;
           },
         )
         .join("")
@@ -782,6 +829,8 @@ export async function fittingRoom({
   }
   return {
     attack,
+    craftSheet,
+    craftName,
     trail: {
       kinds: planner.kinds,
       samples: Object.fromEntries(

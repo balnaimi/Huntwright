@@ -159,6 +159,10 @@ with sync_playwright() as p:
         page.wait_for_selector('#trail[data-place=smithy] [data-equipped=hammer]')
         page.click('.smith-outfit summary')
         assert page.locator('.smith-outfit img').count() >= 5
+        part = page.locator('.smith-outfit .camp-part').first
+        part.locator('.craft-name').click()
+        part.locator('.piece-craft[open] .craft-body').wait_for()
+        assert part.locator('.craft-body').inner_text().strip()
         page.locator('.smith-outfit img').evaluate_all('els=>Promise.all(els.map(i=>i.decode()))')
         page.click('[data-help=depart]')
         page.wait_for_selector('#trail[data-place=book] #trailMonster')
@@ -414,6 +418,26 @@ with sync_playwright() as p:
         page.keyboard.press('Escape')
         recipe.locator('.mat-notes > summary').first.click()
         assert '30%' in recipe.locator('.mat-notes[open]').inner_text()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.goto(base + 'guide.html?ui=' + lang + '&display=advanced&view=gear&style=specialized&main=great-sword&goal=general&mode=first&rank=high#blangonga')
+        head = page.locator('.forge-gear [data-piece="2"]')
+        sheet = head.locator('details[data-craft="Bulaqchi Specs α"]')
+        name = head.locator('h4 .craft-name')
+        name.wait_for()
+        before = (page.url, len(page.context.pages), page.locator('[data-prep]:checked').count())
+        name.click()
+        ingredient = sheet.locator('[data-material="Bulaqchi Carapace"]')
+        ingredient.wait_for()
+        assert '2,500' in sheet.locator('.craft-price').inner_text()
+        assert sheet.locator('[data-material]').count() == 1
+        assert ingredient.locator('.mat-name .numeric-token').inner_text() == '×5'
+        assert ingredient.locator('.mat-rate').inner_text() == '100%'
+        assert '1' in ingredient.locator('.mat-action').inner_text() and '3' in ingredient.locator('.mat-action').inner_text()
+        sheet.locator('summary').first.click()
+        ingredient.wait_for(state='hidden')
+        name.press('Enter')
+        ingredient.wait_for()
+        assert before == (page.url, len(page.context.pages), page.locator('[data-prep]:checked').count())
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.goto(base + 'guide.html?verify&ui=' + lang)
         page.locator('body[data-test]').wait_for(state='attached', timeout=90000)

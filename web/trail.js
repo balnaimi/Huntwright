@@ -761,8 +761,10 @@ export function startTrail({
   function art() {
     return `<figure><div class="camp-target"><img class="trail-monster" alt="${esc(titleOf(monster))}" src="${monster.art}">${monster.pin ? `<i aria-hidden="true" style="left:${monster.pin[0]}%;top:${monster.pin[1]}%"></i>` : ""}</div><figcaption><img alt="" src="${monster.icon}">${b(titleOf(monster))}</figcaption></figure>`;
   }
-  const item = (n, caption) =>
-    `<div class="trail-item"><div><img src="${photo(n)}" alt="${esc(label(n))}">${credit(n)}</div><div><small>${caption}</small><strong>${b(label(n))}</strong></div></div>`;
+  const item = (n, caption, craft = false) => {
+    const row = `<div class="trail-item"><div><img src="${photo(n)}" alt="${esc(label(n))}">${credit(n)}</div><div><small>${caption}</small><strong>${craft ? fitting.craftName(n) : b(label(n))}</strong></div></div>`;
+    return craft ? `<section class="camp-part">${row}${fitting.craftSheet(n, Math.floor(stage / 2))}</section>` : row;
+  };
   const amount = (n) => `<bdi dir="ltr">${n}</bdi>`;
   function recipe({ route, held }) {
     if (held) return `<p class="pass-mark">${t.haveIt}</p>`;
@@ -809,10 +811,10 @@ export function startTrail({
         <a target="_blank" rel="noopener noreferrer" href="https://www.monsterhunter.com/support/wilds/en/faq/detail/075">${t.attackHelp} ↗</a></details>
       ${reason ? `<p><strong>${b(label(reason))}</strong> · ${t.benefits[reason]}</p>` : ""}`;
     const armorList = `<details class="smith-outfit"><summary>${t.whyTarget}</summary>
-      <p>${t.gearNote} ${t.compare}</p>${outfit.map((n, i) => n ? item(n, fitting.role(i + 2)) : "").join("")}</details>`;
+      <p>${t.gearNote} ${t.compare}</p>${outfit.map((n, i) => n ? item(n, fitting.role(i + 2), true) : "").join("")}</details>`;
     return `${comparison || item(gear, armor ? `${t.defense} · ${amount(attack)}` : t.oneGoal)}
       ${recipe(goal)}${page === "gear" ? armorList : `<p>${t.future}</p>`}
-      ${swap ? `<details class="camp-spare"><summary>${t.backup}</summary>${item(swap, t.backup)}</details>` : ""}
+      ${swap ? `<details class="camp-spare"><summary>${t.backup}</summary>${item(swap, t.backup, true)}</details>` : ""}
       ${go("set", t.set, "trail-link book-more")}`;
   }
   const slowTool = () => kind ? `<div class="camp-tool">${icon(kind)}${b(type(kind))}</div>` : "";

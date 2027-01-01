@@ -2,6 +2,10 @@
 
 One entry per release. Versions follow major.minor.patch.
 
+## [0.17.0] - 2027-01-01
+
+- Open each build item in place to see its own cost, upgrade steps and material locations. Add Bulaqchi gathering areas and cover the remaining planner ingredients.
+
 ## [0.16.0] - 2027-01-01
 
 - Show where to gather crafting materials, which parts to break and the reward odds in Camp and the Journal.

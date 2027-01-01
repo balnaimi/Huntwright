@@ -38,6 +38,23 @@ for (const [name, routes] of Object.entries(db.routes)) {
       assert(terms[key.slice(4)] && engine[key.slice(4)], name);
   }
 }
+const equipment = Object.entries(planner.pools)
+  .filter(([kind]) => kind !== "gem").flatMap(([, names]) => names);
+const standalone = new Set();
+for (const name of equipment) {
+  const path = planner.costFor([name], [[]], null);
+  assert.equal(path.steps.at(-1).name, name);
+  for (const ingredient of Object.keys(path.materials)) {
+    assert(db.routes[ingredient]?.length || extra[ingredient], `${name}: ${ingredient}`);
+    standalone.add(ingredient);
+  }
+}
+const specs = planner.costFor(["Bulaqchi Specs α"], [[]], null);
+assert.deepEqual(specs.materials, { "Bulaqchi Carapace": 5 });
+assert.equal(specs.cost, 2500);
+assert.equal(extra["Bulaqchi Carapace"].rank, "high");
+assert.equal(extra["Bulaqchi Shell"].rank, "low");
+console.log({ equipment: equipment.length, standaloneMaterials: standalone.size });
 assert.equal(kinds.length, 14);
 const used = new Set(),
   gems = new Set(),
