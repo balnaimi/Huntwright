@@ -30,6 +30,12 @@ pack = json.loads(read(AR, ref))
 keys = set(pack['strings'])
 profiles = json.loads(read('web/data/profiles.json', ref))
 translations = pack['forge']
+trail = pack['trail']
+if not set(profiles) <= set(trail) or not all(trail.values()):
+    sys.exit('Incomplete beginner guidance')
+for key in re.findall(r'\bt\.(\w+)', read('web/trail.js', ref)):
+    if key not in trail:
+        sys.exit('Missing simple view translation: ' + key)
 for field in ('types', 'tips'):
     if set(translations[field]) != set(profiles) or not all(translations[field].values()):
         sys.exit('Incomplete weapon localization: ' + field)

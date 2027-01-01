@@ -5209,3 +5209,71 @@ body .cInvite .cGuideHelp {
 .why-gear p {margin:4px 0;line-height:1.5;}
 .why-gear .why-gear {border:none;background:none;padding:0;}
 @media(max-width:520px){.goal-select select {width:100%;}.advanced>summary small {float:none;}}
+
+/* First hunts: a single question and one next step. */
+#trail[hidden], body.simple-guide main, .hw-tools [hidden], #loadState ~ main {display:none!important}
+.hw-tools {align-items:center;gap:8px;flex-wrap:wrap}
+#viewMode {display:flex;border:1px solid #aa966b;border-radius:6px;overflow:hidden;background:#12271ff0;margin-inline:auto}
+#viewMode:empty {display:none}
+#viewMode button {min-height:44px;padding:4px 16px;border:0;background:none;color:#f1e8cd;font-weight:bold}
+#viewMode button[aria-pressed=true] {color:#1f3026;background:#f4d396}
+#viewMode button:focus-visible {outline-offset:-4px;outline:2px solid currentColor}
+#trailLanguage {display:grid;min-height:44px;align-items:center}
+.simple-guide .hw-tools {max-width:1080px}
+#trail {max-width:1080px;margin:clamp(16px,6vh,72px) auto 0;padding:0 20px 26px;position:relative;color:#312513;color-scheme:light;overflow-wrap:anywhere}
+.trail-book {display:grid;grid-template-columns:40% minmax(0,1fr);background:linear-gradient(#f1dcb6aa,#eed3a4ad),var(--paper,none),#ecd4ac;border:4px solid #6b4328;border-radius:10px;box-shadow:0 18px 38px #0008,0 0 0 1px #c2a16a,inset 0 0 32px #85552570;outline:1px solid #82572b6b;outline-offset:-12px}
+.trail-illustration {display:grid;place-items:center;background:radial-gradient(ellipse,#f9e0a839 30%,#81471524 90%);padding:32px 22px;min-width:0;border-inline-end:1px solid #875c3280;box-shadow:inset 0 0 24px #69431542}
+#trail figure {margin:0;width:100%;text-align:center;color:#473218}
+#trail .trail-monster {display:block;width:100%;height:clamp(210px,27vw,335px);object-fit:contain;filter:drop-shadow(0 9px 5px #4c2f1738)}
+#trail figcaption {display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;font-size:1.12rem;font-weight:700}
+#trail figcaption img {width:54px;height:54px;object-fit:contain}
+.trail-notes {align-self:center;padding:clamp(26px,4vw,52px);min-width:0}
+#trail h1,#trail h2 {color:#2d2113;font-weight:700;line-height:1.32;margin:12px 0 8px;letter-spacing:normal;text-transform:none}
+#trail h1 {font-size:clamp(1.65rem,2.7vw,2.28rem)}
+#trail h1:focus {outline:none}
+:lang(en) #trail h1 {font-family:Georgia,serif}
+#trail h2 {font-size:1.23rem;margin-top:20px}
+#trail p {font-size:1.02rem;margin:0 0 18px;line-height:1.7;color:#4b381e}
+#trail .trail-do {font-size:1.16rem;color:#2b281b}
+.trail-badge {font-weight:700;color:#694019;font-size:.86rem}
+.trail-badge::before {content:'◆';margin-inline-end:10px}
+#trail button {display:flex;align-items:center;justify-content:space-between;text-align:start;gap:14px;background:none;min-height:44px;color:#194738;font-weight:700;border:0;padding:5px 0}
+#trail :is(button,summary,select,a):focus-visible {outline:3px solid #047262;outline-offset:2px}
+#trail .trail-choices {margin-block:22px 10px;border-top:1px solid #86552563}
+#trail .trail-choices button {width:100%;border-bottom:1px solid #86552563;min-height:59px;padding:10px 9px;color:#172f25;font-size:1.07rem}
+#trail button span {font-size:1.38rem;line-height:1}
+#trail .trail-choices button:is(:hover,:focus-visible),#trail .trail-secondary {background:#174938;color:#fff2ce}
+#trail .trail-secondary {margin-top:18px;padding:9px 17px;border-radius:5px}
+#trail .trail-secondary:hover {background:#0b342b}
+#trail .trail-link,#trail .trail-back,#trail a {text-decoration:underline;text-underline-offset:4px;font-size:.95rem}
+#trail details {border-block-start:1px solid #86552563;padding:4px 0}
+#trail summary {cursor:pointer;color:#144232;font-weight:700;line-height:1.6;padding:10px 0;min-height:46px}
+#trail label {display:block;font-weight:bold;margin:10px 0 0}
+#trail select {display:block;width:100%;border:1px solid #79552e;border-radius:5px;margin:6px 0 10px;min-height:46px;color:#272316;background:#fff1d1;font:inherit;padding:6px 10px}
+#trail small {display:block;color:#584123;font-size:.89rem}
+#trail .trail-item {display:flex;align-items:center;gap:16px;margin:18px 0 12px}
+#trail .trail-item>div:first-child {flex:0 0 87px;text-align:center}
+#trail .trail-item img {width:84px;height:84px;object-fit:contain;background:#17281e;border:2px solid #846439;border-radius:7px}
+#trail .trail-item a {color:#164536;font-size:.82rem}
+#trail .trail-item strong {display:block;font-size:1.16rem}
+#trail .trail-footer {display:flex;justify-content:center;margin-top:18px}
+#trail .trail-footer :is(button,a) {color:#ffe6b7;text-shadow:0 1px 4px black;min-height:44px;padding:8px 14px;background:#10251ed9;border-radius:5px}
+@media(max-width:720px){
+  .hw-tools {padding:6px 10px;gap:5px;font-size:.82rem}
+  #viewMode button {padding:5px 9px}
+  .simple-guide #hw-version {display:none}
+  #trail {margin-top:8px;padding:0 10px 16px}
+  .trail-book {grid-template-columns:minmax(0,1fr);outline-offset:-8px}
+  .trail-illustration {padding:14px 16px 4px;border-inline-end:0;border-bottom:1px solid #91653850}
+  #trail figure {display:flex;justify-content:center;align-items:center;gap:8px}
+  #trail .trail-monster {height:clamp(92px,17vh,146px);width:52%}
+  #trail figcaption {margin:0;flex-direction:column;gap:3px;font-size:.94rem}
+  #trail figcaption img {width:44px;height:44px}
+  .trail-notes {padding:18px 20px 22px}
+  #trail:not([data-page=home],[data-page=monster]) .trail-illustration,.trail-badge {display:none}
+  #trail h1 {margin-top:4px}
+  #trail .trail-choices {margin:12px 0 4px}
+  #trail .trail-choices button {min-height:53px;padding:7px 4px;font-size:1rem}
+  #trail p {margin-bottom:12px}
+  #trail .trail-footer {margin-top:10px}
+}

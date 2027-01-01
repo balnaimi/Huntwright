@@ -2,6 +2,12 @@
 
 One entry per release. Versions follow major.minor.patch.
 
+## [0.10.0] - 2027-01-01
+
+- Start in Simple with a question about your last hunt. Get one action for starting out, long hunts, frequent faints or a smooth story run. Expand the reason and follow-up only when needed.
+- Try a move for any of the 14 weapon classes, look up one monster target or preview one equipment goal with a temporary option when available. The same All-round planner powers both views.
+- Switch to Advanced for the full field guide, builds and local inventory. Existing direct links still open the detailed journal. English and Arabic are available on the web, Linux and Windows.
+
 ## [0.9.0] - 2027-01-01
 
 - Prioritize all-round performance across all 14 classes and show temporary alternatives under each piece.

@@ -1,6 +1,9 @@
 import { loadGuide } from "./resources.js";
 import { fittingRoom } from "./fitting.js";
-const { guide, library, release, arabic, forgeLocale, engineLocale } = await loadGuide();
+import { startTrail } from "./trail.js";
+const { guide, library, release, arabic, forgeLocale, engineLocale, trailLocale } = await loadGuide();
+const initialHash = location.hash;
+let simpleGuide;
 document.getElementById("loadState").remove();
 const {
   lang: edition,
@@ -100,6 +103,7 @@ function updateLanguageLinks() {
     if (guestView) home.searchParams.set("guest", "1");
     document.getElementById("hw-home").href = home.href;
   }
+  simpleGuide?.sync();
 }
 const english = library.english;
 
@@ -501,6 +505,7 @@ function installFolio() {
     }
   };
   document.addEventListener("keydown", (e) => {
+    if (document.body.classList.contains("simple-guide")) return;
     if (
       e.metaKey ||
       e.ctrlKey ||
@@ -4504,6 +4509,28 @@ window.addEventListener("hashchange", () => {
 });
 installFolio();
 languageControls();
+simpleGuide = startTrail({
+  ar, locale: trailLocale, guest: guestView, params, hash: initialHash,
+  monsters, fitting, titleOf, esc, b, active: () => selected,
+  changeLanguage: langLink.textContent,
+  openBook(action, m, kind, stage) {
+    if (!action) return syncGuide();
+    activeView = action === "map" ? "hunt" : "gear";
+    if (action === "set") {
+      prefer = Math.floor(stage / 2);
+      mode = stage % 2;
+      if (!m.full[prefer]) m = monsters.find(x => x.slug === "chatacabra");
+      fitting.trail.select(kind);
+      saveStage();
+    }
+    if (selected !== m) illustration = "ink";
+    selected = m;
+    if (fitting.current()) camp.refresh();
+    else show(m, prefer);
+    catalog();
+    revealTile();
+  },
+});
 camp.init();
 function assertArtwork(im) {
   if (!im.naturalWidth || !im.naturalHeight) throw Error("empty image");

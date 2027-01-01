@@ -30,6 +30,7 @@ export async function loadGuide() {
       arabic,
       release,
       home: locale.home,
+      trailLocale: locale.trail,
       forgeLocale: locale.forge,
       engineLocale: locale.engine,
     };

@@ -657,6 +657,42 @@ export async function fittingRoom({
     return { brief, gear, jewels, shopping, prep: materials(x) };
   }
   return {
+    trail: {
+      kinds: planner.kinds,
+      type,
+      photo,
+      credit,
+      label,
+      select(kind) {
+        pair[0] = kind;
+        style = "specialized";
+        goal = "general";
+      },
+      goalFor(m, kind, stage, armor) {
+        const rank = Math.floor(stage / 2);
+        if (!m.full[rank])
+          m = guide.monsters.find((x) => x.slug === "chatacabra");
+        const x = planner.build(
+          m,
+          rank,
+          stage % 2,
+          [kind, kind],
+          null,
+          "specialized",
+          "general",
+        );
+        const idx = armor ? 3 : 0;
+        const gear = x.gear[idx];
+        const swap = planner
+          .alternatives(x, m, snapshot)
+          .find((a) => a.idx === idx && a.slot < 0)?.n;
+        return {
+          gear,
+          swap,
+          attack: armor ? info[gear].defense : info[gear].attack,
+        };
+      },
+    },
     mixed,
     bind,
     render,

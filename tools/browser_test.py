@@ -42,7 +42,42 @@ with sync_playwright() as p:
         page.locator('#close').click()
         page.locator('#downloads').wait_for(state='hidden')
         page.locator('#open').click()
+        page.wait_for_selector('#trail h1')
+        assert not page.locator('#card').is_visible()
+        assert page.locator('#trail .trail-choices button').count() == 4
+        assert page.locator('[data-level=simple]').get_attribute('aria-pressed') == 'true'
+        for issue in ['start', 'slow', 'hurt', 'fine']:
+            page.locator('[data-help=' + issue + ']').click()
+            assert page.locator('#trail .trail-do').inner_text()
+            assert not page.locator('#trail select:visible').count()
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            if issue == 'start':
+                page.click('#trailPractice summary')
+                picker = page.locator('#trailPractice select')
+                types = picker.evaluate('e=>Array.from(e.options, o=>o.value).filter(Boolean)')
+                assert len(set(types)) == 14
+                tips = set()
+                for kind in types:
+                    picker.select_option(kind)
+                    tips.add(page.locator('#trailTip').inner_text())
+                assert len(tips) == len(types) and 'undefined' not in tips
+            if issue in ['slow', 'hurt']:
+                page.click('#trailGoal summary')
+                page.select_option('#trailGoal [data-trail-weapon]', 'hammer')
+                page.select_option('#trailStage', '1')
+                page.locator('#trailExample img').first.evaluate('i=>i.decode()')
+                assert page.locator('#trailExample strong').first.inner_text()
+            if issue == 'fine':
+                assert not page.locator('#trail select').count()
+            page.click('.trail-back')
+        page.click('[data-help=monster]')
+        page.select_option('#trailMonster', 'ajarakan')
+        assert page.locator('#trail h2 bdi').inner_text()
+        page.click('[data-help=map]')
         page.wait_for_selector('#card .name')
+        assert '#ajarakan' in page.url
+        page.click('[data-level=simple]')
+        page.click('.trail-back')
         assert 'guide.html' in page.url and page.locator('html').get_attribute('lang') == lang
         page.go_back()
         page.locator('#ink[src]').wait_for()
@@ -210,6 +245,28 @@ with sync_playwright() as p:
         assert 'style=balanced' in page.url
         page.goto(base+'guide.html?guest=1&main=hammer&reserve=bow#ajarakan')
         page.locator('[data-style="balanced"][aria-pressed="true"]').wait_for(state='attached')
+        page.goto(base + 'guide.html?guest=1&ui=' + lang)
+        page.wait_for_selector('#trail h1')
+        page.click('[data-help=gear]')
+        assert page.locator('[data-trail-weapon]').input_value() == ''
+        page.select_option('[data-trail-weapon]', 'bow')
+        page.select_option('#trailStage', '3')
+        page.click('#trailLanguage')
+        page.wait_for_selector(f'html:not([lang={lang}]) #trailExample img')
+        assert 'guest=1' in page.url and page.locator('#trailStage').input_value() == '3'
+        example = page.locator('#trailExample img').first.get_attribute('src')
+        page.click('[data-help=set]')
+        page.wait_for_selector('.forge-gear')
+        assert 'main=bow' in page.url and 'guest=1' in page.url and 'goal=general' in page.url
+        assert page.locator('.forge-gear [data-piece="0"] img').first.get_attribute('src') == example
+        assert not page.locator('#campBar').count()
+        page.click('[data-level=simple]')
+        page.click('[data-level=advanced]')
+        page.goto(base + 'guide.html?guest=1')
+        page.wait_for_selector('#card .name')
+        page.click('[data-level=simple]')
+        page.reload()
+        page.wait_for_selector('#trail h1')
         page.goto(base + 'guide.html?verify&ui=' + lang)
         page.locator('body[data-test]').wait_for(state='attached', timeout=90000)
         result = page.evaluate('document.body.dataset.test')
