@@ -153,6 +153,9 @@ export function installAtlas({ ar, gameAr, locale, monsters, plate, fitting, db,
     if (isMonster) body += monster(id, r, related);
     if (r.k === "Training") body += hint("Use this target to practise weapon attacks in the Training Area.");
     if (r.k === "Items") {
+      if (id === "i731") body += hint("The image shows the deployed shield, not an inventory icon.");
+      if (id === "i440") body += hint("The appraisal symbol is tinted to match the catalogued item color.");
+      if (["i732", "i733", "i734", "i735"].includes(id)) body += hint("Action icon from the FINAL FANTASY XIV job guide.");
       const where = sources(id, "", state.rank);
       body += where;
       const note = r.obtain || r.supply || r.bonus || r.unverified || r.past;

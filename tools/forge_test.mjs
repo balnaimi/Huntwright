@@ -18,6 +18,10 @@ const { info, profiles, base } = db;
   const ingredients = new Set(), sources = new Set(), labels = new Set();
   for (const [id, row] of Object.entries(atlas)) {
     assert(row.n && locale.atlasNames[id] && locale.atlasUI[row.k], id);
+    if (row.k === "Items") {
+      const index = cache.art[row.n];
+      assert(Number.isInteger(index) && cache.images[index]?.startsWith("data:image/webp;base64,"), `Missing artwork: ${id} ${row.n}`);
+    }
     labels.add(row.n);
     if (row.text) assert.equal(row.text.length, locale.atlasNotes[id].length);
     const guidance = [row.obtain, row.supply, row.bonus, row.unverified, row.past].filter(Boolean);

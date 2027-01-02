@@ -2,6 +2,10 @@
 
 One entry per release. Versions follow major.minor.patch.
 
+## [0.19.1] - 2027-01-02
+
+- Restore 28 missing item illustrations, show materials beside their names in recipes, label reference artwork, and check all 773 item cards for blank or broken images in English and Arabic.
+
 ## [0.19.0] - 2027-01-02
 
 - Add local item acquisition notes, linked gathering areas, quest unlocks and regular alternatives to temporary supplies. Distinguish unconfirmed availability from verified sources.

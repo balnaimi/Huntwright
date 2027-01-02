@@ -72,6 +72,9 @@
     "It's Darker Than You Think": "الظلام أشدّ مما تظن"
   },
   "atlasUI": {
+    "The image shows the deployed shield, not an inventory icon.": "تُظهر الصورة الحاجز بعد تفعيله، وليست أيقونة الغرض في الحقيبة.",
+    "The appraisal symbol is tinted to match the catalogued item color.": "لُوِّن رمز التقييم بحسب لون الغرض في سجلّ اللعبة.",
+    "Action icon from the FINAL FANTASY XIV job guide.": "أيقونة الحركة من دليل المهن في لعبة FINAL FANTASY XIV.",
     "Event": "فعالية",
     "Hunter Rank required": "رتبة الصياد المطلوبة",
     "Featured rewards": "أبرز المكافآت",

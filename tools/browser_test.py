@@ -411,6 +411,9 @@ with sync_playwright() as p:
         page.click('.camp-recipe > summary')
         recipe = page.locator('.camp-recipe')
         assert recipe.locator('.mat-common .mat-quest [data-atlas]').count() == 1
+        icons = recipe.locator('.mat-name [data-atlas] img')
+        assert icons.count() == 3
+        assert icons.evaluate_all('async nodes => {await Promise.all(nodes.map(n => n.decode())); return nodes.every(n => n.offsetWidth === 30)}')
         assert recipe.locator('.mat-row > .mat-action .mat-rate').all_inner_texts() == ['50%', '100%', '50%']
         assert recipe.locator('.mat-name > .numeric-token').all_inner_texts() == ['×2', '×1', '×2']
         recipe.locator('[data-source-map=chatacabra]').click()
@@ -477,6 +480,49 @@ with sync_playwright() as p:
             atlas.locator('[data-back]').click()
             assert atlas.locator(f'[data-entry="{target}"]').count() >= 1
         page.keyboard.press('Escape')
+        items, tiles = page.evaluate("""async () => {
+            const [catalog, inventory] = await Promise.all(['atlas', 'inventory-art'].map(
+                name => fetch(`./data/${name}.json`).then(response => response.json())));
+            const dialog = document.querySelector('#wildsAtlas');
+            const trigger = document.body.appendChild(document.createElement('button'));
+            const canvas = document.createElement('canvas');
+            canvas.width = canvas.height = 48;
+            const ctx = canvas.getContext('2d', {willReadFrequently: true});
+            const checked = new Set();
+            let items = 0;
+            for (const [id, row] of Object.entries(catalog)) {
+                if (row.k !== 'Items') continue;
+                trigger.dataset.atlas = id;
+                trigger.click();
+                await Promise.resolve(); // The atlas has already loaded.
+                const img = dialog.querySelector('.at-title img');
+                const index = inventory.art[row.n];
+                if (!dialog.open || !img || img.src !== inventory.images[index] ||
+                    !img.offsetWidth || !img.offsetHeight || getComputedStyle(img).visibility !== 'visible')
+                    throw Error(`Missing or incorrect atlas image: ${id} ${row.n}`);
+                items++;
+                if (checked.has(index)) continue;
+                await img.decode();
+                ctx.clearRect(0, 0, 48, 48);
+                ctx.drawImage(img, 0, 0, 48, 48);
+                const pixels = ctx.getImageData(0, 0, 48, 48).data;
+                let visible = 0, low = 765, high = 0;
+                for (let i = 0; i < pixels.length; i += 4) {
+                    if (pixels[i + 3] < 64) continue;
+                    visible++;
+                    const light = pixels[i] + pixels[i+1] + pixels[i+2];
+                    low = Math.min(low, light);
+                    high = Math.max(high, light);
+                }
+                if (visible < 40 || high - low < 30) throw Error(`Blank atlas image: ${id} ${row.n}`);
+                checked.add(index);
+            }
+            dialog.close();
+            trigger.remove();
+            return [items, checked.size];
+        }""")
+        assert items >= 773 and tiles >= 370, (items, tiles)
+        print(f"{lang}: {items} item cards, {tiles} nonblank images")
         page.goto(base + 'guide.html?verify&ui=' + lang)
         page.locator('body[data-test]').wait_for(state='attached', timeout=90000)
         result = page.evaluate('document.body.dataset.test')

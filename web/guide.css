@@ -5673,6 +5673,10 @@ body .cInvite .cGuideHelp {
 .mat-hunt,.mat-name,.mat-action {display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
 .mat-hunt>div,.mat-action>span:first-child {flex:1 1 10rem}
 .mat-name {font-size:1.04rem;line-height:1.5}
+.mat-name>strong {flex:1;min-width:0}
+.mat-name .atlas-link {display:inline-flex;align-items:center;gap:8px}
+.mat-name .atlas-link bdi {min-width:0;overflow-wrap:anywhere}
+#trail .mat-name .atlas-link img,body .mat-name .atlas-link img {width:30px;height:30px;flex:none;object-fit:contain;background:none;border:0;box-shadow:none}
 .mat-name>.numeric-token {font-weight:750;white-space:nowrap}
 .mat-rate {color:var(--accent);font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
 .mat-action,.mat-place,.mat-tip {margin-top:6px}

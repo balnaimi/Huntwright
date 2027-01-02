@@ -588,8 +588,10 @@ export async function fittingRoom({
         last = r;
       }
       if (best) notes += atlasLink(best.m, named(best.m), best.rank);
+      const src = inventoryArt.images[inventoryArt.art[name]];
+      const icon = src ? `<img width="30" height="30" src="${esc(src)}" alt="">` : "";
       return `<section class="mat-row" data-material="${esc(name)}">
-        <div class="mat-name"><strong>${atlasLink(name, named(name), rank ? "high" : "low")}</strong> ${number("×" + q)}</div>
+        <div class="mat-name"><strong>${atlasLink(name, icon + named(name), rank ? "high" : "low")}</strong> ${number("×" + q)}</div>
         ${headline ? `<div class="mat-place">${headline}</div>` : ""}${action}
         ${notes ? `<details class="mat-notes"><summary>${supply.notes}</summary>${notes}</details>` : ""}</section>`;
     }).join("")}${rates ? `<small class="mat-rule">${supply.per}</small>` : ""}</section>`;
