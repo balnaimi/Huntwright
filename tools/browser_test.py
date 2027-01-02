@@ -466,6 +466,16 @@ with sync_playwright() as p:
         atlas.locator('[data-entry="i566"]').click()
         atlas.locator('[data-entry="e0"]').click()
         assert 'Kut-Ku Gone Cuckoo' in atlas.inner_text()
+        for term, source, target in [('Powercharm', 'i128', 'q121'), ('EZ Shock Trap', 'i108', 'i19'), ('Chillshroom', 'i438', 'l1')]:
+            atlas.locator('[data-browse]').click()
+            atlas.locator('input').fill(term)
+            atlas.locator(f'[data-entry="{source}"]').click()
+            assert atlas.locator('.at-hint').first.inner_text().strip()
+            atlas.locator(f'[data-entry="{target}"]').first.click()
+            if target == 'l1':
+                assert atlas.locator('[data-entry="i438"]').count() == 1
+            atlas.locator('[data-back]').click()
+            assert atlas.locator(f'[data-entry="{target}"]').count() >= 1
         page.keyboard.press('Escape')
         page.goto(base + 'guide.html?verify&ui=' + lang)
         page.locator('body[data-test]').wait_for(state='attached', timeout=90000)

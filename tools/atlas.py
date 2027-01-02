@@ -208,6 +208,21 @@ for item, method in {
     'Lumenhymn Ticket': 'During Lumenhymn, check daily login bonuses and daily limited bounties. This is a crafting ticket, not a meal voucher.'}.items():
     records[index[item]]['obtain'] = method
 
+# Keep editor references out of the runtime payload. Validate both the ID and
+# the English name so a changed source index cannot redirect an item silently.
+acquisition = json.loads(Path(__file__).with_name('atlas_acquisition.json').read_text())
+for key, row in acquisition.items():
+    item = records[key]
+    assert item['k'] == 'Items' and item['n'] == row['name'] and 'obtain' not in item, key
+    assert row['sources'] and all(url.startswith('https://') for url in row['sources']), key
+    field = row['type']
+    assert field in {'obtain', 'supply', 'bonus', 'unverified', 'past'}, key
+    assert row['note'] and pack['atlasUI'][row['note']], key
+    item[field] = row['note']
+    if row.get('via'):
+        assert key not in row['via'] and all(target in records for target in row['via']), key
+        item['via'] = row['via']
+
 print(len(records), collections.Counter(r['k'] for r in records.values()))
 pack['atlasNames'], pack['atlasNotes'] = names, notes
 (ROOT / 'data/atlas.json').write_text(json.dumps(records, ensure_ascii=False, separators=(',', ':')) + '\n')

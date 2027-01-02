@@ -2,6 +2,10 @@
 
 One entry per release. Versions follow major.minor.patch.
 
+## [0.19.0] - 2027-01-02
+
+- Add local item acquisition notes, linked gathering areas, quest unlocks and regular alternatives to temporary supplies. Distinguish unconfirmed availability from verified sources.
+
 ## [0.18.0] - 2027-01-01
 
 - Browse the bilingual Wilds Atlas offline, follow material and monster links without leaving a build, and search quests, rewards and equipment in either language.

@@ -1,0 +1,2568 @@
+{
+  "i6": {
+    "name": "Nulberry",
+    "type": "obtain",
+    "note": "In one of the regions below, open the map’s icon filter. Select this resource and set it as your destination. Gather it at the marked spot.",
+    "via": [
+      "l2",
+      "l3",
+      "l4",
+      "l1",
+      "l5"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/nulberry",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470560"
+    ]
+  },
+  "i8": {
+    "name": "Well-done Steak",
+    "type": "obtain",
+    "note": "Use the Portable BBQ Grill with Raw Meat in your pouch. Remove the meat just as it browns, then cut in time with the prompts.",
+    "via": [
+      "i12",
+      "i23"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/well-done-steak"
+    ]
+  },
+  "i9": {
+    "name": "Rare Steak",
+    "type": "obtain",
+    "note": "Grill Raw Meat on the Portable BBQ Grill and take it off early, before it browns fully.",
+    "via": [
+      "i12",
+      "i23"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484318"
+    ]
+  },
+  "i10": {
+    "name": "Burnt Meat",
+    "type": "obtain",
+    "note": "Leave Raw Meat on the Portable BBQ Grill past the well-done stage.",
+    "via": [
+      "i12",
+      "i23"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484319"
+    ]
+  },
+  "i16": {
+    "name": "Stone",
+    "type": "obtain",
+    "note": "In one of the regions below, open the map’s icon filter. Select this resource and set it as your destination. Gather it at the marked spot.",
+    "via": [
+      "l2",
+      "l3",
+      "l5"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/stone",
+      "https://www.gamedictionaly.com/monster-hunter-wilds/slinger-ammo-guide"
+    ]
+  },
+  "i17": {
+    "name": "Capture Net",
+    "type": "obtain",
+    "note": "In Chapter 1-2, deliver the honey to Jack at the Provisions Stockpile. He gives you this tool as part of the story.",
+    "via": [
+      "q50",
+      "i255"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470560",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-471103",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-471188"
+    ]
+  },
+  "i20": {
+    "name": "Whetstone",
+    "type": "obtain",
+    "note": "Available from the start. Select it in the item bar to sharpen a melee weapon. You do not need to buy replacements.",
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470560"
+    ]
+  },
+  "i21": {
+    "name": "Binoculars",
+    "type": "obtain",
+    "note": "In Chapter 1-2, deliver the honey to Jack at the Provisions Stockpile. He gives you this tool as part of the story.",
+    "via": [
+      "q50",
+      "i255"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470560",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-471091",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-471188"
+    ]
+  },
+  "i22": {
+    "name": "Camping Kit",
+    "type": "obtain",
+    "note": "A fixed tool. Check your shortcuts at a suitable Pop-up Camp site rather than looking for a crafting recipe.",
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484405",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470560"
+    ]
+  },
+  "i23": {
+    "name": "Portable BBQ Grill",
+    "type": "obtain",
+    "note": "In Chapter 1-2, deliver the honey to Jack at the Provisions Stockpile. He gives you this tool as part of the story.",
+    "via": [
+      "q50",
+      "i255"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470560",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484412",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-471188"
+    ]
+  },
+  "i25": {
+    "name": "Antidote Herb",
+    "type": "obtain",
+    "note": "In one of the regions below, open the map’s icon filter. Select this resource and set it as your destination. Gather it at the marked spot.",
+    "via": [
+      "l3",
+      "l1",
+      "l2",
+      "l4",
+      "l5"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/antidote-herb",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470560"
+    ]
+  },
+  "i27": {
+    "name": "Bitterbug Broth",
+    "type": "obtain",
+    "note": "Find Bitterbugs on the map and collect one for its broth. Try the Windward Plains.",
+    "via": [
+      "l3",
+      "l2",
+      "l4"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/bitterbug",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484423"
+    ]
+  },
+  "i28": {
+    "name": "Flashbug Phosphor",
+    "type": "obtain",
+    "note": "Collect Flashbugs in areas 6, 7, 11 or 15 of the Windward Plains. Look for the insect, not a Flash Pod.",
+    "via": [
+      "l3",
+      "l2",
+      "l4",
+      "l5"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/flashbug",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484422"
+    ]
+  },
+  "i29": {
+    "name": "Godbug Essence",
+    "type": "obtain",
+    "note": "Collect Godbugs for their essence. Try area 2 or 4 of the Windward Plains.",
+    "via": [
+      "l3",
+      "l2",
+      "l5",
+      "l4"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/godbug",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484424"
+    ]
+  },
+  "i36": {
+    "name": "Normal Ammo",
+    "type": "obtain",
+    "note": "Equip a bowgun that supports this ammo and select it from the ammo list. The supply is unlimited; you still reload.",
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470560"
+    ]
+  },
+  "i37": {
+    "name": "Pierce Ammo",
+    "type": "obtain",
+    "note": "Equip a bowgun that supports this ammo and select it from the ammo list. The supply is unlimited; you still reload.",
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470560"
+    ]
+  },
+  "i38": {
+    "name": "Spread Ammo",
+    "type": "obtain",
+    "note": "Equip a bowgun that supports this ammo and select it from the ammo list. The supply is unlimited; you still reload.",
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470560"
+    ]
+  },
+  "i50": {
+    "name": "Thorngrass Pod",
+    "type": "obtain",
+    "note": "Pick up Thorngrass Pods in areas 2, 8 or 16 of the Windward Plains.",
+    "via": [
+      "l2",
+      "l3",
+      "l4"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/thorngrass-pod",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/slinger-ammo"
+    ]
+  },
+  "i63": {
+    "name": "Burst Pod",
+    "type": "obtain",
+    "note": "Pick up Rockburst. Try areas 1 or 2 in the Windward Plains.",
+    "via": [
+      "l2",
+      "l1",
+      "l3",
+      "l5"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/rockburst",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/slinger-ammo"
+    ]
+  },
+  "i65": {
+    "name": "Bleeding Pod",
+    "type": "obtain",
+    "note": "Use the Hook Slinger on a Gajios near water, for example in area 8 or 10 of the Windward Plains.",
+    "via": [
+      "m50",
+      "l2"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/slinger-ammo"
+    ]
+  },
+  "i67": {
+    "name": "Trap Tool",
+    "type": "obtain",
+    "note": "After the Bulaqchi objective in Chapter 1-2, buy one at the Provisions Stockpile for 200 zenny.",
+    "via": [
+      "q50"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-487352"
+    ]
+  },
+  "i68": {
+    "name": "Exciteshroom",
+    "type": "obtain",
+    "note": "In one of the regions below, open the map’s icon filter. Select this resource and set it as your destination. Gather it at the marked spot.",
+    "via": [
+      "l3",
+      "l4",
+      "l5"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/exciteshroom",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470560"
+    ]
+  },
+  "i69": {
+    "name": "Smokenut",
+    "type": "obtain",
+    "note": "In one of the regions below, open the map’s icon filter. Select this resource and set it as your destination. Gather it at the marked spot.",
+    "via": [
+      "l3",
+      "l1",
+      "l4"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/smokenut",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470560"
+    ]
+  },
+  "i70": {
+    "name": "Ivy",
+    "type": "obtain",
+    "note": "In one of the regions below, open the map’s icon filter. Select this resource and set it as your destination. Gather it at the marked spot.",
+    "via": [
+      "l3",
+      "l4",
+      "l2"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/ivy",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470560"
+    ]
+  },
+  "i91": {
+    "name": "Dung",
+    "type": "obtain",
+    "note": "In one of the regions below, open the map’s icon filter. Select this resource and set it as your destination. Gather it at the marked spot.",
+    "via": [
+      "l3",
+      "l4",
+      "l5",
+      "l2",
+      "l1"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/dung",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470560"
+    ]
+  },
+  "i92": {
+    "name": "Rolled-up Dung",
+    "type": "obtain",
+    "note": "Find a Dung Beetle on the Windward Plains and collect the ball it rolls. A dung pile gives a different item.",
+    "via": [
+      "l2"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484407",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470560"
+    ]
+  },
+  "i98": {
+    "name": "Toadstool",
+    "type": "obtain",
+    "note": "In one of the regions below, open the map’s icon filter. Select this resource and set it as your destination. Gather it at the marked spot.",
+    "via": [
+      "l3",
+      "l2",
+      "l1",
+      "l5",
+      "l4"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/toadstool",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470560"
+    ]
+  },
+  "i101": {
+    "name": "Fire Herb",
+    "type": "obtain",
+    "note": "In one of the regions below, open the map’s icon filter. Select this resource and set it as your destination. Gather it at the marked spot.",
+    "via": [
+      "l3",
+      "l2",
+      "l1"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/fire-herb",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470560"
+    ]
+  },
+  "i102": {
+    "name": "Flowfern",
+    "type": "obtain",
+    "note": "In one of the regions below, open the map’s icon filter. Select this resource and set it as your destination. Gather it at the marked spot.",
+    "via": [
+      "l4",
+      "l3",
+      "l2",
+      "l1"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/flowfern",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470560"
+    ]
+  },
+  "i103": {
+    "name": "Snow Herb",
+    "type": "obtain",
+    "note": "In one of the regions below, open the map’s icon filter. Select this resource and set it as your destination. Gather it at the marked spot.",
+    "via": [
+      "l5",
+      "l2",
+      "l1",
+      "l3"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/snow-herb",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470560"
+    ]
+  },
+  "i104": {
+    "name": "Dragonfell Berry",
+    "type": "obtain",
+    "note": "In one of the regions below, open the map’s icon filter. Select this resource and set it as your destination. Gather it at the marked spot.",
+    "via": [
+      "l2",
+      "l3",
+      "l4",
+      "l5"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/dragonfell-berry",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470560"
+    ]
+  },
+  "i105": {
+    "name": "First-aid Med",
+    "type": "obtain",
+    "note": "On a quest, open the Seikret pouch and transfer the medicine to your item pouch. Unused supplies are returned when the quest ends.",
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484320",
+      "https://www.gamerguides.com/monster-hunter-wilds/database/items/supply-items"
+    ]
+  },
+  "i106": {
+    "name": "EZ Ration",
+    "type": "supply",
+    "note": "Check the Seikret pouch during a quest. Supplies vary and this version cannot be kept. No specific quest is confirmed here. To prepare in advance, choose the regular version below.",
+    "via": [
+      "i7"
+    ],
+    "sources": [
+      "https://www.gamerguides.com/monster-hunter-wilds/database/items/supply-items",
+      "https://blast.tv/gaming/news/monster-hunter-wilds-beginner-tips",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484320"
+    ]
+  },
+  "i107": {
+    "name": "EZ Flash Bomb",
+    "type": "supply",
+    "note": "Check the Seikret pouch during a quest. Supplies vary and this version cannot be kept. No specific quest is confirmed here. To prepare in advance, choose the regular version below.",
+    "via": [
+      "i15"
+    ],
+    "sources": [
+      "https://www.gamerguides.com/monster-hunter-wilds/database/items/supply-items",
+      "https://blast.tv/gaming/news/monster-hunter-wilds-beginner-tips",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484320"
+    ]
+  },
+  "i108": {
+    "name": "EZ Shock Trap",
+    "type": "supply",
+    "note": "Check the Seikret pouch during a quest. Supplies vary and this version cannot be kept. No specific quest is confirmed here. To prepare in advance, choose the regular version below.",
+    "via": [
+      "i19"
+    ],
+    "sources": [
+      "https://www.gamerguides.com/monster-hunter-wilds/database/items/supply-items",
+      "https://blast.tv/gaming/news/monster-hunter-wilds-beginner-tips",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484320"
+    ]
+  },
+  "i109": {
+    "name": "EZ Pitfall Trap",
+    "type": "supply",
+    "note": "Check the Seikret pouch during a quest. Supplies vary and this version cannot be kept. No specific quest is confirmed here. To prepare in advance, choose the regular version below.",
+    "via": [
+      "i18"
+    ],
+    "sources": [
+      "https://www.gamerguides.com/monster-hunter-wilds/database/items/supply-items",
+      "https://blast.tv/gaming/news/monster-hunter-wilds-beginner-tips",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484320"
+    ]
+  },
+  "i113": {
+    "name": "Nitroshroom",
+    "type": "obtain",
+    "note": "In one of the regions below, open the map’s icon filter. Select this resource and set it as your destination. Gather it at the marked spot.",
+    "via": [
+      "l1",
+      "l2",
+      "l3",
+      "l5",
+      "l4"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/nitroshroom",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470560"
+    ]
+  },
+  "i115": {
+    "name": "Blastnut",
+    "type": "obtain",
+    "note": "In one of the regions below, open the map’s icon filter. Select this resource and set it as your destination. Gather it at the marked spot.",
+    "via": [
+      "l1",
+      "l2",
+      "l3"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/blastnut",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470560"
+    ]
+  },
+  "i116": {
+    "name": "Slashberry",
+    "type": "obtain",
+    "note": "In one of the regions below, open the map’s icon filter. Select this resource and set it as your destination. Gather it at the marked spot.",
+    "via": [
+      "l3",
+      "l4",
+      "l5",
+      "l2"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/slashberry",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470560"
+    ]
+  },
+  "i124": {
+    "name": "Poison Knife",
+    "type": "unverified",
+    "note": "The catalogue lists this knife as returned after a quest. No issuing quest or crafting recipe was verified. The standard Throwing Knife is a different item.",
+    "via": [
+      "i158"
+    ],
+    "sources": [
+      "https://wilds.mhdb.io/en/items/124"
+    ]
+  },
+  "i125": {
+    "name": "Paralysis Knife",
+    "type": "unverified",
+    "note": "The catalogue lists this knife as returned after a quest. No issuing quest or crafting recipe was verified. The standard Throwing Knife is a different item.",
+    "via": [
+      "i158"
+    ],
+    "sources": [
+      "https://wilds.mhdb.io/en/items/125"
+    ]
+  },
+  "i126": {
+    "name": "Sleep Knife",
+    "type": "unverified",
+    "note": "The catalogue lists this knife as returned after a quest. No issuing quest or crafting recipe was verified. The standard Throwing Knife is a different item.",
+    "via": [
+      "i158"
+    ],
+    "sources": [
+      "https://wilds.mhdb.io/en/items/126"
+    ]
+  },
+  "i128": {
+    "name": "Powercharm",
+    "type": "obtain",
+    "note": "Complete Secure Wounded Hollow first. Accept As Gatekeeper from Rex, finish the hunt and report back to him. Keep the charm in your pouch.",
+    "via": [
+      "q114",
+      "q121",
+      "q46"
+    ],
+    "sources": [
+      "https://www.polygon.com/monster-hunter-wilds-guide/540025/armorcharm-powercharm-how-to-get"
+    ]
+  },
+  "i129": {
+    "name": "Armorcharm",
+    "type": "obtain",
+    "note": "In High Rank, speak to Cobb in Suja. Complete Secure Wounded Hollow and report back to Cobb. Move the charm from the item box to your pouch.",
+    "via": [
+      "q114",
+      "q23"
+    ],
+    "sources": [
+      "https://www.polygon.com/monster-hunter-wilds-guide/540025/armorcharm-powercharm-how-to-get"
+    ]
+  },
+  "i131": {
+    "name": "Grounding Pod",
+    "type": "obtain",
+    "note": "Gather Grounding Stone in area 17 of the Windward Plains.",
+    "via": [
+      "l2"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/grounding-stone",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/slinger-ammo"
+    ]
+  },
+  "i137": {
+    "name": "Ghillie Mantle",
+    "type": "obtain",
+    "note": "In Chapter 1-2, deliver the honey to Jack at the Provisions Stockpile. He gives you this tool as part of the story.",
+    "via": [
+      "q50",
+      "i255"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470560",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-471188"
+    ]
+  },
+  "i138": {
+    "name": "Fishing Rod",
+    "type": "obtain",
+    "note": "In Chapter 1-2, deliver the honey to Jack at the Provisions Stockpile. He gives you this tool as part of the story.",
+    "via": [
+      "q50",
+      "i255"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470560",
+      "https://www.rockpapershotgun.com/monster-hunter-wilds-fishing",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-471188"
+    ]
+  },
+  "i158": {
+    "name": "Throwing Knife",
+    "type": "obtain",
+    "note": "In Chapter 1-2, deliver the honey to Jack at the Provisions Stockpile. He gives you this tool as part of the story.",
+    "via": [
+      "q50",
+      "i255"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470560",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/slinger-ammo",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-471188"
+    ]
+  },
+  "i159": {
+    "name": "Poison Pod",
+    "type": "obtain",
+    "note": "Pick up Crystalized Venom in the Iceshard Cliffs to load the pod.",
+    "via": [
+      "l5"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/crystalized-venom",
+      "https://monsterhunterwilds.wiki.fextralife.com/Traps-Offense"
+    ]
+  },
+  "i160": {
+    "name": "Para Pod",
+    "type": "obtain",
+    "note": "Use the Hook Slinger on a Rafma in the Iceshard Cliffs. Look for the slinger pickup, not a carve.",
+    "via": [
+      "m54",
+      "l5"
+    ],
+    "sources": [
+      "https://www.gamedictionaly.com/monster-hunter-wilds/slinger-ammo-guide",
+      "https://monsterhunterwilds.wiki.fextralife.com/Traps-Offense"
+    ]
+  },
+  "i162": {
+    "name": "Brightmoss",
+    "type": "obtain",
+    "note": "In one of the regions below, open the map’s icon filter. Select this resource and set it as your destination. Gather it at the marked spot.",
+    "via": [
+      "l4",
+      "l3",
+      "l1",
+      "l5"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/brightmoss",
+      "https://www.gamedictionaly.com/monster-hunter-wilds/slinger-ammo-guide"
+    ]
+  },
+  "i163": {
+    "name": "Torch Pod",
+    "type": "obtain",
+    "note": "Gather Sparkflint. Look in areas 7 or 16 of the Windward Plains.",
+    "via": [
+      "l4",
+      "l3",
+      "l1",
+      "l5",
+      "l2"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/sparkflint",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/slinger-ammo"
+    ]
+  },
+  "i164": {
+    "name": "Puddle Pod",
+    "type": "obtain",
+    "note": "Gather Watermoss near water. Try the Ruins of Wyveria.",
+    "via": [
+      "l4",
+      "l1",
+      "l5",
+      "l3"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/watermoss",
+      "https://monsterhunterwilds.wiki.fextralife.com/Traps-Offense"
+    ]
+  },
+  "i165": {
+    "name": "Bomb Pod",
+    "type": "obtain",
+    "note": "Take the ball rolled by a Bomb Beetle in the Oilwell Basin.",
+    "via": [
+      "l1"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/bomb-beetle",
+      "https://www.gamedictionaly.com/monster-hunter-wilds/slinger-ammo-guide",
+      "https://monsterhunterwilds.wiki.fextralife.com/Traps-Offense"
+    ]
+  },
+  "i166": {
+    "name": "Piercing Pod",
+    "type": "obtain",
+    "note": "Fire the Hook Slinger at a Harpios in the Scarlet Forest or Oilwell Basin.",
+    "via": [
+      "m52",
+      "l3",
+      "l1"
+    ],
+    "sources": [
+      "https://www.gamedictionaly.com/monster-hunter-wilds/slinger-ammo-guide",
+      "https://monsterhunterwilds.wiki.fextralife.com/Traps-Offense"
+    ]
+  },
+  "i167": {
+    "name": "Paint Pod",
+    "type": "obtain",
+    "note": "In Chapter 1-2, deliver the honey to Jack at the Provisions Stockpile. He gives you this tool as part of the story.",
+    "via": [
+      "q50",
+      "i255"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470560",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/slinger-ammo",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-471188"
+    ]
+  },
+  "i171": {
+    "name": "EZ Max Potion",
+    "type": "supply",
+    "note": "Check the Seikret pouch during a quest. Supplies vary and this version cannot be kept. No specific quest is confirmed here. To prepare in advance, choose the regular version below.",
+    "via": [
+      "i4"
+    ],
+    "sources": [
+      "https://www.gamerguides.com/monster-hunter-wilds/database/items/supply-items",
+      "https://blast.tv/gaming/news/monster-hunter-wilds-beginner-tips",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484320"
+    ]
+  },
+  "i172": {
+    "name": "EZ Lifepowder",
+    "type": "supply",
+    "note": "Check the Seikret pouch during a quest. Supplies vary and this version cannot be kept. No specific quest is confirmed here. To prepare in advance, choose the regular version below.",
+    "via": [
+      "i11"
+    ],
+    "sources": [
+      "https://www.gamerguides.com/monster-hunter-wilds/database/items/supply-items",
+      "https://blast.tv/gaming/news/monster-hunter-wilds-beginner-tips",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484320"
+    ]
+  },
+  "i173": {
+    "name": "EZ Herbal Powder",
+    "type": "supply",
+    "note": "Check the Seikret pouch during a quest. Supplies vary and this version cannot be kept. No specific quest is confirmed here. To prepare in advance, choose the regular version below.",
+    "via": [
+      "i151"
+    ],
+    "sources": [
+      "https://www.gamerguides.com/monster-hunter-wilds/database/items/supply-items",
+      "https://blast.tv/gaming/news/monster-hunter-wilds-beginner-tips",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484320"
+    ]
+  },
+  "i174": {
+    "name": "EZ Demon Powder",
+    "type": "supply",
+    "note": "Check the Seikret pouch during a quest. Supplies vary and this version cannot be kept. No specific quest is confirmed here. To prepare in advance, choose the regular version below.",
+    "via": [
+      "i152"
+    ],
+    "sources": [
+      "https://www.gamerguides.com/monster-hunter-wilds/database/items/supply-items",
+      "https://blast.tv/gaming/news/monster-hunter-wilds-beginner-tips",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484320"
+    ]
+  },
+  "i175": {
+    "name": "EZ Hardshell Powder",
+    "type": "supply",
+    "note": "Check the Seikret pouch during a quest. Supplies vary and this version cannot be kept. No specific quest is confirmed here. To prepare in advance, choose the regular version below.",
+    "via": [
+      "i153"
+    ],
+    "sources": [
+      "https://www.gamerguides.com/monster-hunter-wilds/database/items/supply-items",
+      "https://blast.tv/gaming/news/monster-hunter-wilds-beginner-tips",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484320"
+    ]
+  },
+  "i176": {
+    "name": "EZ Dust of Life",
+    "type": "supply",
+    "note": "Check the Seikret pouch during a quest. Supplies vary and this version cannot be kept. No specific quest is confirmed here. To prepare in advance, choose the regular version below.",
+    "via": [
+      "i154"
+    ],
+    "sources": [
+      "https://www.gamerguides.com/monster-hunter-wilds/database/items/supply-items",
+      "https://blast.tv/gaming/news/monster-hunter-wilds-beginner-tips",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484320"
+    ]
+  },
+  "i177": {
+    "name": "EZ Tranq Bomb",
+    "type": "supply",
+    "note": "Check the Seikret pouch during a quest. Supplies vary and this version cannot be kept. No specific quest is confirmed here. To prepare in advance, choose the regular version below.",
+    "via": [
+      "i157"
+    ],
+    "sources": [
+      "https://www.gamerguides.com/monster-hunter-wilds/database/items/supply-items",
+      "https://blast.tv/gaming/news/monster-hunter-wilds-beginner-tips",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484320"
+    ]
+  },
+  "i178": {
+    "name": "EZ Dung Pod",
+    "type": "supply",
+    "note": "Check the Seikret pouch during a quest. Supplies vary and this version cannot be kept. No specific quest is confirmed here. To prepare in advance, choose the regular version below.",
+    "via": [
+      "i66"
+    ],
+    "sources": [
+      "https://www.gamerguides.com/monster-hunter-wilds/database/items/supply-items",
+      "https://blast.tv/gaming/news/monster-hunter-wilds-beginner-tips",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484320"
+    ]
+  },
+  "i179": {
+    "name": "EZ Sonic Bomb",
+    "type": "supply",
+    "note": "Check the Seikret pouch during a quest. Supplies vary and this version cannot be kept. No specific quest is confirmed here. To prepare in advance, choose the regular version below.",
+    "via": [
+      "i64"
+    ],
+    "sources": [
+      "https://www.gamerguides.com/monster-hunter-wilds/database/items/supply-items",
+      "https://blast.tv/gaming/news/monster-hunter-wilds-beginner-tips",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484320"
+    ]
+  },
+  "i181": {
+    "name": "EZ Large Barrel Bomb",
+    "type": "supply",
+    "note": "Check the Seikret pouch during a quest. Supplies vary and this version cannot be kept. No specific quest is confirmed here. To prepare in advance, choose the regular version below.",
+    "via": [
+      "i14"
+    ],
+    "sources": [
+      "https://www.gamerguides.com/monster-hunter-wilds/database/items/supply-items",
+      "https://blast.tv/gaming/news/monster-hunter-wilds-beginner-tips",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484320"
+    ]
+  },
+  "i182": {
+    "name": "EZ Farcaster",
+    "type": "supply",
+    "note": "Check the Seikret pouch during a quest. Supplies vary and this version cannot be kept. No specific quest is confirmed here. To prepare in advance, choose the regular version below.",
+    "via": [
+      "i71"
+    ],
+    "sources": [
+      "https://www.gamerguides.com/monster-hunter-wilds/database/items/supply-items",
+      "https://blast.tv/gaming/news/monster-hunter-wilds-beginner-tips",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484320"
+    ]
+  },
+  "i187": {
+    "name": "Droolshroom",
+    "type": "obtain",
+    "note": "At the Wudwud Hideout in Scarlet Forest, offer Musharpeye 1 Sparkly Treasure or 3 Shiny Treasures when the trade appears.",
+    "via": [
+      "i216",
+      "i215",
+      "l3"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/item-trades"
+    ]
+  },
+  "i193": {
+    "name": "Sild Garlic",
+    "type": "obtain",
+    "note": "Check Ren’s trades in Sild, Ruins of Wyveria. Offer 1 Mature Wyveria Lantern or 3 Wyveria Lanterns when listed.",
+    "via": [
+      "i227",
+      "i226",
+      "l4"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/item-trades"
+    ]
+  },
+  "i203": {
+    "name": "Windward Aloe",
+    "type": "obtain",
+    "note": "Gather from Windward Succulents in Area 8 of the Windward Plains. During Plenty, check near water for more plants.",
+    "via": [
+      "l2"
+    ],
+    "sources": [
+      "https://wilds.gameconductor.com/en/place-detail/1",
+      "https://mhwilds.gamertw.com/en/item/windward-succulent",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484338"
+    ]
+  },
+  "i204": {
+    "name": "Fine Windward Aloe",
+    "type": "obtain",
+    "note": "During Plenty, check several Windward Succulents in Area 8 of the Windward Plains. The fine variety is rare.",
+    "via": [
+      "l2"
+    ],
+    "sources": [
+      "https://wilds.gameconductor.com/en/place-detail/1",
+      "https://mhwilds.gamertw.com/en/item/windward-succulent",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-487632"
+    ]
+  },
+  "i205": {
+    "name": "Great Windward Aloe",
+    "type": "obtain",
+    "note": "Check the Windward Plains forecast during Plenty. When Great Windward Aloe emerges, gather from the Giant Windward Succulent.",
+    "via": [
+      "l2"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-487573",
+      "https://www.rpgsite.net/guide/16991-monster-hunter-wilds-rarity-6-special-items-list-explorer-of-the-eastlands-trophy-achievement-guide-emergence"
+    ]
+  },
+  "i206": {
+    "name": "Sandpepper",
+    "type": "obtain",
+    "note": "During Plenty, pick Sandpepper near the Area 9 Overlook Hill camp in the Windward Plains.",
+    "via": [
+      "l2"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484409"
+    ]
+  },
+  "i207": {
+    "name": "Fiery Sandpepper",
+    "type": "obtain",
+    "note": "During Plenty, check several Sandpepper plants near the Area 9 Overlook Hill camp in the Windward Plains. The fiery variety is rare.",
+    "via": [
+      "l2"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-488812",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484409"
+    ]
+  },
+  "i208": {
+    "name": "Fulgurite Shard",
+    "type": "obtain",
+    "note": "Gather from Fulgurite Crystals in Area 3 of the Windward Plains.",
+    "via": [
+      "l2"
+    ],
+    "sources": [
+      "https://wilds.gameconductor.com/en/place-detail/1",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484365"
+    ]
+  },
+  "i209": {
+    "name": "Pure Fulgurite",
+    "type": "obtain",
+    "note": "During Plenty, search several Fulgurite Crystals in Area 3 of the Windward Plains for the rare pure crystals.",
+    "via": [
+      "l2"
+    ],
+    "sources": [
+      "https://wilds.gameconductor.com/en/place-detail/1",
+      "https://mhwilds.gamertw.com/en/item/fulgurite-crystal",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-488801"
+    ]
+  },
+  "i210": {
+    "name": "Thundering Fulgurite",
+    "type": "obtain",
+    "note": "When Thundering Fulgurite Emergence starts in the Windward Plains, select it on the map and gather from a marked Fulgurite Vein.",
+    "via": [
+      "l2"
+    ],
+    "sources": [
+      "https://gamerant.com/monster-hunter-wilds-how-to-farm-thundering-fulgurite/",
+      "https://mhwilds.gamertw.com/en/item/fulgurite-vein"
+    ]
+  },
+  "i211": {
+    "name": "Scarlet Amber Shard",
+    "type": "obtain",
+    "note": "Gather from Amber Deposits in Areas 10 and 12 of the Scarlet Forest.",
+    "via": [
+      "l3"
+    ],
+    "sources": [
+      "https://wilds.gameconductor.com/en/place-detail/2",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-485604"
+    ]
+  },
+  "i212": {
+    "name": "Fine Scarlet Amber",
+    "type": "obtain",
+    "note": "Try Amber Deposits in Areas 10 and 12 of the Scarlet Forest during a Downpour. Check several for the rare fine amber.",
+    "via": [
+      "l3"
+    ],
+    "sources": [
+      "https://wilds.gameconductor.com/en/place-detail/2",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-488817"
+    ]
+  },
+  "i213": {
+    "name": "Eternal Scarlet Amber",
+    "type": "obtain",
+    "note": "Check the Scarlet Forest forecast for Colossal Amber Emergence. Once it starts, gather from the Colossal Amber marked on the map.",
+    "via": [
+      "l3"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-487906",
+      "https://www.rpgsite.net/guide/16991-monster-hunter-wilds-rarity-6-special-items-list-explorer-of-the-eastlands-trophy-achievement-guide-emergence"
+    ]
+  },
+  "i214": {
+    "name": "Queensbloom Pollen",
+    "type": "obtain",
+    "note": "During Plenty, use the Scarlet Forest map filter to find Queen Rafflesia in Area 6 or 7. Gather pollen from the flower.",
+    "via": [
+      "l3"
+    ],
+    "sources": [
+      "https://wilds.gameconductor.com/en/place-detail/2",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-488474"
+    ]
+  },
+  "i215": {
+    "name": "Shiny Treasure",
+    "type": "obtain",
+    "note": "Search Weathered Treasure in Area 12 of the Scarlet Forest. More treasure appears during Plenty.",
+    "via": [
+      "l3"
+    ],
+    "sources": [
+      "https://wilds.gameconductor.com/en/place-detail/2",
+      "https://mhwilds.gamertw.com/en/item/weathered-treasure",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-488803"
+    ]
+  },
+  "i216": {
+    "name": "Sparkly Treasure",
+    "type": "obtain",
+    "note": "During Plenty, search several Weathered Treasure spots in Area 12 of the Scarlet Forest. Check underwater too for this rare find.",
+    "via": [
+      "l3"
+    ],
+    "sources": [
+      "https://wilds.gameconductor.com/en/place-detail/2",
+      "https://mhwilds.gamertw.com/en/item/weathered-treasure",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-488805"
+    ]
+  },
+  "i217": {
+    "name": "Bulky Treasure",
+    "type": "obtain",
+    "note": "Watch the Scarlet Forest forecast for Bountiful Treasure Emergence. When it starts, gather from Bountiful Treasure on the map.",
+    "via": [
+      "l3"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-487912",
+      "https://www.rpgsite.net/guide/16991-monster-hunter-wilds-rarity-6-special-items-list-explorer-of-the-eastlands-trophy-achievement-guide-emergence"
+    ]
+  },
+  "i218": {
+    "name": "Auric Oil",
+    "type": "obtain",
+    "note": "Collect Auric Oil in Areas 3 and 10 of the Oilwell Basin. More oil spots appear during Fallow or Inclemency.",
+    "via": [
+      "l1"
+    ],
+    "sources": [
+      "https://wilds.gameconductor.com/en/place-detail/3",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-488808"
+    ]
+  },
+  "i219": {
+    "name": "Antimite",
+    "type": "obtain",
+    "note": "Gather from Hopper Crystal Ore in Area 14 of the Oilwell Basin.",
+    "via": [
+      "l1"
+    ],
+    "sources": [
+      "https://wilds.gameconductor.com/en/place-detail/3",
+      "https://www.thegamer.com/monster-hunter-wilds-how-to-get-fine-antimite-antimite-mass-location-guide/"
+    ]
+  },
+  "i220": {
+    "name": "Fine Antimite",
+    "type": "obtain",
+    "note": "Look for sparkling Hopper Crystal Ore in Area 14 of the Oilwell Basin. Check several deposits for this rare mineral.",
+    "via": [
+      "l1"
+    ],
+    "sources": [
+      "https://wilds.gameconductor.com/en/place-detail/3",
+      "https://www.thegamer.com/monster-hunter-wilds-how-to-get-fine-antimite-antimite-mass-location-guide/",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-488800"
+    ]
+  },
+  "i221": {
+    "name": "Antimite Mass",
+    "type": "obtain",
+    "note": "Check the Oilwell Basin forecast for Giant Hopper Crystal Emergence. When it starts, gather from the Giant Hopper Crystal, often in Area 14.",
+    "via": [
+      "l1"
+    ],
+    "sources": [
+      "https://www.thegamer.com/monster-hunter-wilds-how-to-get-fine-antimite-antimite-mass-location-guide/",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-487907"
+    ]
+  },
+  "i222": {
+    "name": "Hirabami Molting",
+    "type": "obtain",
+    "note": "During Plenty, gather from the Hirabami Molting spot near the Floating Rock Wall camp in Area 19 of the Iceshard Cliffs.",
+    "via": [
+      "l5"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/where-to-get-hirabami-molting",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-485604"
+    ]
+  },
+  "i223": {
+    "name": "Wyvernscale Vase",
+    "type": "obtain",
+    "note": "Search Ancient Relics near the Area 20 camp in the Iceshard Cliffs. You can also check the camp in Area 15.",
+    "via": [
+      "l5"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-488796",
+      "https://www.shacknews.com/article/143652/monster-hunter-wilds-dragonscale-vase-location-how-to-get"
+    ]
+  },
+  "i224": {
+    "name": "Dragonscale Vase",
+    "type": "obtain",
+    "note": "Search several Ancient Relics just outside the Area 20 camp in the Iceshard Cliffs. The Dragonscale Vase is the rarer find.",
+    "via": [
+      "l5"
+    ],
+    "sources": [
+      "https://www.shacknews.com/article/143652/monster-hunter-wilds-dragonscale-vase-location-how-to-get",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-488790"
+    ]
+  },
+  "i226": {
+    "name": "Wyveria Lantern",
+    "type": "obtain",
+    "note": "Pick Mysterious Fruit in Area 6 of the Ruins of Wyveria. Start at the Southeast camp.",
+    "via": [
+      "l4"
+    ],
+    "sources": [
+      "https://wilds.gameconductor.com/en/place-detail/5",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-485604"
+    ]
+  },
+  "i227": {
+    "name": "Mature Wyveria Lantern",
+    "type": "obtain",
+    "note": "Start at the Area 6 Southeast camp in the Ruins of Wyveria. Pick several Mysterious Fruits for a chance at the mature variety.",
+    "via": [
+      "l4"
+    ],
+    "sources": [
+      "https://wilds.gameconductor.com/en/place-detail/5",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/where-to-get-mature-wyveria-lantern"
+    ]
+  },
+  "i228": {
+    "name": "Origin Wylk Gem",
+    "type": "obtain",
+    "note": "Gather from Whitegleam Gemstone in Area 9 of the Ruins of Wyveria during Wyvern’s Stirring or Wyvern’s Wakening.",
+    "via": [
+      "l4"
+    ],
+    "sources": [
+      "https://wilds.gameconductor.com/en/place-detail/5",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-488692",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/dragon-awakening"
+    ]
+  },
+  "i229": {
+    "name": "Milky Cocoon Web",
+    "type": "obtain",
+    "note": "Gather from Cocoon Fiber in Areas 6 and 7 of the Ruins of Wyveria. More spots appear during Wyvern’s Tranquility.",
+    "via": [
+      "l4"
+    ],
+    "sources": [
+      "https://wilds.gameconductor.com/en/place-detail/5",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-488759"
+    ]
+  },
+  "i230": {
+    "name": "Wylk Pebble",
+    "type": "obtain",
+    "note": "Gather from Wylky Gemstones in Area 14 of the Windward Plains. More appear during Plenty.",
+    "via": [
+      "l2"
+    ],
+    "sources": [
+      "https://wilds.gameconductor.com/en/place-detail/1",
+      "https://mhwilds.gamertw.com/en/item/wylky-gemstone",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484380"
+    ]
+  },
+  "i231": {
+    "name": "Wylk Gem",
+    "type": "obtain",
+    "note": "During Plenty, check several Wylky Gemstones in Area 14 of the Windward Plains. Gems are rarer than pebbles.",
+    "via": [
+      "l2"
+    ],
+    "sources": [
+      "https://wilds.gameconductor.com/en/place-detail/1",
+      "https://mhwilds.gamertw.com/en/item/wylky-gemstone",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-488858"
+    ]
+  },
+  "i232": {
+    "name": "Time-honed Wylk Gem",
+    "type": "obtain",
+    "note": "Check the Windward Plains map for a Wylky Crystal Outcrop. Gather there rather than at ordinary Wylky Gemstones.",
+    "via": [
+      "l2"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-487911",
+      "https://www.rpgsite.net/guide/16991-monster-hunter-wilds-rarity-6-special-items-list-explorer-of-the-eastlands-trophy-achievement-guide-emergence",
+      "https://mhwilds.gamertw.com/en/item/wylky-gemstone"
+    ]
+  },
+  "i233": {
+    "name": "Ancient Fossil",
+    "type": "obtain",
+    "note": "During Fallow or Plenty, gather from Blackened Fossils in Area 16 of the Windward Plains.",
+    "via": [
+      "l2"
+    ],
+    "sources": [
+      "https://wilds.gameconductor.com/en/place-detail/1",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484408"
+    ]
+  },
+  "i234": {
+    "name": "Drifting Sea Pot",
+    "type": "obtain",
+    "note": "In Areas 8 and 12 of the Scarlet Forest, use the Hook Slinger to collect from Beautiful Aquatica within reach of the shore.",
+    "via": [
+      "l3"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484343",
+      "https://mhwilds.gamertw.com/en/item/beautiful-aquatica",
+      "https://wilds.gameconductor.com/en/place-detail/2"
+    ]
+  },
+  "i235": {
+    "name": "Royal Sea Pot",
+    "type": "obtain",
+    "note": "Try several Beautiful Aquatica spots in Scarlet Forest Areas 8 and 12. Use the Hook Slinger from shore to look for the rare variety.",
+    "via": [
+      "l3"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-488832",
+      "https://mhwilds.gamertw.com/en/item/beautiful-aquatica",
+      "https://wilds.gameconductor.com/en/place-detail/2"
+    ]
+  },
+  "i236": {
+    "name": "Gobletweed",
+    "type": "obtain",
+    "note": "Gather Glass Algae in Areas 6 and 12 of the Scarlet Forest. More patches appear during Plenty.",
+    "via": [
+      "l3"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-488427",
+      "https://mhwilds.gamertw.com/en/item/glass-algae",
+      "https://wilds.gameconductor.com/en/place-detail/2"
+    ]
+  },
+  "i237": {
+    "name": "Chaliceweed",
+    "type": "obtain",
+    "note": "During Plenty, dive into the water in Area 12 of the Scarlet Forest. Search several patches of Glass Algae for this rare find.",
+    "via": [
+      "l3"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-488451",
+      "https://mhwilds.gamertw.com/en/item/glass-algae",
+      "https://wilds.gameconductor.com/en/place-detail/2"
+    ]
+  },
+  "i238": {
+    "name": "Nightflower Pollen",
+    "type": "obtain",
+    "note": "On a full-moon night, find the Ephemeral Blossom in Area 10 of the Windward Plains. Wait for it to open, then collect the pollen.",
+    "via": [
+      "l2"
+    ],
+    "sources": [
+      "https://www.rpgsite.net/guide/16991-monster-hunter-wilds-rarity-6-special-items-list-explorer-of-the-eastlands-trophy-achievement-guide-emergence",
+      "https://wilds.gameconductor.com/en/place-detail/1",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-485604"
+    ]
+  },
+  "i239": {
+    "name": "Fossilized Opal",
+    "type": "obtain",
+    "note": "Gather from Exquisite Fossils in Area 14 of the Windward Plains. More appear during Fallow.",
+    "via": [
+      "l2"
+    ],
+    "sources": [
+      "https://wilds.gameconductor.com/en/place-detail/1",
+      "https://mhwilds.gamertw.com/en/item/exquisite-fossil",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484421"
+    ]
+  },
+  "i240": {
+    "name": "Fossilized Fire Opal",
+    "type": "obtain",
+    "note": "During Plenty, search several Exquisite Fossils in Area 14 of the Windward Plains for a chance at the rare fire opal.",
+    "via": [
+      "l2"
+    ],
+    "sources": [
+      "https://wilds.gameconductor.com/en/place-detail/1",
+      "https://mhwilds.gamertw.com/en/item/exquisite-fossil",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-488770"
+    ]
+  },
+  "i241": {
+    "name": "Genesis Opal",
+    "type": "obtain",
+    "note": "Check the Oilwell Basin forecast for Magnificent Fossil Emergence. When it starts, gather from the Magnificent Fossil on the map.",
+    "via": [
+      "l1"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-487917",
+      "https://www.rpgsite.net/guide/16991-monster-hunter-wilds-rarity-6-special-items-list-explorer-of-the-eastlands-trophy-achievement-guide-emergence"
+    ]
+  },
+  "i242": {
+    "name": "Wyvernsprout",
+    "type": "obtain",
+    "note": "Slay Talioth in the Windward Plains. Wait about five minutes, then carve any carcass that grows white Carrion Mushrooms.",
+    "via": [
+      "m43",
+      "l2"
+    ],
+    "sources": [
+      "https://www.rpgsite.net/guide/16991-monster-hunter-wilds-rarity-6-special-items-list-explorer-of-the-eastlands-trophy-achievement-guide-emergence",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-485604"
+    ]
+  },
+  "i250": {
+    "name": "Krano Copper",
+    "type": "obtain",
+    "note": "Find Low Rank Kranodath in Oilwell Basin Areas 2, 8 or 9. Pick up materials they drop on the ground; carving yields other parts.",
+    "via": [
+      "m51",
+      "l1"
+    ],
+    "sources": [
+      "https://www.shacknews.com/article/147964/where-to-find-kranodath-in-monster-hunter-wilds",
+      "https://gamewith.jp/mhwilds/487705",
+      "https://mhwilds.com/ida/289134.html"
+    ]
+  },
+  "i251": {
+    "name": "Krano Pyrite",
+    "type": "obtain",
+    "note": "Find High Rank Kranodath in Oilwell Basin Areas 2, 8 or 9. Pick up materials they drop on the ground; carving yields other parts.",
+    "via": [
+      "m51",
+      "l1"
+    ],
+    "sources": [
+      "https://www.shacknews.com/article/147964/where-to-find-kranodath-in-monster-hunter-wilds",
+      "https://mhwilds.kiranico.com/data/monsters/kranodath"
+    ]
+  },
+  "i252": {
+    "name": "Thunder Pod",
+    "type": "obtain",
+    "note": "Gather Thundercryst in the Scarlet Forest or Ruins of Wyveria.",
+    "via": [
+      "l4",
+      "l3"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/thundercryst",
+      "https://monsterhunterwilds.wiki.fextralife.com/Traps-Offense"
+    ]
+  },
+  "i253": {
+    "name": "Frost Pod",
+    "type": "obtain",
+    "note": "Gather Frostlantern. Try the Ruins of Wyveria.",
+    "via": [
+      "l4",
+      "l5",
+      "l3"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/frostlantern",
+      "https://monsterhunterwilds.wiki.fextralife.com/Traps-Offense"
+    ]
+  },
+  "i254": {
+    "name": "Dragon Pod",
+    "type": "obtain",
+    "note": "Gather Wyrmsbane in the Ruins of Wyveria.",
+    "via": [
+      "l4"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/wyrmsbane",
+      "https://monsterhunterwilds.wiki.fextralife.com/Traps-Offense"
+    ]
+  },
+  "i255": {
+    "name": "Fresh Honey",
+    "type": "obtain",
+    "note": "In Village of Whispering Winds, follow Y’sai to the marked honey on the way to the village. Gather it for Provisions, not from an ordinary honey stockpile.",
+    "via": [
+      "q50"
+    ],
+    "sources": [
+      "https://www.eurogamer.net/monster-hunter-wilds-village-of-whispering-winds-walkthrough",
+      "https://www.gamerguides.com/monster-hunter-wilds/database/items/key-items/fresh-honey"
+    ]
+  },
+  "i256": {
+    "name": "Frostburst",
+    "type": "obtain",
+    "note": "Take the snowball rolled by a Rime Beetle. Look near base camp in area 7 of the Iceshard Cliffs.",
+    "via": [
+      "l5"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/rime-beetle",
+      "https://www.gamedictionaly.com/monster-hunter-wilds/slinger-ammo-guide",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/where-to-find-rime-beetle"
+    ]
+  },
+  "i257": {
+    "name": "Dragonstrike Nut",
+    "type": "obtain",
+    "note": "In one of the regions below, open the map’s icon filter. Select this resource and set it as your destination. Gather it at the marked spot.",
+    "via": [
+      "l2",
+      "l3",
+      "l1",
+      "l5"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/dragonstrike-nut",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470560"
+    ]
+  },
+  "i258": {
+    "name": "Bomberry",
+    "type": "obtain",
+    "note": "In one of the regions below, open the map’s icon filter. Select this resource and set it as your destination. Gather it at the marked spot.",
+    "via": [
+      "l1"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/bomberry",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470560"
+    ]
+  },
+  "i421": {
+    "name": "EZ Large Dung Pod",
+    "type": "supply",
+    "note": "Check the Seikret pouch during a quest. Supplies vary and this version cannot be kept. No specific quest is confirmed here. To prepare in advance, choose the regular version below.",
+    "via": [
+      "i420"
+    ],
+    "sources": [
+      "https://www.gamerguides.com/monster-hunter-wilds/database/items/supply-items",
+      "https://blast.tv/gaming/news/monster-hunter-wilds-beginner-tips",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-484320"
+    ]
+  },
+  "i429": {
+    "name": "Heavy Blunt Pod",
+    "type": "obtain",
+    "note": "Look for slinger ammo dropped during a fight with Ajarakan or Xu Wu. Check the ground after a part breaks, not just the quest rewards.",
+    "via": [
+      "m21",
+      "m23"
+    ],
+    "sources": [
+      "https://www.gamedictionaly.com/monster-hunter-wilds/slinger-ammo-guide",
+      "https://monsterhunterwilds.wiki.fextralife.com/Traps-Offense"
+    ]
+  },
+  "i430": {
+    "name": "Heavy Slicing Pod",
+    "type": "obtain",
+    "note": "Look for slinger ammo dropped during a fight with Doshaguma or Rey Dau. Check the ground after a part breaks, not just the quest rewards.",
+    "via": [
+      "m11",
+      "m3"
+    ],
+    "sources": [
+      "https://www.gamedictionaly.com/monster-hunter-wilds/slinger-ammo-guide",
+      "https://monsterhunterwilds.wiki.fextralife.com/Traps-Offense",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/slinger-ammo"
+    ]
+  },
+  "i431": {
+    "name": "Heavy Explosion Pod",
+    "type": "obtain",
+    "note": "Look for slinger ammo dropped during a fight with Gravios or Nu Udra. Check the ground after a part breaks, not just the quest rewards.",
+    "via": [
+      "m8",
+      "m27"
+    ],
+    "sources": [
+      "https://www.gamedictionaly.com/monster-hunter-wilds/slinger-ammo-guide",
+      "https://monsterhunterwilds.wiki.fextralife.com/Traps-Offense"
+    ]
+  },
+  "i432": {
+    "name": "Basic Material",
+    "type": "bonus",
+    "note": "This label represents bonus materials from the target, not a named part to gather. Check the listed bonus rewards before choosing a field survey or investigation.",
+    "sources": [
+      "https://wilds.mhdb.io/en/items/432",
+      "https://huntersaga.com/guides/investigations-and-tempered-monsters",
+      "https://gamerguides.com/monster-hunter-wilds/guide/getting-started/gameplay/field-surveys-and-investigations"
+    ]
+  },
+  "i433": {
+    "name": "Valuable Material",
+    "type": "bonus",
+    "note": "This label represents bonus materials from the target, not a named part to gather. Check the listed bonus rewards before choosing a field survey or investigation.",
+    "sources": [
+      "https://wilds.mhdb.io/en/items/433",
+      "https://huntersaga.com/guides/investigations-and-tempered-monsters",
+      "https://gamerguides.com/monster-hunter-wilds/guide/getting-started/gameplay/field-surveys-and-investigations"
+    ]
+  },
+  "i437": {
+    "name": "Heavy Piercing Pod",
+    "type": "obtain",
+    "note": "Look for slinger ammo dropped during a fight with Uth Duna or Jin Dahaad. Check the ground after a part breaks, not just the quest rewards.",
+    "via": [
+      "m25",
+      "m26"
+    ],
+    "sources": [
+      "https://www.gamedictionaly.com/monster-hunter-wilds/slinger-ammo-guide",
+      "https://monsterhunterwilds.wiki.fextralife.com/Traps-Offense"
+    ]
+  },
+  "i438": {
+    "name": "Chillshroom",
+    "type": "obtain",
+    "note": "In one of the regions below, open the map’s icon filter. Select this resource and set it as your destination. Gather it at the marked spot.",
+    "via": [
+      "l1"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/chillshroom",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470560"
+    ]
+  },
+  "i439": {
+    "name": "Hot Pepper",
+    "type": "obtain",
+    "note": "In one of the regions below, open the map’s icon filter. Select this resource and set it as your destination. Gather it at the marked spot.",
+    "via": [
+      "l5"
+    ],
+    "sources": [
+      "https://mhwilds.gamertw.com/en/item/hot-pepper",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-470560"
+    ]
+  },
+  "i574": {
+    "name": "Rocksteady Mantle",
+    "type": "obtain",
+    "note": "Defeat Nu Udra in the story mission “Long-forgotten Flame”, then talk to Gemma at base camp.",
+    "via": [
+      "q64",
+      "m27"
+    ],
+    "sources": [
+      "https://gamerguides.com/monster-hunter-wilds/guide/getting-started/gameplay/mantles-monster-hunter-wilds",
+      "https://thegamer.com/monster-hunter-wilds-how-to-unlock-every-mantle"
+    ]
+  },
+  "i575": {
+    "name": "Mending Mantle",
+    "type": "obtain",
+    "note": "Defeat Xu Wu in the story mission “Full Circle”, then talk to Gemma at base camp.",
+    "via": [
+      "q71",
+      "m23"
+    ],
+    "sources": [
+      "https://gamerguides.com/monster-hunter-wilds/guide/getting-started/gameplay/mantles-monster-hunter-wilds",
+      "https://thegamer.com/monster-hunter-wilds-how-to-unlock-every-mantle"
+    ]
+  },
+  "i576": {
+    "name": "Evasion Mantle",
+    "type": "obtain",
+    "note": "Defeat the Frenzied Nerscylla in the Wounded Hollow during the story, then speak to Gemma at base camp.",
+    "via": [
+      "l9",
+      "m6"
+    ],
+    "sources": [
+      "https://gamerguides.com/monster-hunter-wilds/guide/getting-started/gameplay/mantles-monster-hunter-wilds",
+      "https://thegamer.com/monster-hunter-wilds-how-to-unlock-every-mantle",
+      "https://gfinityesports.com/article/monster-hunter-wilds-how-to-get-evasion-mantle"
+    ]
+  },
+  "i577": {
+    "name": "Corrupted Mantle",
+    "type": "obtain",
+    "note": "Defeat Gore Magala in the story mission “A World Turned Upside Down”, then talk to Gemma at base camp.",
+    "via": [
+      "q88",
+      "m7"
+    ],
+    "sources": [
+      "https://gamerguides.com/monster-hunter-wilds/guide/getting-started/gameplay/mantles-monster-hunter-wilds",
+      "https://thegamer.com/monster-hunter-wilds-how-to-unlock-every-mantle"
+    ]
+  },
+  "i578": {
+    "name": "Wyvern Egg",
+    "type": "obtain",
+    "note": "Take an egg from Rathian’s treetop nest in Scarlet Forest Area 11. Carry it on foot to the Area 12 Northeast camp without taking a hit or a long fall.",
+    "via": [
+      "l3"
+    ],
+    "sources": [
+      "https://www.thegamer.com/monster-hunter-wilds-how-to-find-deliver-wyvern-eggs-location-reward"
+    ]
+  },
+  "i579": {
+    "name": "Charred Lizard",
+    "type": "obtain",
+    "note": "At night during Plenty, climb to the top of the Wudwud Hideout in the Scarlet Forest. Offer Raw Meat at the feast’s grill for a chance at a Charred Lizard.",
+    "via": [
+      "i12",
+      "l3"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/wudwud-feast"
+    ]
+  },
+  "i580": {
+    "name": "Wild Jerky",
+    "type": "obtain",
+    "note": "After defeating Bulaqchi in Chapter 1-2, buy it for 98z at the Provisions Stockpile opposite your tent in Windward Plains Base Camp.",
+    "via": [
+      "q50",
+      "l2"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/provisions-stockpile"
+    ]
+  },
+  "i583": {
+    "name": "Small Barrel",
+    "type": "obtain",
+    "note": "After defeating Bulaqchi in Chapter 1-2, buy it for 80z at the Provisions Stockpile opposite your tent in Windward Plains Base Camp.",
+    "via": [
+      "q50",
+      "l2"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/provisions-stockpile"
+    ]
+  },
+  "i584": {
+    "name": "Large Barrel",
+    "type": "obtain",
+    "note": "After defeating Bulaqchi in Chapter 1-2, buy it for 210z at the Provisions Stockpile opposite your tent in Windward Plains Base Camp.",
+    "via": [
+      "q50",
+      "l2"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/provisions-stockpile"
+    ]
+  },
+  "i585": {
+    "name": "Spider Web",
+    "type": "obtain",
+    "note": "Gather spider webs in Scarlet Forest Area 3. You can also check Area 4.",
+    "via": [
+      "l3"
+    ],
+    "sources": [
+      "https://wilds.gameconductor.com/en/item-detail/638",
+      "https://shacknews.com/article/143265/craft-traps-shock-pitfall-monster-hunter-wilds"
+    ]
+  },
+  "i588": {
+    "name": "Burst Arowana Scale",
+    "type": "obtain",
+    "note": "Catch a Burst Arowana in Scarlet Forest Area 10 with the Capture Net or a rod baited with Emerald Jitterbait.",
+    "via": [
+      "i619",
+      "i17",
+      "l3"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-488443"
+    ]
+  },
+  "i589": {
+    "name": "Bomb Arowana Scale",
+    "type": "obtain",
+    "note": "Catch a Bomb Arowana in Scarlet Forest Area 2 or 17 with the Capture Net or a rod baited with Emerald Jitterbait.",
+    "via": [
+      "i619",
+      "i17",
+      "l3"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-488440"
+    ]
+  },
+  "i590": {
+    "name": "Gilded Scale",
+    "type": "obtain",
+    "note": "Catch a Goldenfry in Scarlet Forest Area 6 or 16 with the Capture Net or the Golden Bughead lure.",
+    "via": [
+      "i618",
+      "i17",
+      "l3"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-488428"
+    ]
+  },
+  "i591": {
+    "name": "Golden Scale",
+    "type": "obtain",
+    "note": "Swim into the cave in Scarlet Forest Area 8. Use the Golden Bughead lure to catch a Goldenfish in the cave pool.",
+    "via": [
+      "i618",
+      "l3"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/how-to-catch-goldenfish",
+      "https://www.escapistmagazine.com/all-fish-locations-in-monster-hunter-wilds"
+    ]
+  },
+  "i592": {
+    "name": "Platinum Scale",
+    "type": "obtain",
+    "note": "Swim into the cave in Scarlet Forest Area 8. Use the Golden Bughead lure to catch a Platinumfish in the cave pool.",
+    "via": [
+      "i618",
+      "l3"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-471243",
+      "https://www.escapistmagazine.com/all-fish-locations-in-monster-hunter-wilds"
+    ]
+  },
+  "i593": {
+    "name": "Pick-a-meal Voucher",
+    "type": "obtain",
+    "note": "Use a Barrel Bowling Voucher to play Barrel Bowling in the south of the Grand Hub. This meal voucher is a possible prize; higher ranks give more reward slots.",
+    "via": [
+      "i670"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/pick-a-meal-voucher-farming",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-492660"
+    ]
+  },
+  "i594": {
+    "name": "Steel Melding Ticket",
+    "type": "obtain",
+    "note": "At HR 16, talk to Tetsuzan in Suja to unlock the Grand Hub. Complete available Challenge Quests at the Arena Quest Counter for a chance at this ticket.",
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-492681",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-492321"
+    ]
+  },
+  "i595": {
+    "name": "Silver Melding Ticket",
+    "type": "obtain",
+    "note": "While online, check Limited Bounties at the Support Desk. Complete one that lists this ticket and claim the reward.",
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-492682"
+    ]
+  },
+  "i596": {
+    "name": "Steel Relic Ticket",
+    "type": "unverified",
+    "note": "This ticket appears in the catalogue, but no way to obtain it was verified. Do not spend time farming it. The Gold Relic Ticket below is a different item used for relic melding.",
+    "via": [
+      "i610"
+    ],
+    "sources": [
+      "https://game8.jp/mhwilds/674899",
+      "https://huntcodex.com/items/steel-relic-ticket"
+    ]
+  },
+  "i598": {
+    "name": "Steel Egg",
+    "type": "obtain",
+    "note": "Check the Downy Crake nest in the Grand Hub regularly. A Steel Egg is one of the random items that collect there over time.",
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-492677"
+    ]
+  },
+  "i609": {
+    "name": "Gold Melding Ticket",
+    "type": "obtain",
+    "note": "Check Sekka’s trades in Suja. When the Gold Melding Ticket is listed, exchange one Nightflower Pollen for one ticket.",
+    "via": [
+      "i238"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/gold-melding-ticket-farming",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/item-trades"
+    ]
+  },
+  "i610": {
+    "name": "Gold Relic Ticket",
+    "type": "obtain",
+    "note": "Check Sekka’s trades in Suja. When the Gold Relic Ticket is listed, exchange one Nightflower Pollen for one ticket.",
+    "via": [
+      "i238"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-487909",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/item-trades"
+    ]
+  },
+  "i613": {
+    "name": "Drearisite",
+    "type": "obtain",
+    "note": "After Chapter 5-1, visit the Smelting Foundry in Azuz. Select Drearisite and give monster materials worth 20 points per piece.",
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/drearisite-farming",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/refining"
+    ]
+  },
+  "i614": {
+    "name": "Specklite",
+    "type": "obtain",
+    "note": "Collect Festival Shares at the Azuz foundry after Chapter 4-3 for a chance at Specklite. Once unlocked, smelt more for 100 points in monster materials each.",
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/specklite-farming",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/refining"
+    ]
+  },
+  "i617": {
+    "name": "Common Wood Minnow",
+    "type": "obtain",
+    "note": "Equip the Fishing Rod and open the lure selector. The Common Wood Minnow is available by default.",
+    "via": [
+      "i138"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/fishing-lures",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/fishing-guide"
+    ]
+  },
+  "i618": {
+    "name": "Golden Bughead",
+    "type": "obtain",
+    "note": "At Scarlet Forest Base Camp, accept “Seeking the Goldenfish” from Kanya. Equip the Fishing Rod to select the new lure.",
+    "via": [
+      "q98",
+      "i138",
+      "l3"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/fishing-lures",
+      "https://www.escapistmagazine.com/all-fish-locations-in-monster-hunter-wilds"
+    ]
+  },
+  "i619": {
+    "name": "Emerald Jitterbait",
+    "type": "obtain",
+    "note": "At Scarlet Forest Base Camp, accept “Fishing for Flavor” from Kanya. Equip the Fishing Rod to select the new lure.",
+    "via": [
+      "q99",
+      "i138",
+      "l3"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-486973",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/fishing-lures"
+    ]
+  },
+  "i620": {
+    "name": "Tuff Joint Bait",
+    "type": "obtain",
+    "note": "At Scarlet Forest Base Camp, accept “The Catch of a Lifetime!” from Kanya. Equip the Fishing Rod to select the new lure.",
+    "via": [
+      "q100",
+      "i138",
+      "l3"
+    ],
+    "sources": [
+      "https://screenrant.com/monster-hunter-wilds-fishing-guide-missions-locations-lures",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/whopper-fishing"
+    ]
+  },
+  "i621": {
+    "name": "Duster Rig",
+    "type": "obtain",
+    "note": "At Scarlet Forest Base Camp, accept “The Catch of a Lifetime!” from Kanya. Equip the Fishing Rod to select the new lure.",
+    "via": [
+      "q100",
+      "i138",
+      "l3"
+    ],
+    "sources": [
+      "https://screenrant.com/monster-hunter-wilds-fishing-guide-missions-locations-lures",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/whopper-fishing"
+    ]
+  },
+  "i622": {
+    "name": "Tentacle Jig",
+    "type": "obtain",
+    "note": "At Scarlet Forest Base Camp, accept “Razzle Dazzle” from Kanya. Equip the Fishing Rod to select the new lure.",
+    "via": [
+      "q101",
+      "i138",
+      "l3"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-487642",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/fishing-lures"
+    ]
+  },
+  "i623": {
+    "name": "Close-range Coating",
+    "type": "obtain",
+    "note": "Equip a compatible bow such as Quematrice Arco I. Charge a shot to build the Tracer Gauge, then select Close-range Coating and spend one gauge segment to load it.",
+    "via": [
+      "w17"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/how-to-use-bow",
+      "https://wilds.mhdb.io/en/weapons/17"
+    ]
+  },
+  "i624": {
+    "name": "Power Coating",
+    "type": "obtain",
+    "note": "Equip a compatible bow such as Hope Bow I. Charge a shot to build the Tracer Gauge, then select Power Coating and spend one gauge segment to load it.",
+    "via": [
+      "w1"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/how-to-use-bow",
+      "https://wilds.mhdb.io/en/weapons/1"
+    ]
+  },
+  "i625": {
+    "name": "Pierce Coating",
+    "type": "obtain",
+    "note": "Equip a compatible bow such as Scylla Fist I. Charge a shot to build the Tracer Gauge, then select Pierce Coating and spend one gauge segment to load it.",
+    "via": [
+      "w34"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/how-to-use-bow",
+      "https://wilds.mhdb.io/en/weapons/34"
+    ]
+  },
+  "i626": {
+    "name": "Paralysis Coating",
+    "type": "obtain",
+    "note": "Equip a compatible bow such as Hope Bow I. Charge a shot to build the Tracer Gauge, then select Paralysis Coating and spend one gauge segment to load it.",
+    "via": [
+      "w1"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/how-to-use-bow",
+      "https://wilds.mhdb.io/en/weapons/1"
+    ]
+  },
+  "i627": {
+    "name": "Poison Coating",
+    "type": "obtain",
+    "note": "Equip a compatible bow such as Hunter's Bow I. Charge a shot to build the Tracer Gauge, then select Poison Coating and spend one gauge segment to load it.",
+    "via": [
+      "w44"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/how-to-use-bow",
+      "https://wilds.mhdb.io/en/weapons/44"
+    ]
+  },
+  "i628": {
+    "name": "Sleep Coating",
+    "type": "obtain",
+    "note": "Equip a compatible bow such as Scylla Fist I. Charge a shot to build the Tracer Gauge, then select Sleep Coating and spend one gauge segment to load it.",
+    "via": [
+      "w34"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/how-to-use-bow",
+      "https://wilds.mhdb.io/en/weapons/34"
+    ]
+  },
+  "i629": {
+    "name": "Blast Coating",
+    "type": "obtain",
+    "note": "Equip a compatible bow such as Rey Perkonis I. Charge a shot to build the Tracer Gauge, then select Blast Coating and spend one gauge segment to load it.",
+    "via": [
+      "w9"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/how-to-use-bow",
+      "https://wilds.mhdb.io/en/weapons/9"
+    ]
+  },
+  "i630": {
+    "name": "Exhaust Coating",
+    "type": "obtain",
+    "note": "Equip a compatible bow such as Quematrice Arco I. Charge a shot to build the Tracer Gauge, then select Exhaust Coating and spend one gauge segment to load it.",
+    "via": [
+      "w17"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/how-to-use-bow",
+      "https://wilds.mhdb.io/en/weapons/17"
+    ]
+  },
+  "i633": {
+    "name": "Old Weapon Shard - Blade",
+    "type": "obtain",
+    "note": "At Hunter Rank 100, speak to Vio at the Melding Pot in Suja. Choose Relic Melding, then “Old Weapon Shard - Blade” for 120 melding points.",
+    "sources": [
+      "https://automaton-media.com/en/tips/monster-hunter-wilds-what-happens-when-you-reach-hunter-rank-100",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/melding"
+    ]
+  },
+  "i634": {
+    "name": "Old Weapon Shard - Tube",
+    "type": "obtain",
+    "note": "At Hunter Rank 100, speak to Vio at the Melding Pot in Suja. Choose Relic Melding, then “Old Weapon Shard - Tube” for 120 melding points.",
+    "sources": [
+      "https://automaton-media.com/en/tips/monster-hunter-wilds-what-happens-when-you-reach-hunter-rank-100",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/melding"
+    ]
+  },
+  "i635": {
+    "name": "Old Weapon Shard - Disc",
+    "type": "obtain",
+    "note": "At Hunter Rank 100, speak to Vio at the Melding Pot in Suja. Choose Relic Melding, then “Old Weapon Shard - Disc” for 120 melding points.",
+    "sources": [
+      "https://automaton-media.com/en/tips/monster-hunter-wilds-what-happens-when-you-reach-hunter-rank-100",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/melding"
+    ]
+  },
+  "i636": {
+    "name": "Old Weapon Shard - Device",
+    "type": "obtain",
+    "note": "At Hunter Rank 100, speak to Vio at the Melding Pot in Suja. Choose Relic Melding, then “Old Weapon Shard - Device” for 120 melding points.",
+    "sources": [
+      "https://automaton-media.com/en/tips/monster-hunter-wilds-what-happens-when-you-reach-hunter-rank-100",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/melding"
+    ]
+  },
+  "i670": {
+    "name": "Barrel Bowling Voucher",
+    "type": "obtain",
+    "note": "Talk to the Barrel Bowling attendant at the Grand Hub for your first vouchers. For more, trade Gobletweed or Chaliceweed with Sekka when offered.",
+    "via": [
+      "i236",
+      "i237"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-492660",
+      "https://game8.co/games/Monster-Hunter-Wilds/archives/512899"
+    ]
+  },
+  "i671": {
+    "name": "Blossomdance Voucher",
+    "type": "obtain",
+    "note": "When Blossomdance is running, go online and claim the festival login bonus from the Items & Equipment menu.",
+    "sources": [
+      "https://www.monsterhunter.com/wilds/en-us/topics/Festival-of-Accord-Blossomdance/",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-494840",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/login-bonus"
+    ]
+  },
+  "i674": {
+    "name": "Blossom Barrel Bomb",
+    "type": "obtain",
+    "note": "When Blossomdance is running, go online and claim the festival login bonus from the Items & Equipment menu.",
+    "sources": [
+      "https://www.monsterhunter.com/wilds/en-us/topics/Festival-of-Accord-Blossomdance/",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-494841",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/login-bonus"
+    ]
+  },
+  "i676": {
+    "name": "Kunafa Meal Voucher",
+    "type": "obtain",
+    "note": "Spend a Barrel Bowling Voucher at the Grand Hub to play for prizes. The Kunafa Meal Voucher is a random reward, not a practice prize.",
+    "via": [
+      "i670"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/barrel-bowling",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-492666",
+      "https://www.thegamer.com/monster-hunter-wilds-barrel-bowling-guide/"
+    ]
+  },
+  "i678": {
+    "name": "Sild Meal Voucher",
+    "type": "obtain",
+    "note": "Spend a Barrel Bowling Voucher at the Grand Hub to play for prizes. The Sild Meal Voucher is a random reward, not a practice prize.",
+    "via": [
+      "i670"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/barrel-bowling",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-492664",
+      "https://www.thegamer.com/monster-hunter-wilds-barrel-bowling-guide/"
+    ]
+  },
+  "i679": {
+    "name": "Suja Meal Voucher",
+    "type": "obtain",
+    "note": "Spend a Barrel Bowling Voucher at the Grand Hub to play for prizes. The Suja Meal Voucher is a random reward, not a practice prize.",
+    "via": [
+      "i670"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/barrel-bowling",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-492663",
+      "https://www.thegamer.com/monster-hunter-wilds-barrel-bowling-guide/"
+    ]
+  },
+  "i683": {
+    "name": "Assisted Combo: Akuma",
+    "type": "obtain",
+    "note": "At HR 21+, talk to Quinn at Oilwell Basin Base Camp and finish “Ultimate Strength.” Forge and equip the full Akuma set to add this move to your item bar.",
+    "via": [
+      "q134",
+      "g153",
+      "l1"
+    ],
+    "sources": [
+      "https://www.monsterhunter.com/wilds/en-us/topics/collabo-sf6/",
+      "https://kotaku.com/monster-hunter-wilds-street-fighter-6-sf6-ticket-akuma-1851785172"
+    ]
+  },
+  "i684": {
+    "name": "Gou Hadoken",
+    "type": "obtain",
+    "note": "At HR 21+, talk to Quinn at Oilwell Basin Base Camp and finish “Ultimate Strength.” Forge and equip the full Akuma set to add this move to your item bar.",
+    "via": [
+      "q134",
+      "g153",
+      "l1"
+    ],
+    "sources": [
+      "https://www.monsterhunter.com/wilds/en-us/topics/collabo-sf6/",
+      "https://kotaku.com/monster-hunter-wilds-street-fighter-6-sf6-ticket-akuma-1851785172"
+    ]
+  },
+  "i685": {
+    "name": "Drive Impact",
+    "type": "obtain",
+    "note": "At HR 21+, talk to Quinn at Oilwell Basin Base Camp and finish “Ultimate Strength.” Forge and equip the full Akuma set to add this move to your item bar.",
+    "via": [
+      "q134",
+      "g153",
+      "l1"
+    ],
+    "sources": [
+      "https://www.monsterhunter.com/wilds/en-us/topics/collabo-sf6/",
+      "https://kotaku.com/monster-hunter-wilds-street-fighter-6-sf6-ticket-akuma-1851785172"
+    ]
+  },
+  "i707": {
+    "name": "Flamefete Voucher",
+    "type": "obtain",
+    "note": "When Flamefete is running, go online and claim the festival login bonus from the Items & Equipment menu.",
+    "sources": [
+      "https://www.monsterhunter.com/wilds/en-us/topics/Festival-of-Accord-Flamefete/",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-511001",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/login-bonus"
+    ]
+  },
+  "i711": {
+    "name": "Beach Barrel Bomb",
+    "type": "obtain",
+    "note": "When Flamefete is running, go online and claim the festival login bonus from the Items & Equipment menu.",
+    "sources": [
+      "https://www.monsterhunter.com/wilds/en-us/topics/Festival-of-Accord-Flamefete/",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-510977",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/login-bonus"
+    ]
+  },
+  "i712": {
+    "name": "Helix Piercing Pod",
+    "type": "obtain",
+    "note": "While fighting Lagiacrus underwater in Scarlet Forest Area 19, use your slinger to gather ammo from Sharp Barnacle Clusters.",
+    "via": [
+      "m31",
+      "l3"
+    ],
+    "sources": [
+      "https://monsterhunterwilds.wiki.fextralife.com/Helix_Piercing_Pod",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/underwater-combat"
+    ]
+  },
+  "i713": {
+    "name": "Bladescale Pod",
+    "type": "obtain",
+    "note": "When Seregios fires scales, pick up an Embedded Bladescale from the ground or retrieve it from a distance with your slinger.",
+    "via": [
+      "m32"
+    ],
+    "sources": [
+      "https://monsterhunterwilds.wiki.fextralife.com/Bladescale_Pod",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/seregios-weakness-and-strategy"
+    ]
+  },
+  "i726": {
+    "name": "Dreamspell Voucher",
+    "type": "obtain",
+    "note": "When Dreamspell is running, go online and claim the festival login bonus from the Items & Equipment menu.",
+    "sources": [
+      "https://www.monsterhunter.com/wilds/en-us/topics/Festival-of-Accord-Dreamspell/",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-525617",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/login-bonus"
+    ]
+  },
+  "i730": {
+    "name": "Spectral Barrel Bomb",
+    "type": "obtain",
+    "note": "When Dreamspell is running, go online and claim the festival login bonus from the Items & Equipment menu.",
+    "sources": [
+      "https://www.monsterhunter.com/wilds/en-us/topics/Festival-of-Accord-Dreamspell/",
+      "https://www.rpgsite.net/guide/18761-monster-hunter-wilds-dreamspell-seasonal-event-guide-how-to-unlock-everything-armor-cosmetics-dlc-tickets-catalog",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/login-bonus"
+    ]
+  },
+  "i731": {
+    "name": "Shield Generator",
+    "type": "obtain",
+    "note": "Break a leg of Omega Planetes and pick up the Shield Generator it drops. Only one hunter can collect it per broken leg.",
+    "via": [
+      "m33"
+    ],
+    "sources": [
+      "https://info.monsterhunter.com/wilds/collabo/en-us/ff14/",
+      "https://info.monsterhunter.com/wilds/collabo/ar/ff14/",
+      "https://monsterhunterhq.com/guides/omega-planetes-full-monster-guide-strategies-loot-table-craftable-items-for-monster-hunter-wilds"
+    ]
+  },
+  "i732": {
+    "name": "The Blackest Night",
+    "type": "obtain",
+    "note": "Defeat Omega Planetes in the Final Fantasy XIV mission, then forge and equip four pieces of Bale Armor α to unlock this action.",
+    "via": [
+      "m33",
+      "g176"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-492569",
+      "https://wilds.mhdb.io/en/armor/sets/176",
+      "https://wilds.mhdb.io/ar/armor/sets/176"
+    ]
+  },
+  "i733": {
+    "name": "Pom Motif",
+    "type": "obtain",
+    "note": "Clear “The Beacon of Invasion” and put the Soul of the Pictomancer in your item pouch. Cast from the item bar; this is the first spell in the cycle.",
+    "via": [
+      "i736",
+      "q141"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-520500",
+      "https://info.monsterhunter.com/wilds/collabo/en-us/ff14/",
+      "https://info.monsterhunter.com/wilds/collabo/ar/ff14/"
+    ]
+  },
+  "i734": {
+    "name": "Wing Motif",
+    "type": "obtain",
+    "note": "Clear “The Beacon of Invasion” and put the Soul of the Pictomancer in your item pouch. Cast from the item bar; this is the second spell in the cycle.",
+    "via": [
+      "i736",
+      "q141"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-520500",
+      "https://info.monsterhunter.com/wilds/collabo/en-us/ff14/",
+      "https://info.monsterhunter.com/wilds/collabo/ar/ff14/"
+    ]
+  },
+  "i735": {
+    "name": "Mog of the Ages",
+    "type": "obtain",
+    "note": "Clear “The Beacon of Invasion” and put the Soul of the Pictomancer in your item pouch. Cast from the item bar; this is the third spell in the cycle.",
+    "via": [
+      "i736",
+      "q141"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-520500",
+      "https://info.monsterhunter.com/wilds/collabo/en-us/ff14/",
+      "https://info.monsterhunter.com/wilds/collabo/ar/ff14/"
+    ]
+  },
+  "i736": {
+    "name": "Soul of the Pictomancer",
+    "type": "obtain",
+    "note": "At HR 41+ after “What Lies Ahead,” talk to Rove in Iceshard Cliffs Area 20. Complete “The Beacon of Invasion” by slaying the Nerscylla Clone.",
+    "via": [
+      "q141",
+      "q91",
+      "l5"
+    ],
+    "sources": [
+      "https://info.monsterhunter.com/wilds/collabo/en-us/ff14/",
+      "https://monsterhunterwilds.wiki.fextralife.com/The_Beacon_of_Invasion",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-492569"
+    ]
+  },
+  "i738": {
+    "name": "Silver Talisman Ticket",
+    "type": "obtain",
+    "note": "While online, check Limited Bounties at the Support Desk. Complete one that lists a Silver Talisman Ticket and claim the reward.",
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-513623"
+    ]
+  },
+  "i776": {
+    "name": "Lumenhymn Voucher",
+    "type": "obtain",
+    "note": "When Lumenhymn is running, go online and claim the festival login bonus from the Items & Equipment menu.",
+    "sources": [
+      "https://www.monsterhunter.com/wilds/en-us/topics/Festival-of-Accord-Lumenhymn/",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-536593",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/login-bonus"
+    ]
+  },
+  "i780": {
+    "name": "Wudwud Barrel Bomb",
+    "type": "obtain",
+    "note": "When Lumenhymn is running, go online and claim the festival login bonus from the Items & Equipment menu.",
+    "sources": [
+      "https://www.monsterhunter.com/wilds/en-us/topics/Festival-of-Accord-Lumenhymn/",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-536591",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/login-bonus"
+    ]
+  },
+  "i781": {
+    "name": "Compact Anti-Wyvern Gun",
+    "type": "obtain",
+    "note": "During the Gogmazios hunt, collect a gun it drops on the ground in the final area. It loads into your slinger.",
+    "via": [
+      "m34"
+    ],
+    "sources": [
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/gogmazios-weakness-and-strategy",
+      "https://dailyrespawn.com/article/how-to-unlock-and-beat-gogmazios-in-monster-hunter-wilds"
+    ]
+  },
+  "i782": {
+    "name": "Secret Stash",
+    "type": "obtain",
+    "note": "Forge Catspaw from “Lalas and Toads and Bears, Oh My!” materials (HR 41+, when listed). Its Catburglar skill can grant this item on critical hits against monsters.",
+    "via": [
+      "w1178",
+      "s179",
+      "e53"
+    ],
+    "sources": [
+      "https://info.monsterhunter.com/wilds/event-quest/en-us/schedule",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-541789",
+      "https://gamewith.jp/mhwilds/541789",
+      "https://wilds.mhdb.io/ja/items/782",
+      "https://monsterhunterwilds.wiki.fextralife.com/Catspaw"
+    ]
+  },
+  "i783": {
+    "name": "Round Acorn",
+    "type": "obtain",
+    "note": "Forge Catspaw from “Lalas and Toads and Bears, Oh My!” materials (HR 41+, when listed). Its Catburglar skill can grant this item on critical hits against monsters.",
+    "via": [
+      "w1178",
+      "s179",
+      "e53"
+    ],
+    "sources": [
+      "https://info.monsterhunter.com/wilds/event-quest/en-us/schedule",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-541789",
+      "https://monsterhunterwilds.wiki.fextralife.com/Catspaw"
+    ]
+  },
+  "i784": {
+    "name": "Pawprint Stamp",
+    "type": "obtain",
+    "note": "Forge Catspaw from “Lalas and Toads and Bears, Oh My!” materials (HR 41+, when listed). Its Catburglar skill can grant this item on critical hits against monsters.",
+    "via": [
+      "w1178",
+      "s179",
+      "e53"
+    ],
+    "sources": [
+      "https://info.monsterhunter.com/wilds/event-quest/en-us/schedule",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-541789",
+      "https://monsterhunterwilds.wiki.fextralife.com/Catspaw"
+    ]
+  },
+  "i785": {
+    "name": "Insect Husk",
+    "type": "obtain",
+    "note": "Forge Catspaw from “Lalas and Toads and Bears, Oh My!” materials (HR 41+, when listed). Its Catburglar skill can grant this item on critical hits against monsters.",
+    "via": [
+      "w1178",
+      "s179",
+      "e53"
+    ],
+    "sources": [
+      "https://info.monsterhunter.com/wilds/event-quest/en-us/schedule",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-541789",
+      "https://gamewith.jp/mhwilds/541789",
+      "https://wilds.mhdb.io/ja/items/785",
+      "https://monsterhunterwilds.wiki.fextralife.com/Catspaw"
+    ]
+  },
+  "i786": {
+    "name": "Felyne Fur Ruby",
+    "type": "obtain",
+    "note": "Forge Catspaw from “Lalas and Toads and Bears, Oh My!” materials (HR 41+, when listed). Its Catburglar skill can grant this item on critical hits against monsters.",
+    "via": [
+      "w1178",
+      "s179",
+      "e53"
+    ],
+    "sources": [
+      "https://info.monsterhunter.com/wilds/event-quest/en-us/schedule",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-541789",
+      "https://monsterhunterwilds.wiki.fextralife.com/Catspaw"
+    ]
+  },
+  "i789": {
+    "name": "ICHIRAN Order Form",
+    "type": "obtain",
+    "note": "At HR 16+, finish Mea’s “Purr-suing Ultimate Happiness” in the Grand Hub. Collect a form from Ichiran there. For another, let time pass and do more quests.",
+    "sources": [
+      "https://www.monsterhunter.com/wilds/en-us/topics/collabo-ichiran/",
+      "https://www.monsterhunter.com/support/wilds/en/faq/detail/095/"
+    ]
+  },
+  "i790": {
+    "name": "Timeworn Charm",
+    "type": "obtain",
+    "note": "At HR 100+, hunt Arch-tempered Rey Dau in the 10★ event “Ruler of the Desert Kingdom” when listed. Collect the charm from the quest rewards.",
+    "via": [
+      "e55",
+      "m3"
+    ],
+    "sources": [
+      "https://info.monsterhunter.com/wilds/event-quest/en-us/schedule",
+      "https://info.monsterhunter.com/wilds/event-quest/ar/schedule",
+      "https://www.monsterhunter.com/wilds/en-us/update/ver_01_4_1"
+    ]
+  },
+  "i791": {
+    "name": "Gold Talisman Ticket",
+    "type": "past",
+    "note": "The 2026 anniversary login pack included one ticket. That offer ended in March; check the rewards listed for any new login pack.",
+    "sources": [
+      "https://www.monsterhunter.com/wilds/en-us/update/ver_01_4_1",
+      "https://gamewith.ai/monster-hunter-wilds/en/articles/data-545782"
+    ]
+  },
+  "i792": {
+    "name": "Battle-tempered Emblem",
+    "type": "obtain",
+    "note": "At HR 100+, hunt Arch-tempered Rey Dau in the 10★ event “Ruler of the Desert Kingdom” when listed. The emblem is a possible quest reward.",
+    "via": [
+      "e55",
+      "m3"
+    ],
+    "sources": [
+      "https://info.monsterhunter.com/wilds/event-quest/en-us/schedule",
+      "https://info.monsterhunter.com/wilds/event-quest/ar/schedule",
+      "https://www.monsterhunter.com/wilds/en-us/update/ver_01_4_1"
+    ]
+  },
+  "i794": {
+    "name": "Royal Felyne Emblem",
+    "type": "obtain",
+    "note": "At HR 9+, talk to Sole at Scarlet Forest Base Camp. Complete “A Royal Request” by delivering four Monstie Eggs to camp for the emblem.",
+    "via": [
+      "i797",
+      "l3"
+    ],
+    "sources": [
+      "https://www.monsterhunter.com/wilds/en-us/topics/collabo-stories3",
+      "https://www.thegamer.com/monster-hunter-wilds-stories-3-twisted-reflection-collab-quest-guide-walkthrough",
+      "https://info.monsterhunter.com/wilds/update/ar/Ver.1.041.00.00.html"
+    ]
+  },
+  "i797": {
+    "name": "Monstie Egg",
+    "type": "obtain",
+    "note": "At HR 9+, talk to Sole at Scarlet Forest Base Camp and start “A Royal Request.” Pick up an egg and carry it to a nearby pop-up camp, such as one in Area 6.",
+    "via": [
+      "l3"
+    ],
+    "sources": [
+      "https://www.monsterhunter.com/wilds/en-us/topics/collabo-stories3",
+      "https://www.thegamer.com/monster-hunter-wilds-stories-3-twisted-reflection-collab-quest-guide-walkthrough",
+      "https://info.monsterhunter.com/wilds/update/ar/Ver.1.041.00.00.html"
+    ]
+  }
+}

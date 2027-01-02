@@ -20,7 +20,11 @@ const { info, profiles, base } = db;
     assert(row.n && locale.atlasNames[id] && locale.atlasUI[row.k], id);
     labels.add(row.n);
     if (row.text) assert.equal(row.text.length, locale.atlasNotes[id].length);
-    const links = [row.group, ...row.targets || [], ...row.encounters || [], ...row.places || [], ...row.featured || []];
+    const guidance = [row.obtain, row.supply, row.bonus, row.unverified, row.past].filter(Boolean);
+    assert(guidance.length <= 1 && guidance.every(s => locale.atlasUI[s]?.trim()), id);
+    if (row.supply) assert(row.via?.length === 1 && atlas[row.via[0]].k === "Items" && !atlas[row.via[0]].supply, id);
+    if (row.via) assert(!row.via.includes(id) && new Set(row.via).size === row.via.length, id);
+    const links = [row.group, ...row.via || [], ...row.targets || [], ...row.encounters || [], ...row.places || [], ...row.featured || []];
     for (const [key] of row.skills || []) links.push(key);
     for (const [prev, , parts] of row.recipes || []) {
       if (prev) links.push(prev);
@@ -39,8 +43,28 @@ const { info, profiles, base } = db;
     if (row.k === "Items" && (row.obtain || row.mix || db.sourcing.extra[row.n] || db.routes[row.n]?.some(
       ([m, tier]) => guide.monsters.find(t => t.title === m)?.full[Number(tier === "high")]))) sources.add(id);
   }
+  const ledger = JSON.parse(readFileSync(new URL("./atlas_acquisition.json", import.meta.url)));
+  for (const [id, entry] of Object.entries(ledger)) {
+    const item = atlas[id];
+    assert.equal(item.k, "Items");
+    assert.equal(item.n, entry.name);
+    assert.equal(item[entry.type], entry.note);
+    assert.deepEqual(item.via, entry.via);
+    assert(entry.sources.length && entry.sources.every(url => new URL(url).protocol === "https:"), id);
+    assert.equal(sources.has(id), entry.type === "obtain", id);
+  }
+  const exceptions = ids.filter(id => atlas[id].k === "Items" && !sources.has(id));
+  for (const id of exceptions) {
+    const r = atlas[id];
+    assert(r.supply || r.bonus || r.unverified || r.past, `Unreviewed item: ${r.n}`);
+  }
+  console.log({ reviewedExceptions: exceptions.length });
   for (const key of ingredients) assert(sources.has(key), atlas[key].n);
   for (const k of [...Object.keys(db.formulas), ...Object.keys(db.routes), ...guide.monsters.map(r => r.title)]) assert(labels.has(k), k);
+  assert(atlas.i128.via.includes("q121") && atlas.i129.via.includes("q114"));
+  assert(atlas.i131.via.includes("l2") && atlas.i166.via.includes("m52"));
+  assert(atlas.i108.supply && atlas.i108.via[0] === "i19" && !sources.has("i108"));
+  assert(atlas.i124.unverified && !sources.has("i124") && atlas.i432.bonus && !sources.has("i432"));
   assert.equal(atlas.m18.n, "Yian Kut-Ku");
   assert(atlas.q40.targets.includes("m45") && atlas.m45.drops.some(([k, r, m, p]) => k === "i449" && r === "high" && m === "carve" && p === 100));
   console.log({ atlas: ids.length, ingredients: ingredients.size, sourcedItems: sources.size });

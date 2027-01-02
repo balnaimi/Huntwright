@@ -31,6 +31,9 @@ export function installAtlas({ ar, gameAr, locale, monsters, plate, fitting, db,
     for (const id of ids) {
       const r = records[id];
       const add = (key, group, tail = "") => (incoming.get(key)[group] ??= []).push([id, tail]);
+      for (const key of r.via || []) {
+        if (records[key].k !== "Items") add(key, "Related items");
+      }
       if (r.group) add(r.group, "Pieces");
       for (const [skill] of r.skills || []) add(skill, "Related gear");
       for (const [prev, , items] of r.recipes || []) {
@@ -152,10 +155,18 @@ export function installAtlas({ ar, gameAr, locale, monsters, plate, fitting, db,
     if (r.k === "Items") {
       const where = sources(id, "", state.rank);
       body += where;
-      if (r.obtain) body += heading("How to get it") + hint(r.obtain);
+      const note = r.obtain || r.supply || r.bonus || r.unverified || r.past;
+      const label = r.supply ? "Quest supplies" : r.bonus ? "Bonus reward category" :
+        r.unverified ? "Availability not confirmed" : r.past ? "Past offer" : "How to get it";
+      if (note) body += heading(label) + hint(note);
+      if (r.via) {
+        const destinations = r.via.map(key => link(key));
+        const section = r.supply ? "Regular alternative" : r.via.every(key => data[key].k === "Locations") ? "Where to go" : "See also";
+        body += group(section, destinations, 5);
+      }
       const events = related["Event and arena quests"];
       if (events) body += group("Event and arena quests", events.map(([key]) => link(key, data[key].hr ? t("Hunter Rank required") + " " + b(data[key].hr) : "")));
-      if (!where && !r.mix && !related["Quest rewards"] && !events && !r.obtain) body += hint("No confirmed route in this edition.");
+      if (!where && !r.mix && !related["Quest rewards"] && !events && !note) body += hint("No confirmed route in this edition.");
     }
     if (r.k === "Quests") {
       if (id.startsWith("e") && gameAr()) body += `<p lang="en">${b(r.n)}</p>` + hint("Guide translation. Match the English title and location in the quest list.");
@@ -183,7 +194,7 @@ export function installAtlas({ ar, gameAr, locale, monsters, plate, fitting, db,
       const lines = ar ? locale.notes[id] : r.text;
       body += lines.map(line => `<p>${b(line)}</p>`).join("");
     }
-    for (const section of ["Pieces", "Upgrades to", "Monsters in this area", "Related quests", "Used for", "Related gear"]) {
+    for (const section of ["Pieces", "Related items", "Upgrades to", "Monsters in this area", "Related quests", "Used for", "Related gear"]) {
       if (!related[section] || isMonster && section === "Related quests") continue;
       body += group(section, related[section].map(([key]) => link(key)));
     }
